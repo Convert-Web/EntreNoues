@@ -684,3 +684,103 @@ dialog::backdrop { background: rgba(28, 24, 21, .62); -webkit-backdrop-filter: b
   .vin:not(.vin-1) .cave-prix::before { content: attr(data-c) "\00a0"; content: attr(data-c) "\00a0" / ""; font-weight: 500; font-size: .75rem; color: var(--encre-2); }
 }
 @media (min-width: 1400px) { .entete-wrap { width: min(1320px, 100% - 60px); } }
+
+/* =====================================================================
+   ÉDITION DISTINGUÉE : moins d'effets, plus de tenue.
+   Capitales espacées, filets fins, une touche d'or, angles nets.
+   L'écriture à la craie ne reste que sur l'ardoise, comme au restaurant.
+   ===================================================================== */
+:root { --or: #a8844c; --or-clair: #d6bd8e; --r: 3px; }
+
+/* Petits titres : capitales espacées précédées d'un filet */
+.main { font-family: var(--f); font-size: .72rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; line-height: 1.4; transform: none; -webkit-mask-image: none; mask-image: none; color: var(--rouge); display: inline-flex; align-items: center; gap: 14px; }
+.main::before { content: ''; width: 32px; height: 1px; background: currentColor; opacity: .7; flex: none; }
+.main-clair { color: var(--or-clair); }
+.titre { font-weight: 500; letter-spacing: -.01em; }
+
+/* Haut de page */
+.hero-sur { letter-spacing: .28em; font-size: .7rem; }
+.hero-titre { font-weight: 500; }
+.hero-main { font-family: var(--f-titre); font-style: italic; font-weight: 400; font-size: clamp(1.25rem, 4.6vw, 1.75rem); color: #efe4cf; transform: none; -webkit-mask-image: none; mask-image: none; margin-top: 2px; letter-spacing: .01em; }
+
+/* Boutons : angles nets, capitales fines */
+.btn { border-radius: var(--r); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; min-height: 52px; padding: 0 1.6em; border-width: 1px; }
+.btn svg { width: 17px; height: 17px; }
+.btn-rouge { box-shadow: none; }
+.btn:hover { transform: none; }
+.entete .btn { min-height: 42px; font-size: .72rem; }
+.btn-craie { border: 1px solid rgba(243, 239, 230, .55); }
+.statut { border-radius: var(--r); }
+.nav a { border-radius: 0; font-weight: 500; letter-spacing: .02em; position: relative; }
+.nav a:hover { background: none; }
+.nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 1px; background: var(--or-clair); transform: scaleX(0); transition: transform .25s ease; }
+.nav a:hover::after { transform: scaleX(1); }
+.rond-panier { border-radius: var(--r); }
+
+/* Les plats déjà passés : galerie nette, sans photos penchées */
+.deja-titre { font-family: var(--f-titre); font-style: italic; font-size: 1.5rem; color: var(--encre); transform: none; -webkit-mask-image: none; mask-image: none; }
+.deja-liste li, .deja-liste li:nth-child(odd), .deja-liste li:nth-child(even) { transform: none; background: none; box-shadow: none; padding: 0; border-radius: 0; }
+.deja-liste img { border-radius: var(--r); transition: opacity .3s ease; }
+.deja-liste button:hover img { opacity: .88; }
+.deja-liste span { font-family: var(--f-titre); font-style: italic; font-size: .95rem; line-height: 1.3; color: var(--encre-2); }
+
+/* La carte : une carte de restaurant, pas une appli */
+.etapes li { background: none; border: 0; border-top: 1px solid var(--trait); border-radius: 0; padding: 12px 0 0; }
+.etapes b { background: none; border: 1px solid var(--or); color: var(--rouge); font-family: var(--f-titre); font-weight: 500; font-size: 1rem; }
+.etapes span { font-weight: 600; }
+.filtres { gap: 2px; border-bottom: 1px solid var(--trait); padding: 0; }
+.filtre { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 0 12px; min-height: 46px; font-weight: 500; color: var(--encre-2); margin-bottom: -1px; }
+.filtre[aria-selected="true"] { background: none; color: var(--rouge); border-bottom-color: var(--rouge); }
+.filtre:hover { color: var(--encre); }
+.recherche input { border-radius: var(--r); border-width: 1px; }
+.menu-papier { border-radius: var(--r); }
+.rayon-titre { font-weight: 500; }
+.rayon-titre::after { background: linear-gradient(90deg, var(--or) 0, var(--trait) 120px); opacity: .7; }
+.rayon-accroche { font-family: var(--f-titre); font-style: italic; color: var(--encre-2); font-size: 1rem; margin: 2px 0 8px; }
+.plat { border-bottom: 1px solid #e6dccb; }
+.plat-image { display: none; }
+.plat.avec-photo { grid-template-columns: 1fr auto; }
+.plat-nom { font-family: var(--f-titre); font-weight: 600; font-size: 1.12rem; letter-spacing: .005em; }
+.plat-nom .points { border-bottom: 1px dotted #b9ab95; translate: 0 -4px; }
+.plat-nom .prix { font-family: var(--f); font-weight: 600; font-size: .95rem; color: var(--encre); font-variant-numeric: tabular-nums; }
+.plat-desc { font-size: .88rem; }
+.plat-tag, .badge { font-family: var(--f); font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--or); margin-top: 4px; }
+.plat-surplace { border: 0; padding: 0; text-transform: none; letter-spacing: 0; font-family: var(--f-titre); font-style: italic; font-weight: 400; font-size: .88rem; }
+.btn-ajouter { width: 40px; height: 40px; background: transparent; color: var(--encre); border: 1px solid var(--encre); }
+.btn-ajouter svg { width: 16px; height: 16px; }
+.btn-ajouter:hover { background: var(--encre); color: #fff; }
+.formules-carte .main { margin-bottom: 4px; }
+
+/* Fiche, panier, petits éléments */
+.option > span { border-radius: var(--r); border-width: 1px; }
+.quantite { border-radius: var(--r); }
+.toast-action { border-radius: var(--r); }
+.fiche-rayon { font-family: var(--f-titre); font-style: italic; -webkit-mask-image: none; mask-image: none; }
+.suggestions h3 { font-family: var(--f-titre); font-style: italic; color: var(--encre); font-size: 1.2rem; }
+.nav-panier-rond { border-radius: var(--r); width: 48px; height: 48px; margin-top: -18px; box-shadow: none; }
+
+/* Réceptions */
+.offre { border-radius: var(--r); }
+.offre h3 { font-weight: 500; }
+.offre-pour { color: var(--or-clair); font-size: .7rem; letter-spacing: .2em; }
+.offre-mise { border-color: var(--or); box-shadow: 0 0 0 1px var(--or); }
+.offre-menu summary { font-family: var(--f); font-size: .72rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--or-clair); }
+.evenements { gap: 4px 0; }
+.evenements li { border: 0; border-radius: 0; padding: 0; font-family: var(--f-titre); font-style: italic; font-size: 1rem; color: rgba(243, 239, 230, .85); }
+.evenements li + li::before { content: '·'; margin: 0 12px; color: var(--or-clair); font-style: normal; }
+.coches li::before { border-color: var(--or-clair); }
+.receptions-plus img { border-radius: var(--r); }
+
+/* Cave, soirées, avis */
+.cave-carte { border-radius: var(--r); }
+.cave-region::after { background: linear-gradient(90deg, var(--or) 0, var(--trait) 120px); opacity: .7; }
+.reveillon { border-radius: var(--r); }
+.programme-avis { border-left-color: var(--or); }
+.visionneuse figcaption { font-family: var(--f-titre); font-style: italic; font-size: 1.2rem; color: #efe4cf; }
+.visionneuse .rond { border-radius: var(--r); }
+.deja-liste { scroll-padding-inline: 18px; }
+@media (max-width: 480px) { .hero-sur { letter-spacing: .2em; } .main { letter-spacing: .2em; } }
+.plat-tag, .badge { color: #7d5f2e; }
+.ardoise-grille > * { min-width: 0; }
+@media (max-width: 480px) { .btn { letter-spacing: .1em; padding: 0 1.2em; } .btn-craie { white-space: normal; text-align: center; line-height: 1.3; } }
+.insecable { white-space: nowrap; }

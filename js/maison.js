@@ -1,4 +1,4 @@
-/* L'Entre Noues · la cave (onglets), les photos en grand, les apparitions douces */
+/* L'Entre Noues · la cave (onglets), les photos en grand */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
@@ -64,17 +64,4 @@
     });
   }
 
-  /* ---------- Apparitions douces ---------- */
-  if (!calme && 'IntersectionObserver' in window) {
-    const cibles = $$('.titre, .cave-carte, .offre, .receptions-plus > *, .reveillon, .programme-liste li, .avis-liste blockquote, .maison-photo, .maison-chef, .ardoise-tableau');
-    document.documentElement.classList.add('js-apparition');
-    const obs = new IntersectionObserver(entrees => {
-      entrees.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); obs.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    cibles.forEach(el => {
-      // ce qui est déjà à l'écran au chargement reste visible tout de suite
-      if (el.getBoundingClientRect().top < window.innerHeight) return;
-      el.classList.add('apparait'); obs.observe(el);
-    });
-  }
 })();

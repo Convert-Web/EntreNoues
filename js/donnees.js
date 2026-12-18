@@ -107,14 +107,14 @@
       { id: 'profiteroles',  cat: 'desserts', nom: 'Profiteroles, sauce chocolat maison', desc: '', prix: 15.50 },
       { id: 'glace-1',       cat: 'desserts', nom: 'Glace, 1 boule', desc: '', prix: 4.00, surPlace: true },
       { id: 'glace-2',       cat: 'desserts', nom: 'Glace, 2 boules', desc: '', prix: 7.50, surPlace: true },
-      { id: 'glace-3',       cat: 'desserts', nom: 'Glace, 3 boules', desc: '', prix: 11.00, surPlace: true },
+      { id: 'glace-3',       cat: 'desserts', nom: 'Glace, 3 boules', desc: '', prix: 11.00, surPlace: true, photo: 'glaces' },
 
       // Salades géantes
       { id: 'geante-chevre',      cat: 'salades', nom: 'La géante au chèvre', desc: 'Crottin de chèvre sur toasts, oignons rouges, cerneaux de noix, coleslaw, jambon de Serrano, tomates, salade, olives noires.', prix: 19.00 },
       { id: 'geante-perigourdine', cat: 'salades', nom: 'La périgourdine géante', desc: 'Salade, tomates, olives noires, magret de canard fumé, gésiers de volaille confits, terrine de foie gras, brioche aux figues.', prix: 22.00, photo: 'perigourdine' },
 
       // Planches
-      { id: 'planche-charcuterie', cat: 'planches', nom: 'Planche de charcuterie', desc: 'L’assortiment du moment.', prix: 18.00 },
+      { id: 'planche-charcuterie', cat: 'planches', nom: 'Planche de charcuterie', desc: 'L’assortiment du moment.', prix: 18.00, photo: 'planche' },
       { id: 'planche-fromages',    cat: 'planches', nom: 'Planche de fromages de nos régions', desc: '', prix: 18.00, photo: 'fromages' },
       { id: 'planche-mixte',       cat: 'planches', nom: 'Planche mixte', desc: 'Charcuterie et fromages.', prix: 19.00 },
 

@@ -818,3 +818,147 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .offre-pour { font-family: var(--f-titre); font-style: italic; text-transform: none; letter-spacing: 0; font-size: 1rem; font-weight: 400; color: #e3c9a8; }
 .offre-menu summary { text-transform: none; letter-spacing: 0; font-size: .92rem; font-weight: 600; color: #f0d9b8; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .plat-tag, .badge { font-family: var(--f-titre); font-style: italic; text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 400; color: var(--rouge); }
+
+/* =====================================================================
+   V5 · MODERNE ET RAFFINÉ
+   Grandes photos, beaucoup d'air, typographie fine, angles nets.
+   Plus de cadre en bois, plus d'écriture à la main ni de papier froissé.
+   Le rouge de la salle reste l'unique couleur, utilisée avec parcimonie.
+   ===================================================================== */
+:root { --papier: #f7f4ef; --papier-2: #efeae2; --carton: #fbf9f6; --encre: #161311; --encre-2: #5d554d; --trait: #e3dbcf; --r: 0px; --ombre: none; }
+body::before { display: none; }
+body { background: var(--papier); }
+
+/* Titres : Bodoni fin et grand */
+.titre { font-weight: 400; font-size: clamp(2.5rem, 9vw, 4.6rem); line-height: 1; letter-spacing: -.025em; }
+.titre-clair { color: #fff; }
+
+/* Boutons : rectangles nets, noir et blanc */
+.btn { border-radius: 0; font-weight: 500; font-size: .95rem; letter-spacing: .02em; min-height: 54px; padding: 0 1.8em; }
+.btn-rouge { background: var(--encre); border-color: var(--encre); }
+.btn-rouge:hover { background: var(--rouge); border-color: var(--rouge); }
+.btn-verre { background: transparent; border: 1px solid rgba(255, 255, 255, .7); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.btn-verre:hover { background: #fff; color: var(--encre); }
+.btn-clair { background: #fff; color: var(--encre); }
+.btn-contour { border-width: 1px; }
+.entete .btn { min-height: 42px; }
+.statut { background: transparent; border: 1px solid rgba(255, 255, 255, .25); }
+.rond-panier { border-radius: 0; border: 1px solid rgba(255, 255, 255, .35); background: transparent; }
+.entete.plein { background: rgba(22, 19, 17, .97); box-shadow: none; }
+
+/* Haut de page : la façade en grand, le texte posé dessous, centré */
+.hero { min-height: 100vh; min-height: 100svh; }
+.hero::after { background: linear-gradient(180deg, rgba(22, 19, 17, .55) 0%, rgba(22, 19, 17, .05) 22%, rgba(22, 19, 17, .1) 45%, rgba(22, 19, 17, .88) 100%); }
+.hero-contenu { justify-items: center; text-align: center; padding-bottom: 56px; gap: 18px; }
+.hero-titre { font-weight: 400; font-size: clamp(3.4rem, 14vw, 8rem); letter-spacing: -.03em; text-shadow: none; }
+.hero-ligne { font-size: .98rem; letter-spacing: .02em; color: rgba(255, 255, 255, .86); text-shadow: none; }
+.hero-boutons { justify-content: center; margin-top: 6px; }
+.hero-avis { justify-content: center; font-size: .85rem; opacity: .8; }
+.hero-boutons .btn-rouge { background: #fff; color: var(--encre); border-color: #fff; }
+.hero-boutons .btn-rouge:hover { background: var(--rouge); color: #fff; border-color: var(--rouge); }
+@media (max-width: 480px) { .hero-contenu { justify-items: stretch; } .hero-titre, .hero-ligne { text-align: center; } }
+
+/* Bienvenue : photo plein cadre, texte sur fond sombre */
+.bienvenue { background: var(--encre); }
+.bienvenue-texte { gap: 20px; }
+.bienvenue-texte > p { color: rgba(255, 255, 255, .78); font-size: 1.05rem; line-height: 1.75; }
+.bienvenue-infos { border-color: rgba(255, 255, 255, .16); }
+.bienvenue-infos li { border-color: rgba(255, 255, 255, .16); color: rgba(255, 255, 255, .7); }
+.bienvenue-infos b { font-weight: 400; }
+@media (min-width: 900px) { .bienvenue { min-height: 640px; } .bienvenue-texte { padding: 90px 7vw; } }
+
+/* L'ardoise du midi : un panneau sobre, sans bois ni craie */
+.ardoise { padding: 80px 0; }
+.ardoise-tableau { border: 0; border-radius: 0; box-shadow: none; background: var(--encre); padding: 40px 28px 36px; gap: 22px; }
+.ardoise-tableau::before { display: none; }
+.craie-titre { font-family: var(--f-titre); font-weight: 400; font-size: clamp(2.2rem, 8vw, 3rem); letter-spacing: -.02em; transform: none; -webkit-mask-image: none; mask-image: none; color: #fff; }
+.formule-prix { font-family: var(--f-titre); font-weight: 400; font-size: 2.3rem; color: #fff; -webkit-mask-image: none; mask-image: none; transform: none; }
+.formules li { border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.formule-detail { font-weight: 500; }
+.btn-craie { border: 1px solid rgba(255, 255, 255, .5); color: #fff; }
+.btn-craie:hover { background: #fff; color: var(--encre); }
+.deja-titre { font-family: var(--f-titre); font-style: normal; font-weight: 400; font-size: 1.6rem; letter-spacing: -.01em; }
+.deja-liste img { aspect-ratio: 4 / 5; border-radius: 0; }
+.deja-liste span { font-family: var(--f); font-style: normal; font-size: .84rem; color: var(--encre-2); line-height: 1.4; }
+@media (min-width: 900px) { .ardoise { padding: 130px 0; } .ardoise-tableau { padding: 56px 48px 48px; } }
+
+/* La carte : une liste typographique, sans boîte */
+.carte { background: var(--papier); }
+.menu-papier { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.carte-intro { max-width: 58ch; }
+.rayon-bloc { padding-top: 40px; }
+.rayon-titre { font-weight: 400; font-size: 2.1rem; letter-spacing: -.015em; }
+.rayon-titre::after { display: none; }
+.rayon-accroche { font-family: var(--f); font-style: normal; font-size: .88rem; color: var(--encre-2); margin-bottom: 10px; }
+.plat { border-bottom: 1px solid var(--trait); padding: 16px 0; }
+.plat-nom { font-weight: 500; font-size: 1.14rem; }
+.plat-nom .points { border-bottom: 0; }
+.plat-nom .prix { font-weight: 500; }
+.btn-ajouter { width: 38px; height: 38px; border-radius: 0; border-color: var(--trait); }
+.btn-ajouter:hover { border-color: var(--encre); }
+.filtre[aria-selected="true"] { color: var(--encre); border-bottom-color: var(--encre); }
+.recherche input { border-radius: 0; background: transparent; }
+.formules-carte { border: 0; border-top: 1px solid var(--trait); border-radius: 0; padding: 22px 0 0; }
+.formules-carte b { color: var(--encre); font-weight: 600; }
+.plat-tag, .badge { color: var(--rouge); }
+@media (min-width: 900px) { .carte { padding-top: 130px; padding-bottom: 110px; } }
+
+/* La cave */
+.cave { background: var(--encre); }
+.cave-photo::after { background: linear-gradient(180deg, rgba(22, 19, 17, .1) 0%, rgba(22, 19, 17, .3) 55%, var(--encre) 100%); }
+.cave-carte { box-shadow: none; background: var(--papier); }
+.cave-cols { background: var(--papier); }
+.cave-onglets button[aria-selected="true"] { color: var(--encre); border-bottom-color: var(--encre); }
+.cave-region { font-style: normal; font-weight: 400; color: var(--encre); font-size: 1.5rem; }
+.cave-region::after { display: none; }
+.vin-nom { font-weight: 500; }
+
+/* La maison : photos nettes, plus de polaroïd */
+.maison-photo img, .maison-chef img { border-radius: 0; box-shadow: none; }
+.maison-chef img { transform: none; padding: 0; background: none; width: 200px; aspect-ratio: 3 / 4; }
+.maison-chef figcaption, .signature { margin-top: 10px; font-family: var(--f); font-size: .84rem; color: var(--encre-2); transform: none; -webkit-mask-image: none; mask-image: none; }
+.atouts svg { color: var(--encre); }
+
+/* Réceptions */
+.offre { background: transparent; border: 0; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 0; }
+.offre-mise { box-shadow: none; border-color: rgba(255, 255, 255, .18); }
+.offre img { aspect-ratio: 4 / 3; }
+.offre-corps { padding: 22px 0 0; }
+.offre h3 { font-weight: 400; font-size: 1.8rem; letter-spacing: -.01em; }
+.offre-pour { font-family: var(--f); font-style: normal; font-size: .86rem; color: rgba(255, 255, 255, .6); }
+.offre-menu { border-top-style: solid; border-color: rgba(255, 255, 255, .14); }
+.offre-menu summary { color: #fff; font-weight: 500; }
+.offre-prix b { font-weight: 500; }
+.receptions-textes h3 { font-weight: 400; font-size: 1.7rem; }
+
+/* Soirées */
+.soirees { background: var(--papier-2); border: 0; }
+.reveillon { box-shadow: none; }
+.programme-titre { font-weight: 400; font-size: 1.9rem; }
+.programme-liste time b, .programme-liste span b { font-weight: 400; }
+.programme-avis { background: transparent; border-left: 1px solid var(--encre); }
+
+/* Avis, infos, FAQ */
+.avis-liste blockquote { border-radius: 0; box-shadow: none; }
+.avis-chiffre { font-weight: 400; }
+
+/* Divers */
+.visionneuse figcaption { font-family: var(--f); font-style: normal; font-size: .95rem; }
+.option > span { border-radius: 0; }
+.nav-panier-rond { background: var(--encre); }
+@media (min-width: 900px) {
+  .maison { padding: 130px 0; }
+  .maison-grille { grid-template-columns: 6fr 2.5fr 2.5fr; grid-template-areas: "salle texte texte" "salle chef terrasse"; gap: 40px 32px; align-items: start; }
+  .maison-photo-salle img { aspect-ratio: 4 / 5; height: 100%; }
+  .maison-photo-salle { grid-row: span 2; height: 100%; }
+  .maison-chef { margin: 0; justify-self: stretch; justify-items: start; }
+  .maison-chef img { width: 100%; aspect-ratio: 3 / 4; }
+  .maison-photo-terrasse { width: 100%; margin: 0; justify-self: stretch; }
+  .maison-photo-terrasse img { border: 0; transform: none; aspect-ratio: 3 / 4; }
+}
+.carte-outils { background: var(--papier); }
+@media (max-width: 480px) {
+  .hero-boutons { width: 100%; }
+  .hero::after { background: linear-gradient(180deg, rgba(22, 19, 17, .55) 0%, rgba(22, 19, 17, .05) 20%, rgba(22, 19, 17, .35) 45%, rgba(22, 19, 17, .92) 75%); }
+}
+.nav-basse a.actif { color: var(--encre); }

@@ -990,3 +990,14 @@ body { background: var(--papier); }
 /* Les avis : de vraies phrases, en grand */
 .avis-liste blockquote p { font-family: var(--f-titre); font-size: 1.25rem; line-height: 1.45; color: var(--encre); }
 .avis-liste blockquote footer { font-size: .85rem; color: var(--encre-2); margin-top: 10px; }
+
+/* =====================================================================
+   V7 · Moins « fait par une IA » (21/12/2026) : fond blanc cassé neutre
+   au lieu du crème, plus de filet de couleur à gauche des citations et
+   des encadrés, plus de petites capitales espacées.
+   ===================================================================== */
+:root { --papier: #f5f5f3; --papier-2: #ececea; --carton: #fafaf9; --trait: #e2e2de; }
+.programme-avis { border-left: 0; padding-left: 0; }
+.alerte, .apercu-mention { border-left: 0; border: 1px solid var(--trait); }
+.pied-titre, .menu-fete-date, .vin-app, .programme-liste time, .plat-tag, .badge, .offre-pour, .cave-cols, .plat-surplace, .hero-sur, .offre-menu summary { text-transform: none; letter-spacing: normal; }
+.etoiles .pale { opacity: .35; }

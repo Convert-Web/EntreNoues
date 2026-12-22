@@ -1001,3 +1001,31 @@ body { background: var(--papier); }
 .alerte, .apercu-mention { border-left: 0; border: 1px solid var(--trait); }
 .pied-titre, .menu-fete-date, .vin-app, .programme-liste time, .plat-tag, .badge, .offre-pour, .cave-cols, .plat-surplace, .hero-sur, .offre-menu summary { text-transform: none; letter-spacing: normal; }
 .etoiles .pale { opacity: .35; }
+
+/* =====================================================================
+   CORRECTIONS (22/12/2026)
+   ===================================================================== */
+/* Téléphone : le statut ne passe plus sur le nom du restaurant */
+.statut::before { flex: none; }
+.statut-court { display: none; }
+.logo { flex: none; }
+@media (max-width: 480px) { .statut-long { display: none; } .statut-court { display: inline; } }
+
+/* Un rayon touché s'arrête juste sous la barre de la carte */
+.rayon-titre { scroll-margin-top: 78px; }
+@media (min-width: 900px) { .rayon-titre { scroll-margin-top: 30px; } }
+
+/* Horaires : une plage horaire ne se coupe jamais en deux */
+.plage { white-space: nowrap; }
+@media (max-width: 480px) { .plage { display: block; } .plage-sep { display: none; } }
+
+/* L'affiche du réveillon se voit en entier */
+.menu-fete { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 359px) { .menu-fete { padding-inline: 18px; } .menu-fete .btn { padding-inline: 12px; font-size: .9rem; } }
+.reveillon { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .reveillon { grid-template-columns: 400px minmax(0, 1fr); } }
+.reveillon-affiche { aspect-ratio: 472 / 708; object-fit: contain; object-position: 50% 50%; }
+@media (min-width: 900px) { .reveillon-affiche { aspect-ratio: auto; } }
+
+/* Panier : le « + » s'éteint à 20 */
+.quantite.petite button:disabled { opacity: .5; }

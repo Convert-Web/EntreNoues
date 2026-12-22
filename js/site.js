@@ -27,7 +27,8 @@
   const arrondi = n => Math.round(n * 100) / 100;
   const prixDe = (p, formule) => arrondi(((formule === 'menu' ? p.menu : p.prix) || 0) / (R.diviseurPrix || 1));
   const echap = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  /* Recherche : sans accents, « œ » lu « oe », apostrophes et traits d'union ignorés */
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[’'‘`´-]/g, ' ').replace(/\s+/g, ' ').trim();
   const icone = (id, cls = '') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const lire = (cle, defaut) => { try { const v = localStorage.getItem(cle); return v ? JSON.parse(v) : defaut; } catch (e) { return defaut; } };
   const suivre = nom => { if (window.mesure) window.mesure(nom); };
@@ -46,9 +47,30 @@
   const badges = p => (p.tags || []).map(t => BADGES[t] ? `<span class="badge ${BADGES[t][0]}">${BADGES[t][1]}</span>` : '').join('');
 
   /* ---------- Horaires (heure de Paris) ---------- */
+  const horlogeParis = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   function maintenantParis() {
-    const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' }));
-    return { date: d, jour: d.getDay(), minutes: d.getHours() * 60 + d.getMinutes() };
+    const p = Object.fromEntries(horlogeParis.formatToParts(new Date()).map(x => [x.type, Number(x.value)]));
+    const date = new Date(Date.UTC(p.year, p.month - 1, p.day)); // le jour de Paris, à minuit
+    return { date, jour: date.getUTCDay(), minutes: p.hour * 60 + p.minute };
+  }
+  const plusJours = (date, n) => new Date(date.getTime() + n * 86400000);
+  const cleJour = date => date.toISOString().slice(0, 10);
+
+  /* Jours fériés : le restaurant n'ouvre que sur réservation (réglage feriesSurReservation).
+     Pâques, Ascension et Pentecôte se calculent, les autres dates sont fixes. */
+  function paques(an) {
+    const a = an % 19, b = Math.floor(an / 100), c = an % 100, d = Math.floor(b / 4), e = b % 4;
+    const g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const n = h + l - 7 * m + 114;
+    return new Date(Date.UTC(an, Math.floor(n / 31) - 1, (n % 31) + 1));
+  }
+  function estFerie(date) {
+    if (!R.feriesSurReservation) return false;
+    const jour = cleJour(date);
+    if (['01-01', '05-01', '05-08', '07-14', '08-15', '11-01', '11-11', '12-25'].includes(jour.slice(5))) return true;
+    const p = paques(date.getUTCFullYear());
+    return [1, 39, 50].some(n => cleJour(plusJours(p, n)) === jour); // lundi de Pâques, Ascension, lundi de Pentecôte
   }
   const enMinutes = hhmm => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
   const enHeure = min => { if (min === 1440) return 'minuit'; const h = Math.floor(min / 60) % 24, m = min % 60; return `${h}h${String(m).padStart(2, '0')}`; };
@@ -56,23 +78,30 @@
   const creneauxR = jour => creneaux(jour, R.horairesRetrait || R.horaires);
 
   function statut() {
-    const { jour, minutes } = maintenantParis();
+    const { date, jour, minutes } = maintenantParis();
+    if (estFerie(date)) return { ouvert: false, ferie: true };
     for (const [a, b] of creneaux(jour)) if (minutes >= a && minutes < b) return { ouvert: true, fermeA: b };
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 12; i++) {
       const j = (jour + i) % 7;
+      if (estFerie(plusJours(date, i))) continue;
       for (const [a] of creneaux(j)) if (i > 0 || a > minutes) return { ouvert: false, jourOffset: i, jour: j, ouvreA: a };
     }
     return { ouvert: false };
   }
+  /* Les mots en « statut-long » disparaissent sur téléphone, pour ne pas passer sur le nom du restaurant */
   function texteStatut(s) {
-    if (s.ouvert) return `Ouvert · jusqu’à ${enHeure(s.fermeA)}`;
+    const long = t => `<span class="statut-long">${t}</span>`;
+    const heure = min => enHeure(min).replace(/h00$/, 'h');
+    if (s.ouvert) return `Ouvert · jusqu’à ${heure(s.fermeA)}`;
+    if (s.ferie) return `${long('Jour férié')}<span class="statut-court">Férié</span> · sur réservation`;
     if (s.ouvreA == null) return 'Fermé';
-    const quand = s.jourOffset === 0 ? '' : s.jourOffset === 1 ? 'demain ' : JOURS[s.jour].toLowerCase() + ' ';
-    return `Fermé · ouvre ${quand}à ${enHeure(s.ouvreA)}`;
+    if (s.jourOffset === 0) return `${long('Fermé · ouvre')}<span class="statut-court">Ouvre</span> à ${heure(s.ouvreA)}`;
+    const quand = s.jourOffset === 1 ? 'demain' : JOURS[s.jour].toLowerCase();
+    return `Fermé · ${long('ouvre ')}${quand} ${long('à ')}${heure(s.ouvreA)}`;
   }
   function majStatut() {
     const s = statut();
-    $$('[data-statut]').forEach(el => { el.textContent = texteStatut(s); el.classList.toggle('ouvert', s.ouvert); el.classList.toggle('ferme', !s.ouvert); });
+    $$('[data-statut]').forEach(el => { el.innerHTML = `<span>${texteStatut(s)}</span>`; el.classList.toggle('ouvert', s.ouvert); el.classList.toggle('ferme', !s.ouvert); });
     const delai = R.delaiPreparation || 20;
     $$('[data-delai]').forEach(el => { el.textContent = s.ouvert && statutPermetImmediat(s, delai) ? `Prêt en ~${delai} min` : 'Précommande'; });
     return s;
@@ -82,25 +111,25 @@
 
   /* Créneaux de retrait proposés */
   function creneauxRetrait() {
-    const s = statut();
-    const { jour, minutes } = maintenantParis();
+    const { date, jour, minutes } = maintenantParis();
     const pas = 15, delai = R.delaiPreparation || 20;
     const liste = [];
     const ajouterJour = (offset, j, depuis) => {
+      if (estFerie(plusJours(date, offset))) return;
       for (const [a, b] of creneauxR(j)) {
         let t = Math.max(a, depuis + delai);
         t = Math.ceil(t / pas) * pas;
         for (; t <= b; t += pas) {
-          const prefixe = offset === 0 ? '' : offset === 1 ? 'Demain ' : JOURS[j] + ' ';
+          const prefixe = offset === 0 ? '' : offset === 1 ? 'Demain ' : JOURS[j] + (offset >= 7 ? ' prochain ' : ' ');
           liste.push(prefixe + enHeure(t));
         }
       }
     };
     // Retrait « dès que possible » seulement pendant un service, si c'est prêt avant la fin
-    const sr = creneauxR(jour).find(([a, b]) => minutes >= a - delai && minutes + delai <= b);
+    const sr = !estFerie(date) && creneauxR(jour).find(([a, b]) => minutes >= a - delai && minutes + delai <= b);
     const immediat = !!sr && minutes >= sr[0];
     if (immediat) liste.push(`Dès que possible (vers ${enHeure(Math.ceil((minutes + delai) / 5) * 5)})`);
-    for (let i = 0; i < 8 && liste.length < 40; i++) ajouterJour(i, (jour + i) % 7, i === 0 ? minutes : -1000);
+    for (let i = 0; i < 12 && liste.length < 40; i++) ajouterJour(i, (jour + i) % 7, i === 0 ? minutes : -1000);
     const resultat = liste.slice(0, 40);
     resultat.differe = !immediat;
     resultat.serviceEnCours = !!sr;
@@ -242,7 +271,7 @@
             const nom = nomChoix(v), px = typeof v === 'object' ? v.prix : 0;
             return `<label class="option"><input type="${multiple ? 'checkbox' : 'radio'}" name="ch-${id}" value="${echap(nom)}"><span>${echap(nom)}${px ? ` <small class="prix">+ ${euros(px)}</small>` : ''}</span></label>`;
           }).join('')}${g.autre ? `<label class="option"><input type="${multiple ? 'checkbox' : 'radio'}" name="ch-${id}" value="Autre"><span>Autre</span></label>` : ''}</div>
-          ${g.autre ? `<input class="saisie saisie-autre" name="ch-${id}-autre" aria-label="${echap(g.titre)} : laquelle ?" placeholder="${echap(g.autre)}" maxlength="40" autocomplete="off" hidden>` : ''}
+          ${g.autre ? `<input class="saisie saisie-autre" name="ch-${id}-autre" aria-label="${echap(g.titre)} : laquelle ?" placeholder="${echap(g.autre)}" maxlength="40" autocomplete="off" hidden>` : ''}
           ${g.facultatif ? '' : `<p class="erreur" id="err-${id}" hidden>${n > 1 ? `Choisissez ${n} ${echap((g.etiquette || 'choix').toLowerCase())}.` : `Choisissez ${echap(minuscule(g.titre))}.`}</p>`}
         </fieldset>`;
   }
@@ -262,7 +291,10 @@
   }
 
   function platsVisibles() {
-    if (recherche) return T.produits.filter(p => norm(p.nom + ' ' + p.desc + ' ' + catParId[p.cat].nom).includes(recherche));
+    if (recherche) {
+      const mots = recherche.split(' ').map(m => (m.length > 3 ? m.replace(/[sx]$/, '') : m));
+      return T.produits.filter(p => { const texte = norm(p.nom + ' ' + p.desc + ' ' + catParId[p.cat].nom); return mots.every(m => texte.includes(m)); });
+    }
     if (filtre === 'favoris') return T.produits.filter(p => favoris.has(p.id));
     if (filtre === 'tout') return melange;
     return T.produits.filter(p => p.cat === filtre);
@@ -296,7 +328,11 @@
     if (enSections()) {
       const limiteHaut = ($('.filtres').getBoundingClientRect().bottom || 0) + 40;
       let actif = T.categories[0].id;
-      $$('[data-section]').forEach(h => { if (h.getBoundingClientRect().top <= limiteHaut) actif = h.dataset.section; });
+      /* Le dernier titre passé sous la barre. Sur ordinateur la carte est sur deux colonnes : on suit celle de gauche. */
+      const titres = $$('[data-section]').map(h => ({ id: h.dataset.section, r: h.getBoundingClientRect() }));
+      const gauche = Math.min(...titres.map(t => t.r.left));
+      titres.forEach(t => { if (t.r.left < gauche + 20 && t.r.top <= limiteHaut) actif = t.id; });
+      if (rayonVise) actif = rayonVise;
       if (actif === rayonActif && !force) return;
       rayonActif = actif;
     }
@@ -306,8 +342,9 @@
     const pilule = $(`[data-filtre="${choisi}"]`), rail = $('[data-filtres]');
     if (pilule && rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: pilule.offsetLeft - rail.clientWidth / 2 + pilule.clientWidth / 2, behavior: mouvementReduit ? 'auto' : 'smooth' });
   }
-  let rafRayon = 0;
+  let rafRayon = 0, rayonVise = '';
   window.addEventListener('scroll', () => { if (!rafRayon) rafRayon = requestAnimationFrame(() => { rafRayon = 0; majRayonActif(); }); }, { passive: true });
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(t => window.addEventListener(t, () => { rayonVise = ''; }, { passive: true, capture: true }));
 
   function choisirFiltre(id, defiler = true) {
     if (id !== 'favoris' && id !== 'tout' && !catParId[id]) return;
@@ -318,7 +355,7 @@
       /* Un rayon : on descend jusqu'à son titre dans la carte */
       filtre = 'tout';
       if (!avant) rendreCarte();
-      rayonActif = id;
+      rayonActif = rayonVise = id;
       majRayonActif(true);
       const titre = document.getElementById('rayon-' + id);
       if (titre) titre.scrollIntoView({ behavior: mouvementReduit ? 'auto' : 'smooth', block: 'start' });
@@ -334,7 +371,15 @@
     let minuteur;
     champ.addEventListener('input', () => {
       clearTimeout(minuteur);
-      minuteur = setTimeout(() => { recherche = norm(champ.value.trim()); limite = PAR_PAGE; rendreCarte(); }, 120);
+      minuteur = setTimeout(() => {
+        recherche = norm(champ.value); limite = PAR_PAGE; rendreCarte();
+        const n = recherche ? platsVisibles().length : 0;
+        $('[data-compte-plats]').textContent = !recherche ? '' : n ? `${n} plat${n > 1 ? 's' : ''} trouvé${n > 1 ? 's' : ''}` : 'Aucun plat trouvé';
+        /* La liste raccourcit : on remonte au premier résultat, sinon l'écran se retrouve dans la section suivante */
+        const barre = $('.carte-outils');
+        const ecart = $('.menu-papier').getBoundingClientRect().top - (parseFloat(getComputedStyle(barre).top) || 0) - barre.offsetHeight;
+        if (recherche && ecart < 0) window.scrollBy({ top: ecart, behavior: 'instant' });
+      }, 120);
     });
     $('[data-voir-plus]').addEventListener('click', () => { limite += PAR_PAGE; rendreCarte(); });
     $('[data-filtres]').addEventListener('click', e => { const f = e.target.closest('[data-filtre]'); if (f) choisirFiltre(f.dataset.filtre, false); });
@@ -380,10 +425,10 @@
   }
 
   function rendreHoraires() {
-    const auj = maintenantParis().jour;
+    const { date, jour: auj } = maintenantParis(), ferie = estFerie(date);
     $('[data-horaires] tbody').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(j => {
       const c = creneaux(j);
-      const txt = c.length ? c.map(([a, b]) => `${enHeure(a)} – ${enHeure(b)}`).join(' · ') : 'Fermé';
+      const txt = j === auj && ferie ? 'Jour férié, sur réservation' : c.length ? c.map(([a, b]) => `<span class="plage">${enHeure(a)} – ${enHeure(b)}</span>`).join('<span class="plage-sep"> · </span>') : 'Fermé';
       return `<tr class="${j === auj ? 'aujourdhui' : ''}"><td>${JOURS[j]}${j === auj ? ' (aujourd’hui)' : ''}</td><td>${txt}</td></tr>`;
     }).join('');
     if (!$('[data-titres]')) return;
@@ -429,7 +474,7 @@
         </fieldset>` : ''}` : ''}
         ${(p.choix || []).map(blocChoix).join('')}
         ${p.base ? `<div class="champ"><label for="f-base">Base de la pizza <small>(obligatoire)</small></label><input class="saisie" id="f-base" name="base" placeholder="Ex. tomate ou crème fraîche" maxlength="60" required aria-describedby="err-base"><p class="erreur" id="err-base" hidden>Indiquez la base de votre pizza.</p></div>` : ''}
-        <div class="champ"><label for="f-note">Une précision ? ${sucre ? '<small>(facultatif)</small>' : '<small>(allergie, sans sel…)</small>'}</label><textarea class="zone" id="f-note" name="note" maxlength="160" placeholder="${sucre ? 'Écrivez ici si besoin' : 'Ex. allergie aux fruits à coque'}"></textarea></div>
+        <div class="champ"><label for="f-note">Une précision ? ${sucre ? '<small>(facultatif)</small>' : '<small>(allergie, sans sel…)</small>'}</label><textarea class="zone" id="f-note" name="note" maxlength="160" placeholder="${sucre ? 'Écrivez ici si besoin' : 'Ex. allergie aux fruits à coque'}"></textarea></div>
       </div>
       <div class="fiche-pied">
         <div class="quantite" role="group" aria-label="Quantité">
@@ -471,13 +516,19 @@
       if (autre) autre.hidden = !(caseAutre && caseAutre.checked);
       const cases = $$('input', fs), coches = cases.filter(c => c.checked).length;
       const max = Number(fs.dataset.max), voulu = Number(fs.dataset.nombre);
-      if (cases[0] && cases[0].type === 'checkbox') cases.forEach(c => { c.disabled = !c.checked && coches >= max; });
+      if (cases[0] && cases[0].type === 'checkbox' && max > 1) cases.forEach(c => { c.disabled = !c.checked && coches >= max; });
       if (voulu && coches === voulu) marquerGroupe(fs, true);
     });
     $('[data-qte="-1"]', ficheForm).disabled = o.qte <= 1;
+    $('[data-qte="1"]', ficheForm).disabled = o.qte >= 20;
   }
 
-  ficheForm.addEventListener('change', majFiche);
+  ficheForm.addEventListener('change', e => {
+    /* Un seul choix permis dans une liste facultative (la sauce en plus) : le nouveau remplace l'ancien */
+    const fs = e.target.closest('fieldset[data-groupe]');
+    if (fs && e.target.type === 'checkbox' && e.target.checked && Number(fs.dataset.max) === 1) $$('input:checked', fs).forEach(c => { if (c !== e.target) c.checked = false; });
+    majFiche();
+  });
   ficheForm.addEventListener('click', e => {
     const b = e.target.closest('[data-qte]');
     if (b) {
@@ -527,6 +578,7 @@
   /* ---------- Fenêtres ---------- */
   let dernierFocus = null;
   function ouvrirDialog(d) {
+    if (d.open) return;
     dernierFocus = document.activeElement;
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
     document.body.classList.add('verrou');
@@ -575,6 +627,7 @@
     });
     $$('[data-total-nav]').forEach(el => { el.textContent = n > 0 ? euros(totalPanier()) : 'Panier'; });
     $$('.nav-panier').forEach(b => b.classList.toggle('plein', n > 0));
+    $$('[data-ouvrir-panier][aria-label]').forEach(b => b.setAttribute('aria-label', `Ouvrir le panier${n ? `, ${n} article${n > 1 ? 's' : ''}` : ''}`));
   }
 
   function detailLigne(l) {
@@ -592,9 +645,23 @@
     return d;
   }
 
-  const brouillon = lire('entrenoues.client.v1', { nom: '', retrait: '', remarque: '' });
+  /* Ce que le client a déjà tapé. Le prénom reste d'une fois sur l'autre ; l'heure et le mot pour la
+     cuisine ne valent que pour la commande du jour. */
+  const brouillon = Object.assign({ nom: '', retrait: '', remarque: '', jour: '' }, lire('entrenoues.client.v1', {}));
+  const oublierCommande = () => { brouillon.retrait = ''; brouillon.remarque = ''; ecrire('entrenoues.client.v1', brouillon); };
 
+  /* Le panier est redessiné à chaque geste : on redonne le focus au même bouton (clavier, lecteur d'écran) */
   function rendrePanier() {
+    const actif = document.activeElement, dansLignes = actif && actif.closest && actif.closest('[data-panier-corps] .ligne');
+    const cle = dansLignes && actif.dataset.ligneQte != null ? `[data-ligne-qte="${actif.dataset.ligneQte}"][data-delta="${actif.dataset.delta}"]` : '';
+    dessinerPanier();
+    if (!dansLignes) return;
+    const suite = (cle && $(cle + ':not(:disabled)', panierDlg)) || $('.ligne button:not(:disabled)', panierDlg) || $('[data-fermer-panier]', panierDlg);
+    if (suite) suite.focus({ preventScroll: true });
+  }
+  function dessinerPanier() {
+    const aujourdhui = cleJour(maintenantParis().date);
+    if (brouillon.jour !== aujourdhui) { brouillon.jour = aujourdhui; brouillon.retrait = ''; brouillon.remarque = ''; }
     const corps = $('[data-panier-corps]'), pied = $('[data-panier-pied]');
     if (commandeEnvoyee && !parWhatsApp) {
       corps.innerHTML = `<div class="envoye">
@@ -614,7 +681,7 @@
         <div class="envoye-icone">${icone('whatsapp')}</div>
         <strong>Plus qu’une étape</strong>
         <p>WhatsApp s’est ouvert avec votre commande déjà écrite. Appuyez sur <b>Envoyer</b> dans WhatsApp pour nous la transmettre.</p>
-        <p>${R.telephone ? `WhatsApp ne s’est pas ouvert ? Appelez-nous au <a href="tel:${R.telephoneIntl}"><b>${R.telephone}</b></a>.` : 'WhatsApp ne s’est pas ouvert ? Revenez à votre commande et appuyez à nouveau sur « Envoyer ».'}</p>
+        <p>${R.telephone ? `WhatsApp ne s’est pas ouvert ? Appelez-nous au <a href="tel:${R.telephoneIntl}"><b>${R.telephone}</b></a>.` : 'WhatsApp ne s’est pas ouvert ? Revenez à votre commande et appuyez à nouveau sur « Envoyer ».'}</p>
       </div>`;
       pied.innerHTML = `<button class="btn btn-plein" type="button" data-vider>${icone('check')}C’est envoyé, vider le panier</button>
         <button class="lien-discret" type="button" data-retour style="justify-self:center">Revenir à ma commande</button>`;
@@ -622,10 +689,9 @@
     }
     if (!panier.length) {
       corps.innerHTML = `${blocReprise('panier')}<div class="panier-vide"><img src="assets/img/logo-sombre.webp" width="344" height="272" alt="" loading="lazy"><strong>Votre panier est vide</strong><p>Choisissez vos plats sur la carte : on les prépare, vous passez les chercher au 22 rue des Arches.</p><a class="btn" href="#carte" data-fermer-panier>Voir la carte</a></div>`;
-      pied.innerHTML = `<p class="petit-texte">${R.telephone ? `Une question ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a>` : `À emporter au ${R.adresse}, ${R.ville}`}</p>`;
+      pied.innerHTML = `<p class="petit-texte">${R.telephone ? `Une question ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a>` : `À emporter au ${R.adresse}, ${R.ville}`}</p>`;
       return;
     }
-    const s = statut();
     const options = creneauxRetrait();
     const retraitChoisi = options.includes(brouillon.retrait) ? brouillon.retrait : options[0];
     corps.innerHTML = `
@@ -640,7 +706,7 @@
             <div class="quantite petite" role="group" aria-label="Quantité de ${echap(p.nom)}">
               <button type="button" data-ligne-qte="${i}" data-delta="-1" aria-label="Retirer un">−</button>
               <output>${l.qte}</output>
-              <button type="button" data-ligne-qte="${i}" data-delta="1" aria-label="Ajouter un">+</button>
+              <button type="button" data-ligne-qte="${i}" data-delta="1" aria-label="Ajouter un"${l.qte >= 20 ? ' disabled' : ''}>+</button>
             </div>
             <button class="lien-discret" type="button" data-ligne-suppr="${i}">Supprimer</button>
           </div>
@@ -656,16 +722,15 @@
         <div class="champ"><label for="c-retrait">Heure de retrait</label>
           <select class="saisie" id="c-retrait" name="retrait">${options.map(o => `<option${o === retraitChoisi ? ' selected' : ''}>${echap(o)}</option>`).join('')}</select>
         </div>
-        <div class="champ"><label for="c-remarque">Un mot pour la cuisine ? <small>(facultatif)</small></label><input class="saisie" id="c-remarque" name="remarque" maxlength="140" value="${echap(brouillon.remarque)}" placeholder="Ex. couverts, sauce à part"></div>
+        <div class="champ"><label for="c-remarque">Un mot pour la cuisine ? <small>(facultatif)</small></label><input class="saisie" id="c-remarque" name="remarque" maxlength="140" value="${echap(brouillon.remarque)}" placeholder="Ex. couverts, sauce à part"></div>
         <p class="erreur" id="err-envoi" role="alert" hidden></p>
       </form>`;
-    panierOuvertA = Date.now();
     pied.innerHTML = `
       <div class="total"><span>Total</span><strong class="prix">${euros(totalPanier())}</strong></div>
       ${economie() > 0 ? `<p class="economie">${icone('check')}Vous économisez <b>${euros(economie())}</b> par rapport à la livraison Uber Eats</p>` : ''}
       ${parWhatsApp ? `<button class="btn btn-whatsapp btn-plein" type="button" data-envoyer>${icone('whatsapp')}Envoyer ma commande</button>
       <p class="petit-texte">WhatsApp s’ouvre avec votre commande déjà écrite : il suffit d’appuyer sur <b>Envoyer</b>. Vous payez sur place en la récupérant.</p>
-      ${R.telephone ? `<p class="petit-texte">Pas de WhatsApp ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a></p>` : ''}`
+      ${R.telephone ? `<p class="petit-texte">Pas de WhatsApp ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a></p>` : ''}`
       : `<button class="btn btn-plein" type="button" data-envoyer>${icone('tel')}Commander par téléphone</button>
       <p class="petit-texte">Votre commande s’affiche, prête à lire : vous appelez le ${R.telephone} et vous payez sur place.</p>`}`;
     /* APERÇU : tant que le gérant n'a pas signé, pas de commande en ligne, seulement par téléphone
@@ -708,9 +773,9 @@
     for (const type of ['boisson', 'dessert', 'accompagnement']) if (manque[type] && dispo(type).length) liste.push(dispo(type)[0]);
     for (const type of ['dessert', 'boisson', 'accompagnement']) if (manque[type]) for (const id of dispo(type)) if (liste.length < 3 && !liste.includes(id)) liste.push(id);
     if (!liste.length) return '';
-    /* Le titre dit ce qui est proposé : boissons seules, desserts seuls, sinon « Un petit plus ? » */
+    /* Le titre dit ce qui est proposé : boissons seules, desserts seuls, sinon « Un petit plus ? » */
     const types = new Set(liste.slice(0, 3).map(id => Object.keys(SUGGESTIONS).find(t => SUGGESTIONS[t].includes(id))));
-    const titre = types.size === 1 && types.has('boisson') ? 'Une boisson avec ça ?' : types.size === 1 && types.has('dessert') ? 'Un petit dessert ?' : 'Un petit plus ?';
+    const titre = types.size === 1 && types.has('boisson') ? 'Une boisson avec ça ?' : types.size === 1 && types.has('dessert') ? 'Un petit dessert ?' : 'Un petit plus ?';
     return `<div class="suggestions"><h3>${titre}</h3><div class="suggestions-liste">${liste.slice(0, 3).map(id => {
       const p = parId[id];
       return `<button class="suggestion" type="button" data-suggestion="${id}" aria-label="Ajouter ${echap(p.nom)}, ${euros(prixDe(p))}">
@@ -739,7 +804,7 @@
     const resume = noms.slice(0, 2).join(', ') + (noms.length > 2 ? ` et ${noms.length - 2} autre${noms.length > 3 ? 's' : ''}` : '');
     return `<div class="reprise reprise-${ou}">
       <span class="reprise-img">${detour(parId[d.lignes[0].id].photo, { alt: '', sizes: '64px' })}</span>
-      <div class="reprise-texte"><b>Comme la dernière fois ?</b><span>${echap(resume)} · <span class="prix">${euros(total)}</span></span></div>
+      <div class="reprise-texte"><b>Comme la dernière fois ?</b><span>${echap(resume)} · <span class="prix">${euros(total)}</span></span></div>
       <button class="btn btn-faim reprise-btn" type="button" data-recommander>Recommander</button>
     </div>`;
   }
@@ -755,6 +820,11 @@
     if (!d) return;
     d.lignes.forEach(l => ajouterAuPanier(l.id, { formule: l.formule, boisson: l.boisson || '', base: l.base || '', viandes: l.viandes || '', choix: l.choix || {}, note: l.note || '', qte: l.qte }));
     suivre('recommander');
+    ouvrirPanier();
+  }
+  /* L'heure d'ouverture sert à l'anti-robot : elle ne repart plus à zéro quand on change une quantité */
+  function ouvrirPanier() {
+    if (!panierDlg.open) panierOuvertA = Date.now();
     rendrePanier();
     ouvrirDialog(panierDlg);
   }
@@ -784,7 +854,7 @@
     const q = e.target.closest('[data-ligne-qte]');
     if (q) {
       const i = Number(q.dataset.ligneQte), l = panier[i];
-      l.qte += Number(q.dataset.delta);
+      l.qte = Math.min(20, l.qte + Number(q.dataset.delta));
       if (l.qte <= 0) panier.splice(i, 1);
       return sauver();
     }
@@ -806,7 +876,7 @@
     const s = e.target.closest('[data-ligne-suppr]');
     if (s) { panier.splice(Number(s.dataset.ligneSuppr), 1); return sauver(); }
     if (e.target.closest('[data-fermer-panier]')) return fermerDialog(panierDlg);
-    if (e.target.closest('[data-vider]')) { panier = []; commandeEnvoyee = false; sauver(); fermerDialog(panierDlg); return toast('Merci, à tout de suite !'); }
+    if (e.target.closest('[data-vider]')) { panier = []; commandeEnvoyee = false; oublierCommande(); sauver(); fermerDialog(panierDlg); return toast('Merci, à tout de suite !'); }
     if (e.target.closest('[data-retour]')) { commandeEnvoyee = false; return rendrePanier(); }
     if (e.target.closest('[data-envoyer]')) {
       const form = $('[data-commande]', panierDlg);
@@ -819,7 +889,20 @@
         return;
       }
       const nom = form.nom.value.trim().replace(/\s+/g, ' ');
-      if (!verifierChamp(form.nom, /^[\p{L}][\p{L}' -]{1,39}$/u.test(nom))) { form.nom.focus(); return; }
+      if (!verifierChamp(form.nom, /^\p{L}[\p{L}'’. -]{1,39}$/u.test(nom))) { form.nom.focus(); return; }
+      // Le panier est resté ouvert longtemps : l'heure choisie est peut-être passée
+      const heures = creneauxRetrait();
+      let retrait = form.retrait.value;
+      if (retrait.startsWith('Dès que') && heures[0].startsWith('Dès que')) retrait = heures[0];
+      if (!heures.includes(retrait) || brouillon.jour !== cleJour(maintenantParis().date)) {
+        brouillon.retrait = '';
+        rendrePanier();
+        const alerte = $('#err-envoi', panierDlg);
+        alerte.textContent = 'L’heure choisie n’est plus possible. Choisissez une nouvelle heure de retrait, puis envoyez.';
+        alerte.hidden = false;
+        $('#c-retrait', panierDlg).focus();
+        return;
+      }
       // Une commande par minute au maximum
       const derniere = Number(lire('entrenoues.dernier-envoi.v1', 0));
       const attente = Math.ceil((60000 - (Date.now() - derniere)) / 1000);
@@ -828,7 +911,7 @@
         errEnvoi.hidden = false;
         return;
       }
-      const f = { nom, retrait: form.retrait.value, remarque: form.remarque.value.trim() };
+      const f = { nom, retrait, remarque: form.remarque.value.trim() };
       ecrire('entrenoues.dernier-envoi.v1', Date.now());
       if (parWhatsApp) {
         window.open(`https://wa.me/${R.whatsapp}?text=${encodeURIComponent(messageWhatsApp(f))}`, '_blank', 'noopener');
@@ -848,6 +931,7 @@
     if (e.target.name === 'nom' && e.target.value.trim().length >= 2) verifierChamp(e.target, true);
     ecrire('entrenoues.client.v1', brouillon);
   });
+  panierDlg.addEventListener('submit', e => e.preventDefault());
   panierDlg.addEventListener('change', e => { if (e.target.name === 'retrait') { brouillon.retrait = e.target.value; ecrire('entrenoues.client.v1', brouillon); } });
 
   /* ---------- Toast ---------- */
@@ -862,18 +946,26 @@
   }
 
   /* ---------- Barre de navigation basse : rubrique active ---------- */
+  /* Allume la rubrique qui se trouve au milieu de l'écran ; aucune quand on est ailleurs (cave, réceptions…) */
   function brancherNavBasse() {
     const liens = $$('[data-nav-basse]');
-    if (!liens.length || !('IntersectionObserver' in window)) return;
+    if (!liens.length) return;
     const cibles = { haut: $('.hero'), carte: $('#carte'), infos: $('#infos') };
-    const visibles = new Map();
-    const obs = new IntersectionObserver(entrees => {
-      entrees.forEach(e => visibles.set(e.target, e.intersectionRatio));
-      let meilleur = 'haut', ratio = 0;
-      Object.entries(cibles).forEach(([cle, el]) => { const r = visibles.get(el) || 0; if (r > ratio) { ratio = r; meilleur = cle; } });
-      liens.forEach(l => l.classList.toggle('actif', l.dataset.navBasse === meilleur));
-    }, { threshold: [0, .15, .3, .5, .7] });
-    Object.values(cibles).forEach(el => el && obs.observe(el));
+    let attente = 0;
+    const maj = () => {
+      attente = 0;
+      const milieu = window.innerHeight / 2;
+      const actuel = Object.keys(cibles).find(cle => { const r = cibles[cle] && cibles[cle].getBoundingClientRect(); return r && r.top <= milieu && r.bottom > milieu; });
+      liens.forEach(l => {
+        const oui = l.dataset.navBasse === actuel;
+        l.classList.toggle('actif', oui);
+        if (oui) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      });
+    };
+    const demander = () => { if (!attente) attente = requestAnimationFrame(maj); };
+    window.addEventListener('scroll', demander, { passive: true });
+    window.addEventListener('resize', demander, { passive: true });
+    maj();
   }
 
   /* ---------- Délégation globale ---------- */
@@ -884,7 +976,7 @@
     if (o) { e.preventDefault(); return ouvrirFiche(o.dataset.ouvrirPlat, o.dataset.formule); }
     const r = e.target.closest('[data-rayon], [data-aller-rayon]');
     if (r) { e.preventDefault(); return choisirFiltre(r.dataset.rayon || r.dataset.allerRayon); }
-    if (e.target.closest('[data-ouvrir-panier]')) { suivre('ouverture-panier'); rendrePanier(); return ouvrirDialog(panierDlg); }
+    if (e.target.closest('[data-ouvrir-panier]')) { suivre('ouverture-panier'); return ouvrirPanier(); }
   });
 
   /* En-tête : fond plein dès qu'on quitte le haut de page */
@@ -894,6 +986,7 @@
 
   /* Blocs datés (soirée de fin d'année…) : disparaissent seuls après leur date */
   $$('[data-jusqua]').forEach(el => { if (Date.now() > new Date(el.dataset.jusqua + 'T23:59:59').getTime()) el.remove(); });
+  $$('[data-depuis]').forEach(el => { if (Date.now() >= new Date(el.dataset.depuis + 'T00:00:00').getTime()) el.hidden = false; });
 
   /* ---------- Démarrage ---------- */
   rendreDiapos();
@@ -917,8 +1010,10 @@
   });
   brancherNavBasse();
   surDefilement();
-  setInterval(majStatut, 60 * 1000);
+  const rafraichir = () => { majStatut(); rendreHoraires(); };
+  setInterval(rafraichir, 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) rafraichir(); }); // page rouverte plus tard
 
   /* Pour les tests */
-  window.__resto = { statut, creneauxRetrait, messageWhatsApp, panier: () => panier };
+  window.__resto = { statut, estFerie, creneauxRetrait, messageWhatsApp, panier: () => panier };
 })();

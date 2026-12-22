@@ -17,7 +17,8 @@
         document.getElementById(x.getAttribute('aria-controls')).hidden = !actif;
       });
       if (focus) b.focus();
-      b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calme ? 'auto' : 'smooth' });
+      /* On ne fait glisser que la rangée d'onglets, jamais la page */
+      onglets.scrollTo({ left: b.offsetLeft - onglets.offsetLeft - (onglets.clientWidth - b.offsetWidth) / 2, behavior: calme ? 'auto' : 'smooth' });
     };
     boutons.forEach((b, i) => {
       b.addEventListener('click', () => montrer(b));
@@ -45,7 +46,7 @@
       compte.textContent = `${n + 1} / ${vignettes.length}`;
       const suivante = new Image(); suivante.src = vignettes[(n + 1) % vignettes.length].dataset.grand;
     };
-    vignettes.forEach((v, i) => v.addEventListener('click', () => { retour = v; afficher(i); vis.showModal(); }));
+    vignettes.forEach((v, i) => v.addEventListener('click', () => { retour = v; afficher(i); vis.showModal(); document.body.classList.add('verrou'); }));
     $('[data-vis-prec]', vis).addEventListener('click', () => afficher(n - 1));
     $('[data-vis-suiv]', vis).addEventListener('click', () => afficher(n + 1));
     $('[data-vis-fermer]', vis).addEventListener('click', () => vis.close());
@@ -54,7 +55,7 @@
       if (e.key === 'ArrowRight') afficher(n + 1);
       if (e.key === 'ArrowLeft') afficher(n - 1);
     });
-    vis.addEventListener('close', () => { if (retour) retour.focus(); });
+    vis.addEventListener('close', () => { document.body.classList.remove('verrou'); if (retour) retour.focus({ preventScroll: true }); });
     let x0 = null;
     vis.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
     vis.addEventListener('touchend', e => {

@@ -50,6 +50,7 @@
         5: [['11:45', '14:00'], ['19:00', '21:45']],
         6: [['11:45', '14:00'], ['19:00', '21:45']],
       },
+      feriesSurReservation: true,       // jours fériés : pas d'ouverture sans réservation, donc pas de retrait non plus
       delaiPreparation: 30,             // minutes : cuisine faite à la minute
       diviseurPrix: 1,
       apercu: true,                     // APERÇU avant signature : bandeau + commande par téléphone seulement. À la signature : false.
@@ -66,7 +67,7 @@
       garniture: { titre: 'Votre garniture', etiquette: 'Garniture', liste: ['Frites maison', 'Salade verte', 'Garniture du jour'] },
       cuisson:   { titre: 'La cuisson', etiquette: 'Cuisson', liste: ['Bleue', 'Saignante', 'À point', 'Bien cuite'] },
       sauce:     { titre: 'Votre sauce', etiquette: 'Sauce', liste: SAUCES },
-      sauceSupp: { titre: 'Une sauce en plus ?', etiquette: 'Sauce en plus', liste: SAUCES, prix: 2.5, facultatif: true, max: 1 },
+      sauceSupp: { titre: 'Une sauce en plus ?', etiquette: 'Sauce en plus', liste: SAUCES, prix: 2.5, facultatif: true, max: 1 },
       pitchou:   { titre: 'Son plat', etiquette: 'Plat', liste: ['Tenders de poulet', 'Steak haché charolais'] },
       boissonEnfant: { titre: 'Sa boisson', etiquette: 'Boisson', liste: SOFTS },
       jus:       { titre: 'Le parfum', etiquette: 'Parfum', liste: ['Orange', 'Pomme', 'Ananas', 'ACE', 'Tomate', 'Abricot'] },

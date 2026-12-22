@@ -10,7 +10,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1c1815">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://entrenoues.convertweb.fr/">
+<link rel="canonical" href="https://convert-web.github.io/EntreNoues/">
 <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -20,8 +20,8 @@
 <meta property="og:site_name" content="L’Entre Noues">
 <meta property="og:title" content="L’Entre Noues · Restaurant traditionnel à Montereau">
 <meta property="og:description" content="Cuisine française du marché, face au parc des Noues. Formules du midi dès 25 €, plats à emporter, réceptions et traiteur.">
-<meta property="og:url" content="https://entrenoues.convertweb.fr/">
-<meta property="og:image" content="https://entrenoues.convertweb.fr/assets/img/og-image.jpg">
+<meta property="og:url" content="https://convert-web.github.io/EntreNoues/">
+<meta property="og:image" content="https://convert-web.github.io/EntreNoues/assets/img/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,7 +32,7 @@
 <link rel="preload" href="assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/photos/facade-1280.webp" imagesrcset="assets/img/photos/facade-800.webp 800w, assets/img/photos/facade-1280.webp 1280w, assets/img/photos/facade-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261221a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222c">
 
 <script type="application/ld+json">
 {
@@ -42,8 +42,8 @@
   "alternateName": "L’Entre Nous",
   "telephone": "+33 1 75 15 14 88",
   "email": "resa@lentrenoues.fr",
-  "url": "https://entrenoues.convertweb.fr/",
-  "image": "https://entrenoues.convertweb.fr/assets/img/og-image.jpg",
+  "url": "https://convert-web.github.io/EntreNoues/",
+  "image": "https://convert-web.github.io/EntreNoues/assets/img/og-image.jpg",
   "servesCuisine": ["Française", "Traditionnelle", "Cuisine du marché"],
   "priceRange": "€€",
   "paymentAccepted": "Espèces, Carte bancaire, Titres-restaurant, Chèque",
@@ -59,7 +59,7 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "15:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "18:30", "closes": "22:30" }
   ],
-  "hasMenu": "https://entrenoues.convertweb.fr/#carte",
+  "hasMenu": "https://convert-web.github.io/EntreNoues/#carte",
   "acceptsReservations": "True",
   "sameAs": ["https://www.facebook.com/restaurant.l.entre.noues", "https://www.instagram.com/restaurant_l_entre_noues/"]
 }
@@ -85,7 +85,7 @@
 </head>
 <body>
 <!-- APERÇU : à retirer à la signature du gérant -->
-<div class="apercu-bandeau" role="note"><span>Aperçu proposé par <a href="https://www.convertweb.fr/">ConvertWEB</a> : ce n’est pas encore le site officiel du restaurant.</span></div>
+<aside class="apercu-bandeau" aria-label="À propos de cet aperçu"><span>Aperçu proposé par <a href="https://www.convertweb.fr/">ConvertWEB</a> : ce n’est pas encore le site officiel du restaurant.</span></aside>
 
 <!-- Icônes -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -109,10 +109,10 @@
   <symbol id="i-ardoise" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="1.5"/><path d="M7 21l2-3M17 21l-2-3M7 9.5h6M7 13h9" stroke-linecap="round"/></g></symbol>
 </svg>
 
-<a class="sr" href="#carte">Aller à la carte</a>
 
 <!-- EN-TÊTE -->
 <header class="entete" id="entete">
+  <a class="sr" href="#carte">Aller à la carte</a>
   <div class="wrap entete-wrap">
     <a class="logo" href="#haut" aria-label="L’Entre Noues, retour en haut">
       <img class="logo-dessin" src="assets/img/logo-clair.webp" width="344" height="272" alt="">
@@ -189,7 +189,7 @@
           <img src="assets/img/photos/salle-ardoise-800.webp" width="800" height="600" alt="La salle, son mur rouge, son horloge et ses ardoises" loading="lazy" decoding="async">
           <p class="heure">midi</p>
           <h3>L’ardoise du midi</h3>
-          <p>Le chef a fait son marché. Entrée, plat, fromage ou dessert : de 25 à 38 €. Pensez à réserver.</p>
+          <p>Le chef a fait son marché. Entrée, plat, fromage ou dessert : de 25 à 38 €. Pensez à réserver.</p>
         </li>
         <li>
           <img src="assets/img/photos/terrasse-510.webp" width="510" height="383" alt="La terrasse, ses tables blanches et ses parasols" loading="lazy" decoding="async">
@@ -212,13 +212,13 @@
     <div class="wrap ardoise-grille">
       <div class="ardoise-tableau">
         <h2 id="titre-ardoise" class="craie craie-titre">L’ardoise du midi</h2>
-        <p class="ardoise-intro">Chaque matin, le chef Jérémy écrit une nouvelle ardoise avec ce que le marché de Rungis a de meilleur. Elle change tous les jours : appelez-nous pour la connaître.</p>
+        <p class="ardoise-intro">Chaque matin, le chef Jérémy écrit une nouvelle ardoise avec ce que le marché de Rungis a de meilleur. Elle change tous les jours : appelez-nous pour la connaître.</p>
         <ul class="formules" aria-label="Formules du midi">
-          <li><span class="craie formule-prix">25 €</span><span class="formule-detail">Entrée + plat<br><small>ou plat + fromage ou dessert</small></span></li>
-          <li><span class="craie formule-prix">30 €</span><span class="formule-detail">Entrée + plat<br><small>+ fromage ou dessert</small></span></li>
-          <li><span class="craie formule-prix">38 €</span><span class="formule-detail">Entrée + plat<br><small>+ fromage + dessert</small></span></li>
+          <li><span class="craie formule-prix">25 €</span><span class="formule-detail">Entrée + plat<br><small>ou plat + fromage ou dessert</small></span></li>
+          <li><span class="craie formule-prix">30 €</span><span class="formule-detail">Entrée + plat<br><small>+ fromage ou dessert</small></span></li>
+          <li><span class="craie formule-prix">38 €</span><span class="formule-detail">Entrée + plat<br><small>+ fromage + dessert</small></span></li>
         </ul>
-        <a class="btn btn-craie" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Qu’y a-t-il aujourd’hui ?</a>
+        <a class="btn btn-craie" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Qu’y a-t-il aujourd’hui ?</a>
       </div>
       <div class="deja">
         <p class="craie deja-titre">Déjà passés à l’ardoise…</p>
@@ -245,7 +245,7 @@
     <div class="wrap carte-wrap">
       <div class="carte-tete">
         <h2 class="titre" id="titre-carte">La carte</h2>
-        <p class="carte-intro">Toute la carte se commande aussi à emporter. Touchez un plat pour l’ajouter, indiquez votre prénom et l’heure de retrait : vous passez la chercher rue des Arches et vous réglez sur place.</p>
+        <p class="carte-intro">La carte se commande aussi à emporter, sauf les glaces et le café gourmand. Touchez un plat pour l’ajouter, indiquez votre prénom et l’heure de retrait : vous passez la chercher rue des Arches et vous réglez sur place.</p>
       </div>
       <div class="reprise-zone" data-reprise hidden></div>
       <div class="carte-outils">
@@ -257,18 +257,19 @@
         </label>
       </div>
       <div class="menu-papier">
-        <div class="grille-plats" data-carte aria-live="polite"></div>
-        <div class="vide" data-vide hidden><strong>Aucun plat trouvé</strong>Essayez un autre mot, par exemple « bœuf » ou « salade ».</div>
+        <p class="sr" role="status" data-compte-plats></p>
+        <div class="grille-plats" data-carte></div>
+        <div class="vide" data-vide hidden><strong>Aucun plat trouvé</strong>Essayez un autre mot, par exemple « bœuf » ou « salade ».</div>
         <div class="voir-plus"><button class="btn" type="button" data-voir-plus hidden>Voir plus</button></div>
       </div>
       <aside class="formules-carte" aria-label="Les formules de la carte, sur place">
         <ul>
-          <li><b>45 €</b> entrée + plat, ou plat + fromage ou dessert</li>
-          <li><b>58 €</b> entrée + plat + fromage ou dessert</li>
-          <li><b>65 €</b> entrée + plat + fromage + dessert</li>
+          <li><b>45 €</b> entrée + plat, ou plat + fromage ou dessert</li>
+          <li><b>58 €</b> entrée + plat + fromage ou dessert</li>
+          <li><b>65 €</b> entrée + plat + fromage + dessert</li>
         </ul>
       </aside>
-      <p class="carte-pied">Prix TTC · Garnitures : frites maison, salade verte ou garniture du jour · Sauces : fromagère, morilles et foie gras, poivre · Sauce supplémentaire : 2,50 € · Allergies, végétarien ou végan : <a href="#faq">dites-le-nous</a>, le chef adapte un plat sur mesure.</p>
+      <p class="carte-pied">Prix TTC · Garnitures : frites maison, salade verte ou garniture du jour · Sauces : fromagère, morilles et foie gras, poivre · Sauce supplémentaire : 2,50 € · Allergies, végétarien ou végan : <a href="#faq">dites-le-nous</a>, le chef adapte un plat sur mesure.</p>
     </div>
   </section>
 
@@ -286,71 +287,71 @@
         <div class="cave-onglets" role="tablist" aria-label="La carte des vins et des boissons" data-onglets><button type="button" role="tab" id="onglet-rouges" aria-controls="cave-rouges" aria-selected="true">Rouges</button><button type="button" role="tab" id="onglet-blancs" aria-controls="cave-blancs" aria-selected="false" tabindex="-1">Blancs</button><button type="button" role="tab" id="onglet-roses" aria-controls="cave-roses" aria-selected="false" tabindex="-1">Rosés</button><button type="button" role="tab" id="onglet-champagnes" aria-controls="cave-champagnes" aria-selected="false" tabindex="-1">Champagnes</button><button type="button" role="tab" id="onglet-degustation" aria-controls="cave-degustation" aria-selected="false" tabindex="-1">Whiskies &amp; rhums</button><button type="button" role="tab" id="onglet-bar" aria-controls="cave-bar" aria-selected="false" tabindex="-1">Le bar</button></div>
         <div class="cave-panneau" role="tabpanel" id="cave-rouges" aria-labelledby="onglet-rouges" tabindex="0"><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Loire</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Souple, gouleyant, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saumur-Champigny</span><b class="vin-nom">Les Valengenets</b><i class="vin-notes">Fruité, puissant, soyeux</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Souple, gouleyant, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saumur-Champigny</span><b class="vin-nom">Les Valengenets</b><i class="vin-notes">Fruité, puissant, soyeux</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 </ul>
 <h3 class="cave-region">Bourgogne</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Irancy</span><b class="vin-nom">Domaine Verret, « Fût de chêne »</b><i class="vin-notes">Fin, rond, puissant</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Mercurey</span><b class="vin-nom">André Ducal</b><i class="vin-notes">Frais, agréable, complexe</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>48,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Aloxe-Corton</span><b class="vin-nom">Louis Latour</b><i class="vin-notes">Intense, puissant, fruité</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>85,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Gevrey-Chambertin</span><b class="vin-nom">Bouchard Père et Fils</b><i class="vin-notes">Intense, animal, structuré</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>93,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Irancy</span><b class="vin-nom">Domaine Verret, « Fût de chêne »</b><i class="vin-notes">Fin, rond, puissant</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Mercurey</span><b class="vin-nom">André Ducal</b><i class="vin-notes">Frais, agréable, complexe</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>48,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Aloxe-Corton</span><b class="vin-nom">Louis Latour</b><i class="vin-notes">Intense, puissant, fruité</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>85,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Gevrey-Chambertin</span><b class="vin-nom">Bouchard Père et Fils</b><i class="vin-notes">Intense, animal, structuré</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>93,00</span></li>
 </ul>
 <h3 class="cave-region">Beaujolais</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saint-Amour</span><b class="vin-nom">La Victorine</b><i class="vin-notes">Fruité, souple, léger</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Morgon Côte de Py</span><b class="vin-nom">Mommessin, « Grandes Mises »</b><i class="vin-notes">Puissant, velouté, minéral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saint-Amour</span><b class="vin-nom">La Victorine</b><i class="vin-notes">Fruité, souple, léger</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Morgon Côte de Py</span><b class="vin-nom">Mommessin, « Grandes Mises »</b><i class="vin-notes">Puissant, velouté, minéral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
 <h3 class="cave-region">Rhône</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes-du-Rhône Villages</span><b class="vin-nom">CJVT, Plan de Dieu</b><i class="vin-notes">Soyeux, fruité, épicé</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Châteauneuf-du-Pape</span><b class="vin-nom">Barbelas</b><i class="vin-notes">Complexe, épices, fruits rouges</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>45,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes-du-Rhône Villages</span><b class="vin-nom">CJVT, Plan de Dieu</b><i class="vin-notes">Soyeux, fruité, épicé</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Châteauneuf-du-Pape</span><b class="vin-nom">Barbelas</b><i class="vin-notes">Complexe, épices, fruits rouges</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>45,00</span></li>
 </ul>
 <h3 class="cave-region">Languedoc-Roussillon</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Domaine de l’Aigle, pinot noir</b><i class="vin-notes">Souple, tendre, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>8,50</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Domaine de l’Aigle, pinot noir</b><i class="vin-notes">Souple, tendre, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>8,50</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
 <h3 class="cave-region">Bordeaux</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Bordeaux Supérieur</span><b class="vin-nom">Château Recougne</b><i class="vin-notes">Profond, épicé, long</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saint-Émilion</span><b class="vin-nom">Petit Fourney</b><i class="vin-notes">Ample, souple, frais</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>19,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Margaux</span><b class="vin-nom">La Sirène de Giscours, second vin du Château Giscours</b><i class="vin-notes">Complexe, généreux, profond</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>65,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Bordeaux Supérieur</span><b class="vin-nom">Château Recougne</b><i class="vin-notes">Profond, épicé, long</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saint-Émilion</span><b class="vin-nom">Petit Fourney</b><i class="vin-notes">Ample, souple, frais</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>19,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Margaux</span><b class="vin-nom">La Sirène de Giscours, second vin du Château Giscours</b><i class="vin-notes">Complexe, généreux, profond</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>65,00</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-blancs" aria-labelledby="onglet-blancs" tabindex="0" hidden><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Alsace</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Alsace pinot gris</span><b class="vin-nom">Le Pinot de Jo H.</b><i class="vin-notes">Intense, floral, rond</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Alsace pinot gris</span><b class="vin-nom">Le Pinot de Jo H.</b><i class="vin-notes">Intense, floral, rond</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 </ul>
 <h3 class="cave-region">Loire</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Aromatique, frais, vif</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Menetou-Salon</span><b class="vin-nom">Joseph Mellot, « Les Thureaux »</b><i class="vin-notes">Ample, fruité, aromatique</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>37,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Aromatique, frais, vif</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Menetou-Salon</span><b class="vin-nom">Joseph Mellot, « Les Thureaux »</b><i class="vin-notes">Ample, fruité, aromatique</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>37,00</span></li>
 </ul>
 <h3 class="cave-region">Bourgogne</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Chablis</span><b class="vin-nom">La Chablisienne, « Le Finage »</b><i class="vin-notes">Frais, floral, opulent</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>23,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Bourgogne chardonnay</span><b class="vin-nom">André Ducal, vieilles vignes</b><i class="vin-notes">Ample, gras, complexe</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Chablis</span><b class="vin-nom">La Chablisienne, « Le Finage »</b><i class="vin-notes">Frais, floral, opulent</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>23,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Bourgogne chardonnay</span><b class="vin-nom">André Ducal, vieilles vignes</b><i class="vin-notes">Ample, gras, complexe</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
-<h3 class="cave-region">Languedoc</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Gérard Bertrand, Domaine de l’Aigle, gewurztraminer</b><i class="vin-notes">Floral, expressif, minéral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<h3 class="cave-region">Languedoc-Roussillon</h3><ul class="cave-liste">
+<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Gérard Bertrand, Domaine de l’Aigle, gewurztraminer</b><i class="vin-notes">Floral, expressif, minéral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
 <h3 class="cave-region">Sud-Ouest</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Côtes de Gascogne</span><b class="vin-nom">XVIII Saint-Luc</b><i class="vin-notes">Moelleux, frais, équilibré</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Côtes de Gascogne</span><b class="vin-nom">XVIII Saint-Luc</b><i class="vin-notes">Moelleux, frais, équilibré</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-roses" aria-labelledby="onglet-roses" tabindex="0" hidden><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Provence</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes de Provence</span><b class="vin-nom">Cuvée du Golfe, Prestige</b><i class="vin-notes">Léger, frais, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>7,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes de Provence</span><b class="vin-nom">Château Minuty, « M de Minuty »</b><i class="vin-notes">Frais, fin, épuré</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes de Provence</span><b class="vin-nom">Cuvée du Golfe, Prestige</b><i class="vin-notes">Léger, frais, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>7,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes de Provence</span><b class="vin-nom">Château Minuty, « M de Minuty »</b><i class="vin-notes">Frais, fin, épuré</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
-<h3 class="cave-region">Languedoc</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Gérard Bertrand, Gris Blanc</b><i class="vin-notes">Pur, unique, cristallin</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<h3 class="cave-region">Languedoc-Roussillon</h3><ul class="cave-liste">
+<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Gérard Bertrand, Gris Blanc</b><i class="vin-notes">Pur, unique, cristallin</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-champagnes" aria-labelledby="onglet-champagnes" tabindex="0" hidden><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Champagne</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">Louis Constant</span><b class="vin-nom">Brut</b><i class="vin-notes">Fruité, complexe, équilibré</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>45,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">Louis Constant</span><b class="vin-nom">Brut rosé</b><i class="vin-notes">Fruité, complexe, élégant</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>48,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">Nicolas Feuillatte</span><b class="vin-nom">« Réserve exclusive »</b><i class="vin-notes">Franc, frais, fruité</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>35,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>60,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">Ruinart</span><b class="vin-nom">« R de Ruinart »</b><i class="vin-notes">Fin, délicat, floral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>115,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">Louis Constant</span><b class="vin-nom">Brut</b><i class="vin-notes">Fruité, complexe, équilibré</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>45,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">Louis Constant</span><b class="vin-nom">Brut rosé</b><i class="vin-notes">Fruité, complexe, élégant</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>48,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">Nicolas Feuillatte</span><b class="vin-nom">« Réserve exclusive »</b><i class="vin-notes">Franc, frais, fruité</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>35,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>60,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">Ruinart</span><b class="vin-nom">« R de Ruinart »</b><i class="vin-notes">Fin, délicat, floral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>115,00</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-degustation" aria-labelledby="onglet-degustation" tabindex="0" hidden><h3 class="cave-region">Whiskies <small>· 4 cl</small></h3><ul class="cave-liste">
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">États-Unis, Tennessee</span><b class="vin-nom">Jack Daniel’s</b><i class="vin-notes">Vanille, caramel et une touche de chêne blanc.</i></span><span class="cave-prix">6,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">États-Unis, Tennessee</span><b class="vin-nom">Jack Daniel’s Honey</b><i class="vin-notes">Vanille, caramel, chêne blanc et miel.</i></span><span class="cave-prix">7,50</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Glenfiddich 12 ans</b><i class="vin-notes">Doux et crémeux : fruits frais, notes épicées, chêne.</i></span><span class="cave-prix">7,50</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Glenfiddich 12 ans</b><i class="vin-notes">Doux et crémeux : fruits frais, notes épicées, chêne.</i></span><span class="cave-prix">7,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Japon</span><b class="vin-nom">Akashi</b><i class="vin-notes">Puissant et équilibré, finale épicée et boisée.</i></span><span class="cave-prix">8,00</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Oban 14 ans</b><i class="vin-notes">Ample : figues sèches, miel, feu de bois.</i></span><span class="cave-prix">9,50</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Japon</span><b class="vin-nom">Nikka</b><i class="vin-notes">Puissant et ferme : poivre, chêne, fruits mûrs, pommes caramélisées.</i></span><span class="cave-prix">9,50</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Oban 14 ans</b><i class="vin-notes">Ample : figues sèches, miel, feu de bois.</i></span><span class="cave-prix">9,50</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Japon</span><b class="vin-nom">Nikka</b><i class="vin-notes">Puissant et ferme : poivre, chêne, fruits mûrs, pommes caramélisées.</i></span><span class="cave-prix">9,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Talisker</b><i class="vin-notes">Fumée, épices et baies. Finale persistante et complexe.</i></span><span class="cave-prix">10,00</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Lagavulin 16 ans</b><i class="vin-notes">Fumé, fruits secs, orge maltée. Finale explosive sur la tourbe.</i></span><span class="cave-prix">12,00</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">France</span><b class="vin-nom">Guillon, finition Champagne</b><i class="vin-notes">Sec et floral, attaque franche et vive.</i></span><span class="cave-prix">14,00</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">France</span><b class="vin-nom">Guillon, finition Crozes-Hermitage</b><i class="vin-notes">Élégant et fruité : abricot, fleurs, fruits secs.</i></span><span class="cave-prix">14,00</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">France</span><b class="vin-nom">Guillon, finition Crozes-Hermitage</b><i class="vin-notes">Élégant et fruité : abricot, fleurs, fruits secs.</i></span><span class="cave-prix">14,00</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">France</span><b class="vin-nom">Guillon Omega</b><i class="vin-notes">Doux et fruité, attaque sèche et ronde. Longueur élégante.</i></span><span class="cave-prix">20,00</span></li>
 </ul><h3 class="cave-region">Rhums <small>· 4 cl</small></h3><ul class="cave-liste">
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Philippines</span><b class="vin-nom">Don Papa Baroko</b><i class="vin-notes">Vanille, miel et fruits confits.</i></span><span class="cave-prix">9,50</span></li>
@@ -358,9 +359,9 @@
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Martinique</span><b class="vin-nom">Clément VSOP</b><i class="vin-notes">Boisé, vanillé, une touche de coco.</i></span><span class="cave-prix">9,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Barbade</span><b class="vin-nom">Bumbu Original</b><i class="vin-notes">Banane, vanille, cannelle, noix grillées, zeste d’orange.</i></span><span class="cave-prix">9,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Cuba</span><b class="vin-nom">Eminente</b><i class="vin-notes">Vanille fumée, café, raspadura, gingembre, poivre du Sichuan.</i></span><span class="cave-prix">11,50</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Venezuela</span><b class="vin-nom">Santa Teresa 1796</b><i class="vin-notes">Boisé et fumé : coco, miel, chocolat, café, banane séchée.</i></span><span class="cave-prix">12,50</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Venezuela</span><b class="vin-nom">Santa Teresa 1796</b><i class="vin-notes">Boisé et fumé : coco, miel, chocolat, café, banane séchée.</i></span><span class="cave-prix">12,50</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-bar" aria-labelledby="onglet-bar" tabindex="0" hidden><div class="bar-grille">
-<div class="bar-bloc"><h3 class="cave-region">Apéritifs</h3><ul class="bar-liste">
+<div class="bar-bloc"><h3 class="cave-region">Apéritifs</h3><p class="bar-note">4 cl, sauf si c’est indiqué</p><ul class="bar-liste">
 <li><span>Ricard, 2 cl</span><span class="points" aria-hidden="true"></span><b>3,00</b></li>
 <li><span>Martini</span><span class="points" aria-hidden="true"></span><b>5,50</b></li>
 <li><span>Porto</span><span class="points" aria-hidden="true"></span><b>5,50</b></li>
@@ -372,9 +373,9 @@
 <li><span>Gin Bombay</span><span class="points" aria-hidden="true"></span><b>6,00</b></li>
 <li><span>Suze</span><span class="points" aria-hidden="true"></span><b>5,50</b></li>
 <li><span>Kir au vin blanc, 12 cl</span><span class="points" aria-hidden="true"></span><b>4,00</b></li>
-<li><span>Kir royal</span><span class="points" aria-hidden="true"></span><b>9,50</b></li>
+<li><span>Kir royal, 12 cl</span><span class="points" aria-hidden="true"></span><b>9,50</b></li>
 </ul></div>
-<div class="bar-bloc"><h3 class="cave-region">Digestifs</h3><ul class="bar-liste">
+<div class="bar-bloc"><h3 class="cave-region">Digestifs, 4 cl</h3><ul class="bar-liste">
 <li><span>Cognac</span><span class="points" aria-hidden="true"></span><b>7,00</b></li>
 <li><span>Armagnac</span><span class="points" aria-hidden="true"></span><b>7,00</b></li>
 <li><span>Calvados</span><span class="points" aria-hidden="true"></span><b>6,00</b></li>
@@ -382,20 +383,20 @@
 <li><span>Limoncello</span><span class="points" aria-hidden="true"></span><b>5,50</b></li>
 <li><span>Baileys</span><span class="points" aria-hidden="true"></span><b>5,50</b></li>
 </ul></div>
-<div class="bar-bloc"><h3 class="cave-region">Cocktails, 20 cl</h3><p class="bar-note">Existent aussi sans alcool, à 7,00 €</p><ul class="bar-liste">
+<div class="bar-bloc"><h3 class="cave-region">Cocktails, 20 cl</h3><p class="bar-note">Mojito, spritz et planteur existent aussi sans alcool, à 7,00 €</p><ul class="bar-liste">
 <li><span>Mojito</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 <li><span>Spritz</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 <li><span>Planteur</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 <li><span>Americano</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 </ul></div>
-<div class="bar-bloc"><h3 class="cave-region">Bières pression</h3><p class="bar-note">25 cl / 50 cl · Picon : +1,00 €</p><ul class="bar-liste">
+<div class="bar-bloc"><h3 class="cave-region">Bières pression</h3><p class="bar-note">25 cl / 50 cl · Picon : +1,00 €</p><ul class="bar-liste">
 <li><span>Pelforth</span><span class="points" aria-hidden="true"></span><b>3,00 / 5,50</b></li>
 <li><span>Affligem</span><span class="points" aria-hidden="true"></span><b>4,50 / 8,50</b></li>
 <li><span>Panaché</span><span class="points" aria-hidden="true"></span><b>2,80 / 5,00</b></li>
 <li><span>Monaco</span><span class="points" aria-hidden="true"></span><b>3,00 / 5,50</b></li>
 <li><span>La bière du moment</span><span class="points" aria-hidden="true"></span><b>4,90 / 9,50</b></li>
 </ul></div>
-<div class="bar-bloc"><h3 class="cave-region">Bières bouteille</h3><ul class="bar-liste">
+<div class="bar-bloc"><h3 class="cave-region">Bières bouteille, 33 cl</h3><ul class="bar-liste">
 <li><span>Terrano ambrée</span><span class="points" aria-hidden="true"></span><b>5,00</b></li>
 <li><span>Desperados</span><span class="points" aria-hidden="true"></span><b>5,00</b></li>
 <li><span>Heineken 0.0</span><span class="points" aria-hidden="true"></span><b>4,00</b></li>
@@ -414,17 +415,18 @@
 <li><span>Irish coffee</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 </ul></div>
 <div class="bar-bloc"><h3 class="cave-region">Sans alcool</h3><ul class="bar-liste">
-<li><span>Coca-Cola, Coca-Cola Zéro, Orangina, Schweppes Agrum ou Tonic, 33 cl</span><span class="points" aria-hidden="true"></span><b>3,50</b></li>
+<li><span>Coca-Cola ou Coca-Cola Zéro, 33 cl</span><span class="points" aria-hidden="true"></span><b>3,50</b></li>
+<li><span>Orangina, Schweppes Agrum ou Tonic, 25 cl</span><span class="points" aria-hidden="true"></span><b>3,50</b></li>
 <li><span>Lipton Ice Tea pêche, 25 cl</span><span class="points" aria-hidden="true"></span><b>3,50</b></li>
 <li><span>Jus de fruits Pago, 20 cl</span><span class="points" aria-hidden="true"></span><b>3,50</b></li>
-<li><span>Limonade</span><span class="points" aria-hidden="true"></span><b>3,00</b></li>
-<li><span>Sirop à l’eau, 13 parfums</span><span class="points" aria-hidden="true"></span><b>3,00</b></li>
+<li><span>Limonade, 25 cl</span><span class="points" aria-hidden="true"></span><b>3,00</b></li>
+<li><span>Sirop à l’eau, 25 cl, 13 parfums</span><span class="points" aria-hidden="true"></span><b>3,00</b></li>
 <li><span>Vittel ou San Pellegrino, 50 cl / 1 l</span><span class="points" aria-hidden="true"></span><b>3,50 / 4,50</b></li>
 <li><span>Perrier, 33 cl</span><span class="points" aria-hidden="true"></span><b>3,50</b></li>
 </ul></div>
 </div>
-<p class="bar-note bar-note-fin">Kir et kir royal : cassis, mûre, pêche, framboise ou châtaigne, coquelicot +1,00 €. Sirops : grenadine, menthe, menthe glaciale, cassis, fraise, pêche, cerise, citron, mangue, violette, kiwi, pamplemousse, framboise.</p></div>
-        <p class="cave-pied">Vins du moment : demandez notre sélection. Prix TTC en euros, pour les vins servis sur place.<br>L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente d’alcool interdite aux mineurs.</p>
+<p class="bar-note bar-note-fin">Kir et kir royal : cassis, mûre, pêche, framboise ou châtaigne, coquelicot +1,00 €. Sirops : grenadine, menthe, menthe glaciale, cassis, fraise, pêche, cerise, citron, mangue, violette, kiwi, pamplemousse, framboise.</p></div>
+        <p class="cave-pied">Vins du moment : demandez notre sélection. Prix TTC en euros, pour les vins servis sur place.<br>L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente d’alcool interdite aux mineurs.</p>
       </div>
     </div>
   </section>
@@ -438,7 +440,7 @@
       </figure>
       <div class="maison-texte">
         <h2 class="titre" id="titre-maison">Pour Jérémy, tout commence par le produit.</h2>
-        <p>En cuisine, le chef <b>Jérémy</b> part des bases de la cuisine française et y met sa touche. Tout commence par le produit : il le choisit chez les professionnels du <b>marché de Rungis</b>, frais et de saison.</p>
+        <p>En cuisine, le chef <b>Jérémy</b> part des bases de la cuisine française et y met sa touche. Tout commence par le produit : il le choisit chez les professionnels du <b>marché de Rungis</b>, frais et de saison.</p>
         <p>En salle comme en cuisine, l’équipe a fait ses classes dans de belles maisons. On vient ici pour un déjeuner rapide en semaine ou pour un vrai repas entre amis, à prix raisonnable.</p>
         <ul class="atouts">
           <li><svg aria-hidden="true"><use href="#i-couverts"/></svg><span><b>92 places</b> dans une salle climatisée</span></li>
@@ -461,7 +463,7 @@
     <div class="wrap">
       <div class="receptions-tete">
         <h2 class="titre titre-clair" id="titre-receptions">Réceptions, séminaires &amp; traiteur</h2>
-        <p>Anniversaire, mariage, baptême, repas d’entreprise : on vous reçoit dans notre salle climatisée privatisable, ou on cuisine pour vous et vous recevez chez vous, partout en Seine-et-Marne. Un seul menu pour toute la tablée, construit avec vous.</p>
+        <p>Anniversaire, mariage, baptême, repas d’entreprise : on vous reçoit dans notre salle climatisée privatisable, ou on cuisine pour vous et vous recevez chez vous, partout en Seine-et-Marne. Un seul menu pour toute la tablée, construit avec vous.</p>
       </div>
       <div class="traiteur-grille">
         <article class="offre">
@@ -470,9 +472,9 @@
             <h3>Repas chaud traditionnel</h3>
             <p class="offre-pour">Anniversaires, repas de famille</p>
             <ul class="offre-prix">
-              <li><b>25 €</b> entrée + plat, ou plat + fromage ou dessert</li>
-              <li><b>30 €</b> entrée + plat + fromage ou dessert</li>
-              <li><b>38 €</b> entrée + plat + fromage + dessert</li>
+              <li><b>25 €</b> entrée + plat, ou plat + fromage ou dessert</li>
+              <li><b>30 €</b> entrée + plat + fromage ou dessert</li>
+              <li><b>38 €</b> entrée + plat + fromage + dessert</li>
             </ul>
             <details class="offre-menu"><summary>Voir un exemple de menu</summary><dl>
               <dt>Entrée au choix</dt><dd>Crottin de chèvre rôti au thym et au miel, jambon de Serrano</dd><dd>Tarte fine de rouget, fondue de poireaux au beurre d’orange safrané</dd>
@@ -488,16 +490,16 @@
             <h3>Repas gastronomique</h3>
             <p class="offre-pour">Mariages, événements habillés</p>
             <ul class="offre-prix">
-              <li><b>45 €</b> entrée + plat, ou plat + fromage ou dessert</li>
-              <li><b>58 €</b> entrée + plat + fromage ou dessert</li>
-              <li><b>65 €</b> entrée + plat + fromage + dessert</li>
+              <li><b>45 €</b> entrée + plat, ou plat + fromage ou dessert</li>
+              <li><b>58 €</b> entrée + plat + fromage ou dessert</li>
+              <li><b>65 €</b> entrée + plat + fromage + dessert</li>
             </ul>
             <details class="offre-menu"><summary>Voir un exemple de menu</summary><dl>
               <dt>Entrée au choix</dt><dd>Foie gras</dd><dd>Salade périgourdine</dd>
               <dt>Plat au choix</dt><dd>Noix de Saint-Jacques</dd><dd>Filet de bœuf Rossini</dd>
               <dt>Fromage</dt><dd>Assiette de fromages de nos régions</dd>
               <dt>Dessert au choix</dt><dd>Profiteroles</dd><dd>Paris-Brest</dd>
-            </dl><p>Une cuisine plus élaborée : foie gras, Saint-Jacques, filet de bœuf…</p></details>
+            </dl><p>Une cuisine plus élaborée : foie gras, Saint-Jacques, filet de bœuf…</p></details>
           </div>
         </article>
         <article class="offre">
@@ -506,7 +508,7 @@
             <h3>Buffet froid</h3>
             <p class="offre-pour">Cocktails, fêtes et associations</p>
             <ul class="offre-prix">
-              <li class="li-large"><b>dès 22 €</b> entrée + plat, ou plat + dessert</li>
+              <li class="li-large"><b>dès 22 €</b> entrée + plat, ou plat + dessert</li>
             </ul>
             <details class="offre-menu"><summary>Voir un exemple de buffet</summary><dl>
               <dt>Entrée au choix</dt><dd>Charcuterie et crudités</dd><dd>Terrine de poissons</dd>
@@ -524,7 +526,7 @@
         <div class="receptions-textes">
           <h3>Une salle rien que pour vous</h3>
           <p>Notre salle climatisée de 92 places se privatise pour vos séminaires, repas d’affaires, anniversaires et repas de famille.</p>
-          <p>Pour une fête de famille comme pour un repas d’entreprise, on construit le menu avec vous, avec des produits frais et de saison. Selon le nombre d’invités, le buffet ou le service à table, comptez <b>de 22 € à 65 € par personne</b>. Appelez-nous pour un devis.</p>
+          <p>Pour une fête de famille comme pour un repas d’entreprise, on construit le menu avec vous, avec des produits frais et de saison. Selon le nombre d’invités, le buffet ou le service à table, comptez <b>de 22 € à 65 € par personne</b>. Appelez-nous pour un devis.</p>
         </div>
       </div>
       <div class="receptions-cta">
@@ -539,7 +541,7 @@
     <div class="wrap">
       <div class="soirees-tete">
         <h2 class="titre" id="titre-soirees">Les dîners-concerts</h2>
-        <p>Plusieurs fois par an, la salle se transforme : un bon dîner, des chansons en direct avec <b>Marc Kevin et Scarlett</b>, puis la piste de danse. Les places partent vite, réservez par téléphone.</p>
+        <p>Plusieurs fois par an, la salle se transforme : un bon dîner, des chansons en direct avec <b>Marc Kevin et Scarlett</b>, puis la piste de danse. Les places partent vite, réservez par téléphone.</p>
       </div>
 
       <article class="reveillon" data-jusqua="2026-12-31" aria-labelledby="titre-reveillon">
@@ -547,10 +549,10 @@
         <div class="menu-fete">
           <p class="menu-fete-date">jeudi 31 décembre</p>
           <h3 id="titre-reveillon">Menu de la Saint-Sylvestre</h3>
-          <p class="menu-fete-prix"><b>100 €</b> par personne</p>
+          <p class="menu-fete-prix"><b>100 €</b> par personne</p>
           <dl>
             <dt>Apéritif</dt><dd>Kir pétillant et ses amuse-bouches</dd>
-            <dt>Entrée</dt><dd>Déclinaison de foie gras : crème brûlée au foie gras, foie gras poêlé aux griottines, terrine à la liqueur de coquelicot, brioche aux figues et chutney d’oignon rouge</dd><dd class="ou">ou</dd><dd>Assiette du pêcheur au beurre d’orange safrané : saumon fumé maison et ses toasts, crousti de Saint-Jacques à la fondue de poireaux, gambas</dd>
+            <dt>Entrée</dt><dd>Déclinaison de foie gras : crème brûlée au foie gras, foie gras poêlé aux griottines, terrine à la liqueur de coquelicot, brioche aux figues et chutney d’oignon rouge</dd><dd class="ou">ou</dd><dd>Assiette du pêcheur au beurre d’orange safrané : saumon fumé maison et ses toasts, crousti de Saint-Jacques à la fondue de poireaux, gambas</dd>
             <dt>Trou normand</dt><dd>Sorbet pomme et calvados</dd>
             <dt>Plat</dt><dd>Grenadin de veau façon périgourdine</dd><dd class="ou">ou</dd><dd>Médaillon de lotte au beurre de cassis</dd><dd class="menu-fete-garni">Pommes de terre grenaille, carottes fanes et pois gourmands rôtis au beurre clarifié truffé</dd>
             <dt>Fromages</dt><dd>Brie de Meaux, saint-nectaire fermier et pont-l’évêque</dd>
@@ -558,6 +560,7 @@
           </dl>
           <p class="menu-fete-cafe">Café offert</p>
           <p class="menu-fete-alerte" data-jusqua="2026-12-19">Réservation avant le 19 décembre, places limitées.</p>
+          <p class="menu-fete-alerte" data-depuis="2026-12-20" hidden>Les réservations étaient à faire avant le 19 décembre. Appelez-nous pour savoir s’il reste des places.</p>
           <a class="btn btn-or" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Réserver au 01 75 15 14 88</a>
         </div>
       </article>
@@ -565,7 +568,7 @@
       <div class="programme">
         <h3 class="programme-titre">Les soirées de l’année 2026</h3>
         <ol class="programme-liste">
-          <li><time datetime="2026-02-14"><b>14</b> févr.</time><span><b>Saint-Valentin</b>Une soirée 100 % romantique, en live</span></li>
+          <li><time datetime="2026-02-14"><b>14</b> févr.</time><span><b>Saint-Valentin</b>Une soirée 100 % romantique, en live</span></li>
           <li><time datetime="2026-03-14"><b>14</b> mars</time><span><b>Années 60, «&nbsp;Salut les copains&nbsp;»</b>Ambiance musicale en live, ça va twister</span></li>
           <li><time datetime="2026-04-11"><b>11</b> avril</time><span><b>Soirée blanche, ambiance Saint-Tropez</b>Spectacle de variétés, tenue blanche obligatoire</span></li>
           <li><time datetime="2026-05-09"><b>9</b> mai</time><span><b>Stars 80 Forever</b>Venez danser, chanter et vibrer</span></li>
@@ -613,7 +616,7 @@
       <div class="infos-col">
         <h3 class="sous-titre">Horaires</h3>
         <table class="horaires" data-horaires><caption class="sr">Horaires d’ouverture</caption><tbody></tbody></table>
-        <p class="infos-note">Le soir du lundi au jeudi et le dimanche midi : groupes de 20 personnes et plus, sur réservation. Ouvert aussi les jours de fête (fête des Mères, des Pères…) et pendant les événements du parc des Noues, comme les journées Napoléon. Jours fériés : sur réservation.</p>
+        <p class="infos-note">Le soir du lundi au jeudi et le dimanche midi : groupes de 20 personnes et plus, sur réservation. Ouvert aussi les jours de fête (fête des Mères, des Pères…) et pendant les événements du parc des Noues, comme les journées Napoléon. Jours fériés : sur réservation.</p>
       </div>
     </div>
   </section>
@@ -623,16 +626,16 @@
     <div class="wrap faq-wrap">
       <h2 class="titre" id="titre-faq">Questions pratiques</h2>
       <div class="faq-liste">
-        <details><summary>Comment réserver une table ?</summary><p>Les réservations se font par téléphone, au <a href="tel:+33175151488">01 75 15 14 88</a>.</p></details>
-        <details><summary>Peut-on commander à emporter ?</summary><p>Oui. Choisissez vos plats sur la carte, indiquez votre prénom et l’heure de retrait, puis envoyez la commande. Vous la récupérez au 22 rue des Arches et vous payez sur place.</p></details>
-        <details><summary>Quelle est la formule du midi ?</summary><p>Le chef écrit chaque jour une nouvelle ardoise selon le marché. Entrée et plat, ou plat et fromage ou dessert : 25 €. Entrée, plat et fromage ou dessert : 30 €. Entrée, plat, fromage et dessert : 38 €.</p></details>
-        <details><summary>Peut-on venir en groupe ou privatiser la salle ?</summary><p>Oui. La salle climatisée accueille jusqu’à 92 personnes pour un séminaire, un anniversaire ou un repas de famille. Le soir du lundi au jeudi et le dimanche midi, nous ouvrons pour les groupes de 20 personnes et plus, sur réservation.</p></details>
-        <details><summary>Où se garer ?</summary><p>Le parking du parc des Noues est juste en face du restaurant.</p></details>
-        <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Espèces, carte bancaire, titres-restaurant et chèque.</p></details>
-        <details><summary>Vous avez des allergies ou vous êtes végétarien ?</summary><p>Dites-le-nous en réservant ou en début de repas : le chef adapte les plats, et vous prépare un plat sur mesure si vous êtes végétarien ou végan.</p><p>Nos plats peuvent contenir les 14 allergènes réglementaires : gluten, crustacés, œufs, poissons, arachides, soja, lait, fruits à coque, céleri, moutarde, sésame, sulfites, lupin et mollusques.</p></details>
-        <details><summary>Peut-on repartir avec une bouteille de vin ?</summary><p>Oui. Si un vin de notre cave vous a plu pendant le repas, vous pouvez repartir avec une bouteille. Demandez-nous en salle.</p></details>
-        <details><summary>Comment réserver un dîner-concert ?</summary><p>Par téléphone, au <a href="tel:+33175151488">01 75 15 14 88</a>. Les places sont limitées : réservez dès que la date est annoncée.</p></details>
-        <details><summary>Vous cherchez « L’Entre Nous » à Montereau ?</summary><p>Vous êtes au bon endroit : notre nom s’écrit L’Entre Noues, comme le parc des Noues, juste en face du restaurant, au 22 rue des Arches.</p></details>
+        <details><summary>Comment réserver une table ?</summary><p>Les réservations se font par téléphone, au <a href="tel:+33175151488">01 75 15 14 88</a>.</p></details>
+        <details><summary>Peut-on commander à emporter ?</summary><p>Oui. Choisissez vos plats sur la carte, indiquez votre prénom et l’heure de retrait, puis envoyez la commande. Vous la récupérez au 22 rue des Arches et vous payez sur place.</p></details>
+        <details><summary>Quelle est la formule du midi ?</summary><p>Le chef écrit chaque jour une nouvelle ardoise selon le marché. Entrée et plat, ou plat et fromage ou dessert : 25 €. Entrée, plat et fromage ou dessert : 30 €. Entrée, plat, fromage et dessert : 38 €.</p></details>
+        <details><summary>Peut-on venir en groupe ou privatiser la salle ?</summary><p>Oui. La salle climatisée accueille jusqu’à 92 personnes pour un séminaire, un anniversaire ou un repas de famille. Le soir du lundi au jeudi et le dimanche midi, nous ouvrons pour les groupes de 20 personnes et plus, sur réservation.</p></details>
+        <details><summary>Où se garer ?</summary><p>Le parking du parc des Noues est juste en face du restaurant.</p></details>
+        <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Espèces, carte bancaire, titres-restaurant et chèque.</p></details>
+        <details><summary>Vous avez des allergies ou vous êtes végétarien ?</summary><p>Dites-le-nous en réservant ou en début de repas : le chef adapte les plats, et vous prépare un plat sur mesure si vous êtes végétarien ou végan.</p><p>Nos plats peuvent contenir les 14 allergènes réglementaires : gluten, crustacés, œufs, poissons, arachides, soja, lait, fruits à coque, céleri, moutarde, sésame, sulfites, lupin et mollusques.</p></details>
+        <details><summary>Peut-on repartir avec une bouteille de vin ?</summary><p>Oui. Si un vin de notre cave vous a plu pendant le repas, vous pouvez repartir avec une bouteille. Demandez-nous en salle.</p></details>
+        <details><summary>Comment réserver un dîner-concert ?</summary><p>Par téléphone, au <a href="tel:+33175151488">01 75 15 14 88</a>. Les places sont limitées : réservez dès que la date est annoncée.</p></details>
+        <details><summary>Vous cherchez « L’Entre Nous » à Montereau ?</summary><p>Vous êtes au bon endroit : notre nom s’écrit L’Entre Noues, comme le parc des Noues, juste en face du restaurant, au 22 rue des Arches.</p></details>
       </div>
     </div>
   </section>
@@ -714,9 +717,9 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/donnees.js?v=20261221a"></script>
-<script src="js/site.js?v=20261221a"></script>
-<script src="js/maison.js?v=20261221a" defer></script>
-<script src="js/consentement.js?v=20261221a" defer></script>
+<script src="js/donnees.js?v=20261222c"></script>
+<script src="js/site.js?v=20261222c"></script>
+<script src="js/maison.js?v=20261222c" defer></script>
+<script src="js/consentement.js?v=20261222c" defer></script>
 </body>
 </html>

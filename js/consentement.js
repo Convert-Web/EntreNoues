@@ -73,7 +73,8 @@
       const [nom, domaine] = el.dataset.email.split('|');
       const adresse = `${nom}@${domaine}`;
       if (el.tagName === 'A') el.href = `mailto:${adresse}`;
-      if (!el.textContent.trim() || el.dataset.emailTexte !== undefined) el.textContent = adresse;
+      const texte = el.querySelector('span') || el; // un bouton garde son icône
+      if (!el.textContent.trim() || el.dataset.emailTexte !== undefined) texte.textContent = adresse;
     });
   }
 

@@ -893,7 +893,7 @@
       // Le panier est resté ouvert longtemps : l'heure choisie est peut-être passée
       const heures = creneauxRetrait();
       let retrait = form.retrait.value;
-      if (retrait.startsWith('Dès que') && heures[0].startsWith('Dès que')) retrait = heures[0];
+      if (retrait.startsWith('Dès que') && (heures[0] || '').startsWith('Dès que')) retrait = heures[0];
       if (!heures.includes(retrait) || brouillon.jour !== cleJour(maintenantParis().date)) {
         brouillon.retrait = '';
         rendrePanier();

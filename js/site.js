@@ -37,7 +37,7 @@
      Un plat sans photo affiche le dessin du logo. */
   const detourPlat = p => (p && p.photo) || '';
   function detour(cle, { alt = '', lazy = true, cls = '', sizes = '120px' } = {}) {
-    if (!cle) return `<img class="${cls} sans-photo" src="assets/img/dessin.svg" width="1230" height="966" alt=""${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+    if (!cle) return `<img class="${cls} sans-photo" src="assets/img/logo-sombre.webp" width="344" height="272" alt=""${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
     const base = `assets/img/photos/${cle}`;
     return `<img class="${cls}" src="${base}-340.webp" srcset="${base}-340.webp 340w, ${base}-510.webp 510w" sizes="${sizes}" width="340" height="340" alt="${echap(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
   }
@@ -294,8 +294,7 @@
   /* Le bouton du rayon qu'on est en train de regarder s'allume tout seul pendant qu'on fait défiler la carte */
   function majRayonActif(force) {
     if (enSections()) {
-      const rf = $('.filtres').getBoundingClientRect();
-      const limiteHaut = (rf.height > 120 ? rf.top : rf.bottom) + 40; // sur ordinateur, les rayons sont en colonne à gauche
+      const limiteHaut = ($('.filtres').getBoundingClientRect().bottom || 0) + 40;
       let actif = T.categories[0].id;
       $$('[data-section]').forEach(h => { if (h.getBoundingClientRect().top <= limiteHaut) actif = h.dataset.section; });
       if (actif === rayonActif && !force) return;
@@ -384,7 +383,7 @@
     const auj = maintenantParis().jour;
     $('[data-horaires] tbody').innerHTML = [1, 2, 3, 4, 5, 6, 0].map(j => {
       const c = creneaux(j);
-      const txt = c.length ? c.map(([a, b]) => `<span>${enHeure(a)} – ${enHeure(b)}</span>`).join('<i> · </i>') : 'Fermé';
+      const txt = c.length ? c.map(([a, b]) => `${enHeure(a)} – ${enHeure(b)}`).join(' · ') : 'Fermé';
       return `<tr class="${j === auj ? 'aujourdhui' : ''}"><td>${JOURS[j]}${j === auj ? ' (aujourd’hui)' : ''}</td><td>${txt}</td></tr>`;
     }).join('');
     if (!$('[data-titres]')) return;
@@ -622,7 +621,7 @@
       return;
     }
     if (!panier.length) {
-      corps.innerHTML = `${blocReprise('panier')}<div class="panier-vide"><img src="assets/img/dessin.svg" width="1230" height="966" alt="" loading="lazy"><strong>Votre panier est vide</strong><p>Choisissez vos plats sur la carte : on les prépare, vous passez les chercher au 22 rue des Arches.</p><a class="btn" href="#carte" data-fermer-panier>Voir la carte</a></div>`;
+      corps.innerHTML = `${blocReprise('panier')}<div class="panier-vide"><img src="assets/img/logo-sombre.webp" width="344" height="272" alt="" loading="lazy"><strong>Votre panier est vide</strong><p>Choisissez vos plats sur la carte : on les prépare, vous passez les chercher au 22 rue des Arches.</p><a class="btn" href="#carte" data-fermer-panier>Voir la carte</a></div>`;
       pied.innerHTML = `<p class="petit-texte">${R.telephone ? `Une question ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a>` : `À emporter au ${R.adresse}, ${R.ville}`}</p>`;
       return;
     }
@@ -665,7 +664,7 @@
       <div class="total"><span>Total</span><strong class="prix">${euros(totalPanier())}</strong></div>
       ${economie() > 0 ? `<p class="economie">${icone('check')}Vous économisez <b>${euros(economie())}</b> par rapport à la livraison Uber Eats</p>` : ''}
       ${parWhatsApp ? `<button class="btn btn-whatsapp btn-plein" type="button" data-envoyer>${icone('whatsapp')}Envoyer ma commande</button>
-      <p class="petit-texte">WhatsApp s’ouvre avec votre commande déjà écrite : il suffit d’appuyer sur <b>Envoyer</b>. Vous payez sur place en la récupérant.</p>
+      <p class="petit-texte">WhatsApp s’ouvre avec votre commande déjà écrite : il suffit d’appuyer sur <b>Envoyer</b>. Vous payez sur place en la récupérant.</p>
       ${R.telephone ? `<p class="petit-texte">Pas de WhatsApp ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a></p>` : ''}`
       : `<button class="btn btn-plein" type="button" data-envoyer>${icone('tel')}Commander par téléphone</button>
       <p class="petit-texte">Votre commande s’affiche, prête à lire : vous appelez le ${R.telephone} et vous payez sur place.</p>`}`;
@@ -673,7 +672,7 @@
        (sauf avec ?essai dans l'adresse, pour la démonstration au gérant) */
     if (apercu) pied.innerHTML = `
       <div class="total"><span>Total</span><strong class="prix">${euros(totalPanier())}</strong></div>
-      <p class="apercu-panier">Ce site est un aperçu : la commande en ligne n’est pas encore ouverte. Pour commander, appelez le <b>${R.telephone}</b>.</p>
+      <p class="apercu-panier">Ce site est un aperçu : la commande en ligne n’est pas encore ouverte. Pour commander, appelez le <b>${R.telephone}</b>.</p>
       <a class="btn btn-plein" href="tel:${R.telephoneIntl}">${icone('tel')}Commander par téléphone</a>`;
   }
 
@@ -894,7 +893,6 @@
   window.addEventListener('scroll', surDefilement, { passive: true });
 
   /* Blocs datés (soirée de fin d'année…) : disparaissent seuls après leur date */
-  $$('[data-depuis]').forEach(el => { if (Date.now() >= new Date(el.dataset.depuis + 'T00:00:00').getTime()) el.hidden = false; });
   $$('[data-jusqua]').forEach(el => { if (Date.now() > new Date(el.dataset.jusqua + 'T23:59:59').getTime()) el.remove(); });
 
   /* ---------- Démarrage ---------- */

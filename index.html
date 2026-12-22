@@ -30,9 +30,9 @@
 
 <link rel="preload" href="assets/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/salle/scene-large.webp" media="(min-width: 1000px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/salle/scene-large.webp" media="(min-width: 1120px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/salle/scene-tel.webp" imagesrcset="assets/img/salle/scene-tel-640.webp 640w, assets/img/salle/scene-tel.webp 950w" imagesizes="100vw" media="(max-width: 599px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261222b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222a">
 
 <script type="application/ld+json">
 {
@@ -113,11 +113,11 @@
 <header class="entete" id="entete">
   <div class="entete-wrap">
     <a class="logo" href="#haut" aria-label="L’Entre Noues, retour en haut"><img class="nom" src="assets/img/nom.svg" width="176" height="17" alt=""></a>
-    <nav class="nav" aria-label="Navigation principale"><a href="#carte">La carte</a><a href="#ardoise">Le midi</a><a href="#cave">Les vins</a><a href="#receptions">Fêtes et groupes</a><a href="#soirees">Concerts</a><a href="#infos">Venir</a></nav>
+    <nav class="nav" aria-label="Navigation principale"><a href="#ardoise">L’ardoise</a><a href="#carte">La carte</a><a href="#cave">La cave</a><a href="#receptions">Réceptions</a><a href="#soirees">Soirées</a><a href="#infos">Nous trouver</a></nav>
     <div class="entete-actions">
-      <a class="btn btn-blanc" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>01 75 15 14 88</a>
-      <button class="bouton-panier" type="button" data-ouvrir-panier aria-label="Ouvrir le panier"><span class="panier-icone"><svg aria-hidden="true"><use href="#i-sac"/></svg><span class="compteur zero" data-compteur>0</span></span><span class="prix" data-total-nav>Panier</span></button>
-      <button class="bouton-menu" type="button" data-ouvrir-menu><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Menu</button>
+      <a class="btn btn-blanc" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Réserver</a>
+      <button class="bouton-panier" type="button" data-ouvrir-panier aria-label="Ouvrir le panier"><svg aria-hidden="true"><use href="#i-sac"/></svg><span class="compteur zero" data-compteur>0</span></button>
+      <button class="bouton-menu" type="button" data-ouvrir-menu>Menu</button>
     </div>
   </div>
 </header>
@@ -142,12 +142,12 @@
     <img class="enseigne" src="assets/img/enseigne.svg" width="1392" height="498" alt="">
     <div class="hero-texte">
       <h1 id="titre-hero">Restaurant traditionnel à&nbsp;Montereau</h1>
-      <p class="statut" data-statut>Horaires</p>
+      <p>Chaque midi, le chef Jérémy écrit une nouvelle ardoise avec ce qu’il a trouvé au marché de Rungis. Le soir, on vous attend le vendredi et le samedi.</p>
       <div class="boutons">
-        <a class="btn btn-blanc" href="#carte"><svg aria-hidden="true"><use href="#i-liste"/></svg>Voir la carte et commander</a>
-        <a class="btn btn-ligne" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg><span class="sur-tel">Appeler pour réserver</span><span class="sur-ordi">Réserver : 01 75 15 14 88</span></a>
+        <a class="btn btn-blanc" href="#carte"><svg aria-hidden="true"><use href="#i-sac"/></svg>Commander à emporter</a>
+        <a class="btn btn-ligne" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Réserver une table</a>
       </div>
-      <p class="hero-bas"><a href="#avis">4,5 sur 5, d’après 629 avis Google</a></p>
+      <p class="hero-bas"><span class="statut" data-statut>Horaires</span><a href="#avis">4,5 sur 5, d’après 629 avis Google</a></p>
     </div>
   </section>
 
@@ -203,9 +203,9 @@
   <!-- L'ARDOISE : leurs assiettes, vues du dessus -->
   <section class="ardoise" id="ardoise" aria-labelledby="titre-ardoise">
     <div class="wrap ardoise-tete">
-      <h2 id="titre-ardoise">Les plats du midi</h2>
-      <p>Ils changent tous les jours. Voici douze plats que le chef a déjà servis. Pour savoir ce qu’il y a aujourd’hui, appelez-nous.</p>
-      <a class="btn btn-blanc" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 01 75 15 14 88</a>
+      <h2 id="titre-ardoise">Déjà passés à l’ardoise</h2>
+      <p>Elle change tous les jours. Voici douze plats que le chef a déjà servis ; pour savoir ce qu’il y a aujourd’hui, le plus simple est d’appeler.</p>
+      <a class="btn btn-blanc" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Qu’y a-t-il aujourd’hui ?</a>
     </div>
     <ul class="table" aria-label="Plats déjà servis à l’ardoise, en photo" tabindex="0">
         <li><button type="button" data-grand="assets/img/plats/andouillette.webp" aria-label="Voir en grand : Andouillette de Troyes, sauce au poivre"><img src="assets/img/plats/andouillette-p.webp" srcset="assets/img/plats/andouillette-p.webp 344w, assets/img/plats/andouillette.webp 688w" sizes="(min-width: 1000px) 330px, 300px" width="688" height="688" alt="" loading="lazy" decoding="async"><span>Andouillette de Troyes, sauce au poivre</span></button></li>
@@ -248,19 +248,11 @@
     <div class="wrap">
       <div class="carte-tete">
         <h2 id="titre-carte">La carte</h2>
-        <div class="etapes">
-          <h3>Pour emporter</h3>
-          <ol>
-            <li><b class="manuscrit" aria-hidden="true">1</b>Choisissez vos plats.</li>
-            <li><b class="manuscrit" aria-hidden="true">2</b>Donnez votre prénom et votre heure.</li>
-            <li><b class="manuscrit" aria-hidden="true">3</b>Venez les chercher, vous payez sur place.</li>
-          </ol>
-        </div>
+        <p>Presque tout se commande aussi à emporter. Touchez un plat pour l’ajouter, donnez votre prénom et l’heure de retrait, puis passez le chercher rue des Arches. Vous réglez sur place.</p>
       </div>
       <div class="reprise-zone" data-reprise hidden></div>
       <div class="carte-grille">
         <div class="carte-outils">
-          <div class="rayons" role="tablist" aria-label="Choisir un rayon" data-rayons></div>
           <div class="filtres" role="tablist" aria-label="Rayons de la carte" data-filtres></div>
           <label class="recherche">
             <span class="sr">Rechercher un plat</span><svg aria-hidden="true"><use href="#i-loupe"/></svg>
@@ -272,7 +264,7 @@
           <div class="vide" data-vide hidden><strong>Aucun plat trouvé</strong>Essayez un autre mot, par exemple « bœuf » ou « salade ».</div>
           <button class="btn btn-contour voir-plus" type="button" data-voir-plus hidden>Voir plus</button>
           <aside class="formules-carte" aria-labelledby="titre-formules">
-            <h3 id="titre-formules">Les formules à table</h3>
+            <h3 id="titre-formules">Les formules de la carte, sur place</h3>
             <ul>
               <li><b>45 €</b><span>entrée + plat, ou plat + fromage ou dessert</span></li>
               <li><b>58 €</b><span>entrée + plat + fromage ou dessert</span></li>
@@ -289,12 +281,10 @@
   <section class="cave" id="cave" aria-labelledby="titre-cave">
     <div class="cave-photo"><img src="assets/img/salle/bar-haut-600.webp" srcset="assets/img/salle/bar-haut-600.webp 600w, assets/img/salle/bar-haut-1000.webp 1000w" sizes="(min-width: 1000px) 40vw, 100vw" width="1000" height="1200" alt="Le bar du restaurant, ses bouteilles et sa tireuse à bière" loading="lazy" decoding="async"></div>
     <div class="cave-corps">
-      <h2 id="titre-cave">Les vins</h2>
+      <h2 id="titre-cave">La cave</h2>
       <p class="cave-intro">Des grandes appellations de Bourgogne aux petits domaines de Loire, quatre champagnes et une vraie cave de dégustation. Et si une bouteille vous a plu, repartez avec elle à la maison.</p>
-      <details class="deplie">
-        <summary class="btn btn-ligne"><span class="ouvre">Voir les vins et les prix</span><span class="ferme">Fermer la liste</span></summary>
-        <div class="cave-onglets" role="tablist" aria-label="La carte des vins et des boissons" data-onglets><button type="button" role="tab" id="onglet-rouges" aria-controls="cave-rouges" aria-selected="true">Rouges</button><button type="button" role="tab" id="onglet-blancs" aria-controls="cave-blancs" aria-selected="false" tabindex="-1">Blancs</button><button type="button" role="tab" id="onglet-roses" aria-controls="cave-roses" aria-selected="false" tabindex="-1">Rosés</button><button type="button" role="tab" id="onglet-champagnes" aria-controls="cave-champagnes" aria-selected="false" tabindex="-1">Champagnes</button><button type="button" role="tab" id="onglet-degustation" aria-controls="cave-degustation" aria-selected="false" tabindex="-1">Whiskies &amp; rhums</button><button type="button" role="tab" id="onglet-bar" aria-controls="cave-bar" aria-selected="false" tabindex="-1">Le bar</button></div>
-        <div class="cave-panneau" role="tabpanel" id="cave-rouges" aria-labelledby="onglet-rouges" tabindex="0"><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
+      <div class="cave-onglets" role="tablist" aria-label="La carte des vins et des boissons" data-onglets><button type="button" role="tab" id="onglet-rouges" aria-controls="cave-rouges" aria-selected="true">Rouges</button><button type="button" role="tab" id="onglet-blancs" aria-controls="cave-blancs" aria-selected="false" tabindex="-1">Blancs</button><button type="button" role="tab" id="onglet-roses" aria-controls="cave-roses" aria-selected="false" tabindex="-1">Rosés</button><button type="button" role="tab" id="onglet-champagnes" aria-controls="cave-champagnes" aria-selected="false" tabindex="-1">Champagnes</button><button type="button" role="tab" id="onglet-degustation" aria-controls="cave-degustation" aria-selected="false" tabindex="-1">Whiskies &amp; rhums</button><button type="button" role="tab" id="onglet-bar" aria-controls="cave-bar" aria-selected="false" tabindex="-1">Le bar</button></div>
+      <div class="cave-panneau" role="tabpanel" id="cave-rouges" aria-labelledby="onglet-rouges" tabindex="0"><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Loire</h3><ul class="cave-liste">
 <li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Souple, gouleyant, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 <li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saumur-Champigny</span><b class="vin-nom">Les Valengenets</b><i class="vin-notes">Fruité, puissant, soyeux</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
@@ -434,8 +424,7 @@
 </ul></div>
 </div>
 <p class="bar-note bar-note-fin">Kir et kir royal : cassis, mûre, pêche, framboise ou châtaigne, coquelicot +1,00 €. Sirops : grenadine, menthe, menthe glaciale, cassis, fraise, pêche, cerise, citron, mangue, violette, kiwi, pamplemousse, framboise.</p></div>
-        </details>
-      <p class="cave-pied">Vins du moment : demandez notre sélection. Prix TTC en euros, pour les vins servis sur place. L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente d’alcool interdite aux mineurs.</p>
+        <p class="cave-pied">Vins du moment : demandez notre sélection. Prix TTC en euros, pour les vins servis sur place. L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente d’alcool interdite aux mineurs.</p>
     </div>
   </section>
   <!-- /CAVE -->
@@ -445,12 +434,12 @@
     <div class="wrap">
       <div class="receptions-tete">
         <div>
-          <h2 id="titre-receptions">Fêtes, groupes et traiteur</h2>
-          <p>Anniversaire, mariage, baptême, séminaire ou repas d’entreprise : on vous reçoit dans notre salle climatisée de 92 places, rien que pour vous. Ou bien on cuisine, et vous recevez chez vous, partout en Seine-et-Marne.</p>
+          <h2 id="titre-receptions">Réceptions, séminaires et traiteur</h2>
+          <p>Anniversaire, mariage, baptême ou repas d’entreprise : on vous reçoit dans notre salle climatisée de 92 places, rien que pour vous. Ou bien on cuisine, et vous recevez chez vous, partout en Seine-et-Marne.</p>
           <p>Un seul menu pour toute la tablée, construit avec vous. Comptez de 22 à 65 € par personne.</p>
           <div class="boutons">
-            <a class="btn " href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 01 75 15 14 88</a>
-            <a class="btn btn-contour" href="#" data-email="resa|lentrenoues.fr">Écrire un e-mail</a>
+            <a class="btn " href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Parler de votre événement</a>
+            <a class="btn btn-contour" href="#" data-email="resa|lentrenoues.fr" data-email-texte>resa@lentrenoues.fr</a>
           </div>
         </div>
         <img src="assets/img/salle/reception-700.webp" srcset="assets/img/salle/reception-700.webp 700w, assets/img/salle/reception-1400.webp 1400w" sizes="(min-width: 1000px) 58vw, 100vw" width="1400" height="919" alt="La grande salle dressée pour une réception, sets rouges et verres à pied" loading="lazy" decoding="async">
@@ -490,11 +479,9 @@
       <article class="reveillon" data-jusqua="2026-12-31" aria-labelledby="titre-reveillon">
         <img src="assets/img/photos/saint-sylvestre-472.webp" width="472" height="708" alt="Affiche de la soirée de la Saint-Sylvestre à L’Entre Noues, animée par Marc Kevin et Scarlett" loading="lazy" decoding="async">
         <div class="menu-fete">
-          <h3 id="titre-reveillon">La soirée du 31 décembre</h3>
-          <p class="menu-fete-prix"><b>100 €</b> par personne, dîner et soirée dansante</p>
-          <details class="deplie">
-            <summary class="btn btn-ligne"><span class="ouvre">Voir le menu</span><span class="ferme">Fermer le menu</span></summary>
-            <dl>
+          <h3 id="titre-reveillon">Menu de la Saint-Sylvestre</h3>
+          <p class="menu-fete-prix">Jeudi 31 décembre, <b>100 €</b> par personne</p>
+          <dl>
             <dt>Apéritif</dt><dd>Kir pétillant et ses amuse-bouches</dd>
             <dt>Entrée</dt><dd>Déclinaison de foie gras : crème brûlée au foie gras, foie gras poêlé aux griottines, terrine à la liqueur de coquelicot, brioche aux figues et chutney d’oignon rouge</dd><dd class="ou">ou</dd><dd>Assiette du pêcheur au beurre d’orange safrané : saumon fumé maison et ses toasts, crousti de Saint-Jacques à la fondue de poireaux, gambas</dd>
             <dt>Trou normand</dt><dd>Sorbet pomme et calvados</dd>
@@ -502,21 +489,16 @@
             <dt>Fromages</dt><dd>Brie de Meaux, saint-nectaire fermier et pont-l’évêque</dd>
             <dt>Dessert</dt><dd>Suprême chocolat liégeois, crème anglaise à la pistache</dd><dd class="ou">ou</dd><dd>Suprême poire caramel, coulis aux fruits de la passion</dd>
           </dl>
-            <p class="menu-fete-cafe">Café offert</p>
-          </details>
+          <p class="menu-fete-cafe">Café offert</p>
           <p class="menu-fete-alerte" data-jusqua="2026-12-19">Réservation avant le 19 décembre, places limitées.</p>
           <p class="menu-fete-alerte" data-depuis="2026-12-20" hidden>Les réservations étaient à faire avant le 19 décembre. Appelez-nous pour savoir s’il reste des places.</p>
-          <a class="btn btn-or" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 01 75 15 14 88</a>
+          <a class="btn btn-or" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>01 75 15 14 88</a>
         </div>
       </article>
 
       <div class="programme">
-        <div>
-        <h3>Les prochaines dates</h3>
-        <p>Appelez-nous au <a href="tel:+33175151488">01 75 15 14 88</a> pour connaître le prochain dîner-concert.</p>
-        <details class="deplie">
-          <summary class="btn btn-ligne"><span class="ouvre">Voir les soirées passées</span><span class="ferme">Fermer la liste</span></summary>
-          <ol class="programme-liste">
+        <h3>Ce qu’on a fêté en 2026</h3>
+        <ol class="programme-liste">
           <li><time datetime="2026-02-14"><b>14</b> févr.</time><span><b>Saint-Valentin</b>Une soirée 100 % romantique, en live</span></li>
           <li><time datetime="2026-03-14"><b>14</b> mars</time><span><b>Années 60, «&nbsp;Salut les copains&nbsp;»</b>Ambiance musicale en live, ça va twister</span></li>
           <li><time datetime="2026-04-11"><b>11</b> avril</time><span><b>Soirée blanche, ambiance Saint-Tropez</b>Spectacle de variétés, tenue blanche obligatoire</span></li>
@@ -526,8 +508,7 @@
           <li><time datetime="2026-07-14"><b>14</b> juil.</time><span><b>Bal du 14 Juillet</b>Sur la terrasse, pour la fête nationale</span></li>
           <li><time datetime="2026-07-25"><b>25</b> juil.</time><span><b>Génération 60, 70, 80</b>C’est la fête ce soir</span></li>
         </ol>
-        </details>
-        </div>
+        <p>Pour les prochaines dates, appelez-nous au <a href="tel:+33175151488">01 75 15 14 88</a>.</p>
         <blockquote><p>Endroit sympa, les plats sont bons, l’ambiance est géniale, surtout pour les soirées organisées, à faire&nbsp;!</p><footer>Cyrille H., sur Google</footer></blockquote>
       </div>
     </div>
@@ -552,12 +533,12 @@
   <section class="infos" id="infos" aria-labelledby="titre-infos">
     <div class="infos-photo"><img src="assets/img/salle/facade-600.webp" srcset="assets/img/salle/facade-600.webp 600w, assets/img/salle/facade-1000.webp 1000w" sizes="(min-width: 1000px) 50vw, 100vw" width="1000" height="916" alt="La façade du restaurant, son enseigne et sa grande horloge, rue des Arches" loading="lazy" decoding="async"></div>
     <div class="infos-texte">
-      <h2 id="titre-infos">Venir chez nous</h2>
+      <h2 id="titre-infos">Cherchez la grande horloge</h2>
       <address>22 rue des Arches<br>77130 Montereau-Fault-Yonne</address>
-      <p>Cherchez la grande horloge, face au parc des Noues. Le parking du parc est juste en face.</p>
+      <p>Face au parc des Noues, entre Fontainebleau et Sens. Le parking du parc est juste en face.</p>
       <div class="boutons">
-        <a class="btn " href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 01 75 15 14 88</a>
-        <a class="btn btn-contour" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Entre+Noues+22+rue+des+Arches+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg>Voir le plan</a>
+        <a class="btn " href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>01 75 15 14 88</a>
+        <a class="btn btn-contour" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Entre+Noues+22+rue+des+Arches+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg>Itinéraire</a>
       </div>
       <h3>Horaires</h3>
       <table class="horaires" data-horaires><caption class="sr">Horaires d’ouverture</caption><tbody></tbody></table>
@@ -624,7 +605,7 @@
 <!-- Barre du bas (téléphone et tablette) -->
 <nav class="nav-basse" aria-label="Navigation rapide">
   <a href="#carte" data-nav-basse="carte"><svg aria-hidden="true"><use href="#i-liste"/></svg><span>La carte</span></a>
-  <a href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>Appeler</span></a>
+  <a href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>Réserver</span></a>
   <a href="#infos" data-nav-basse="infos"><svg aria-hidden="true"><use href="#i-lieu"/></svg><span>Venir</span></a>
   <button class="nav-panier" type="button" data-ouvrir-panier aria-label="Ouvrir le panier"><span class="nav-panier-icone"><svg aria-hidden="true"><use href="#i-sac"/></svg><span class="compteur zero" data-compteur>0</span></span><span class="prix" data-total-nav>Panier</span></button>
 </nav>
@@ -632,8 +613,8 @@
 <!-- Menu du téléphone -->
 <dialog class="menu" id="menu" aria-label="Menu">
   <div class="menu-tete"><img class="nom" src="assets/img/nom.svg" width="176" height="17" alt="L’Entre Noues"><button type="button" class="rond" data-fermer-menu aria-label="Fermer le menu"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button></div>
-  <nav aria-label="Toutes les rubriques"><a href="#carte">La carte</a><a href="#ardoise">Les plats du midi</a><a href="#cave">Les vins</a><a href="#receptions">Fêtes et groupes</a><a href="#soirees">Dîners-concerts</a><a href="#maison">Le chef</a><a href="#avis">Les avis</a><a href="#infos">Venir chez nous</a></nav>
-  <a class="btn btn-blanc" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 01 75 15 14 88</a>
+  <nav aria-label="Toutes les rubriques"><a href="#ardoise">L’ardoise</a><a href="#maison">Le chef</a><a href="#carte">La carte</a><a href="#cave">La cave</a><a href="#receptions">Réceptions et traiteur</a><a href="#soirees">Dîners-concerts</a><a href="#avis">Vos avis</a><a href="#infos">Nous trouver</a></nav>
+  <p><a href="tel:+33175151488">01 75 15 14 88</a><br>22 rue des Arches, Montereau</p>
 </dialog>
 
 <!-- Photos en grand -->
@@ -652,7 +633,7 @@
 <dialog class="panier" id="panier" aria-labelledby="panier-titre">
   <div class="panier-boite">
     <div class="panier-tete">
-      <h2 id="panier-titre">Mon panier</h2>
+      <h2 id="panier-titre">Ma commande</h2>
       <button class="rond" type="button" data-fermer-panier aria-label="Fermer le panier"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
     </div>
     <div class="panier-corps" data-panier-corps></div>
@@ -662,9 +643,9 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/donnees.js?v=20261222b"></script>
-<script src="js/site.js?v=20261222b"></script>
-<script src="js/maison.js?v=20261222b" defer></script>
-<script src="js/consentement.js?v=20261222b" defer></script>
+<script src="js/donnees.js?v=20261222a"></script>
+<script src="js/site.js?v=20261222a"></script>
+<script src="js/maison.js?v=20261222a" defer></script>
+<script src="js/consentement.js?v=20261222a" defer></script>
 </body>
 </html>

@@ -231,10 +231,10 @@
     if (!g) return '';
     const n = g.nombre || 1;
     if (g.texte != null) {
-      return `<div class="champ"><label for="ch-${id}">${echap(g.titre)} <small>${g.facultatif ? '(si vous voulez)' : ''}</small></label><input class="saisie" id="ch-${id}" name="ch-${id}" placeholder="${echap(g.texte)}" maxlength="60" autocomplete="off"${g.facultatif ? '' : ` required aria-describedby="err-${id}"`}>${g.facultatif ? '' : `<p class="erreur" id="err-${id}" hidden>Indiquez ${echap(minuscule(g.titre))}.</p>`}</div>`;
+      return `<div class="champ"><label for="ch-${id}">${echap(g.titre)} <small>(${g.facultatif ? 'facultatif' : 'obligatoire'})</small></label><input class="saisie" id="ch-${id}" name="ch-${id}" placeholder="${echap(g.texte)}" maxlength="60" autocomplete="off"${g.facultatif ? '' : ` required aria-describedby="err-${id}"`}>${g.facultatif ? '' : `<p class="erreur" id="err-${id}" hidden>Indiquez ${echap(minuscule(g.titre))}.</p>`}</div>`;
     }
     const multiple = g.facultatif || n > 1;
-    const aide = g.facultatif ? (g.prix ? `si vous voulez, + ${euros(g.prix)}` : 'si vous voulez') : (n > 1 ? `${n} au choix` : 'un seul choix');
+    const aide = g.facultatif ? (g.prix ? `facultatif · + ${euros(g.prix)} l’unité` : 'facultatif') : (n > 1 ? `${n} au choix` : 'obligatoire');
     const max = g.facultatif ? (g.max || g.liste.length) : n;
     return `<fieldset class="champ" data-groupe="${id}" data-nombre="${g.facultatif ? 0 : n}" data-max="${max}">
           <legend>${echap(g.titre)} <small>(${aide})</small></legend>
@@ -252,13 +252,12 @@
     return `<article class="plat${p.surPlace ? ' plat-sur-place' : ''}${p.photo ? ' avec-photo' : ''}" data-plat-ligne="${p.id}" data-cat="${p.cat}">
       ${p.photo ? `<button class="plat-image" type="button" data-plat="${p.id}" tabindex="-1" aria-hidden="true">${detour(p.photo, { alt: p.nom, sizes: '88px' })}</button>` : ''}
       <div class="plat-texte">
-        <h4 class="plat-nom">${p.surPlace ? `<span>${echap(p.nom)}</span>` : `<button type="button" ${ajoutDirect(p) ? `data-ajout-direct="${p.id}"` : `data-plat="${p.id}"`}>${echap(p.nom)}</button>`}</h4>
+        <h4 class="plat-nom">${p.surPlace ? `<span>${echap(p.nom)}</span>` : `<button type="button" ${ajoutDirect(p) ? `data-ajout-direct="${p.id}"` : `data-plat="${p.id}"`}>${echap(p.nom)}</button>`}<span class="points" aria-hidden="true"></span><span class="prix">${euros(prixDe(p))}</span></h4>
         ${p.desc ? `<p class="plat-desc">${echap(p.desc)}</p>` : ''}
         ${tag && BADGES[tag] ? `<p class="plat-tag">${BADGES[tag][1]}</p>` : ''}
       </div>
-      <div class="plat-bas"><span class="prix">${euros(prixDe(p))}</span>${p.surPlace ? '<span class="plat-surplace">À table seulement</span>'
-        : `<button class="btn-ajouter" type="button" ${ajoutDirect(p) ? `data-ajout-direct="${p.id}"` : `data-plat="${p.id}"`} aria-label="Ajouter au panier : ${echap(p.nom)}">${icone('plus')}Ajouter</button>`}</div>
-      <p class="plat-deja" data-deja="${p.id}" hidden></p>
+      ${p.surPlace ? '<span class="plat-surplace">Sur place</span>'
+        : `<button class="btn-ajouter" type="button" ${ajoutDirect(p) ? `data-ajout-direct="${p.id}"` : `data-plat="${p.id}"`} aria-label="Ajouter au panier : ${echap(p.nom)}">${icone('plus')}</button>`}
     </article>`;
   }
 
@@ -290,22 +289,13 @@
     }
     rendreFiltres();
     majRayonActif(true);
-    majDeja();
-  }
-
-  /* Sous chaque plat déjà choisi : « 2 dans le panier » */
-  function majDeja() {
-    $$('[data-deja]').forEach(el => {
-      const n = panier.reduce((s, l) => s + (l.id === el.dataset.deja ? l.qte : 0), 0);
-      el.hidden = !n; el.textContent = n ? `${n} dans le panier` : '';
-    });
   }
 
   /* Le bouton du rayon qu'on est en train de regarder s'allume tout seul pendant qu'on fait défiler la carte */
   function majRayonActif(force) {
     if (enSections()) {
       const rf = $('.filtres').getBoundingClientRect();
-      const limiteHaut = (rf.height ? rf.bottom : $('#entete').getBoundingClientRect().bottom + 40) + 40; // sur ordinateur, la barre du haut est remplacée par les images à gauche
+      const limiteHaut = (rf.height > 120 ? rf.top : rf.bottom) + 40; // sur ordinateur, les rayons sont en colonne à gauche
       let actif = T.categories[0].id;
       $$('[data-section]').forEach(h => { if (h.getBoundingClientRect().top <= limiteHaut) actif = h.dataset.section; });
       if (actif === rayonActif && !force) return;
@@ -440,7 +430,7 @@
         </fieldset>` : ''}` : ''}
         ${(p.choix || []).map(blocChoix).join('')}
         ${p.base ? `<div class="champ"><label for="f-base">Base de la pizza <small>(obligatoire)</small></label><input class="saisie" id="f-base" name="base" placeholder="Ex. tomate ou crème fraîche" maxlength="60" required aria-describedby="err-base"><p class="erreur" id="err-base" hidden>Indiquez la base de votre pizza.</p></div>` : ''}
-        <div class="champ"><label for="f-note">Une précision ? ${sucre ? '<small>(si vous voulez)</small>' : '<small>(allergie, sans sel…)</small>'}</label><textarea class="zone" id="f-note" name="note" maxlength="160" placeholder="${sucre ? 'Écrivez ici si besoin' : 'Ex. allergie aux fruits à coque'}"></textarea></div>
+        <div class="champ"><label for="f-note">Une précision ? ${sucre ? '<small>(facultatif)</small>' : '<small>(allergie, sans sel…)</small>'}</label><textarea class="zone" id="f-note" name="note" maxlength="160" placeholder="${sucre ? 'Écrivez ici si besoin' : 'Ex. allergie aux fruits à coque'}"></textarea></div>
       </div>
       <div class="fiche-pied">
         <div class="quantite" role="group" aria-label="Quantité">
@@ -584,9 +574,8 @@
       el.textContent = n;
       el.classList.toggle('zero', n === 0);
     });
-    $$('[data-total-nav]').forEach(el => { el.textContent = n > 0 ? `Panier : ${euros(totalPanier())}` : 'Panier'; });
+    $$('[data-total-nav]').forEach(el => { el.textContent = n > 0 ? euros(totalPanier()) : 'Panier'; });
     $$('.nav-panier').forEach(b => b.classList.toggle('plein', n > 0));
-    majDeja();
   }
 
   function detailLigne(l) {
@@ -641,7 +630,7 @@
     const options = creneauxRetrait();
     const retraitChoisi = options.includes(brouillon.retrait) ? brouillon.retrait : options[0];
     corps.innerHTML = `
-      <h3 class="etape-panier"><span aria-hidden="true">1</span>Vos plats</h3>
+      <h3 class="etape-panier"><span aria-hidden="true">1</span>Votre commande</h3>
       <ul class="lignes">${panier.map((l, i) => {
         const p = parId[l.id];
         return `<li class="ligne">
@@ -663,12 +652,12 @@
       <form class="commande" data-commande novalidate>
         <h3 class="etape-panier"><span aria-hidden="true">2</span>Votre prénom et l’heure</h3>
         ${options.differe ? `<p class="alerte">${options.serviceEnCours ? 'Le service se termine bientôt.' : 'La cuisine est fermée pour le moment.'} Votre commande sera préparée pour l’heure choisie.</p>` : ''}
-        <div class="champ"><label for="c-nom">Votre prénom</label><input class="saisie" id="c-nom" name="nom" autocomplete="given-name" required minlength="2" maxlength="40" value="${echap(brouillon.nom)}" placeholder="Exemple : Camille" aria-describedby="err-nom"><p class="erreur" id="err-nom" hidden>Indiquez votre prénom (2 lettres minimum).</p></div>
+        <div class="champ"><label for="c-nom">Votre prénom <small>(obligatoire)</small></label><input class="saisie" id="c-nom" name="nom" autocomplete="given-name" required minlength="2" maxlength="40" value="${echap(brouillon.nom)}" placeholder="Pour vous remettre votre sac" aria-describedby="err-nom"><p class="erreur" id="err-nom" hidden>Indiquez votre prénom (2 lettres minimum).</p></div>
         <div class="piege" aria-hidden="true"><label for="c-site">Ne pas remplir</label><input id="c-site" name="site" tabindex="-1" autocomplete="off"></div>
-        <div class="champ"><label for="c-retrait">À quelle heure venez-vous ?</label>
+        <div class="champ"><label for="c-retrait">Heure de retrait</label>
           <select class="saisie" id="c-retrait" name="retrait">${options.map(o => `<option${o === retraitChoisi ? ' selected' : ''}>${echap(o)}</option>`).join('')}</select>
         </div>
-        <div class="champ"><label for="c-remarque">Un mot pour la cuisine ? <small>(si vous voulez)</small></label><input class="saisie" id="c-remarque" name="remarque" maxlength="140" value="${echap(brouillon.remarque)}" placeholder="Ex. couverts, sauce à part"></div>
+        <div class="champ"><label for="c-remarque">Un mot pour la cuisine ? <small>(facultatif)</small></label><input class="saisie" id="c-remarque" name="remarque" maxlength="140" value="${echap(brouillon.remarque)}" placeholder="Ex. couverts, sauce à part"></div>
         <p class="erreur" id="err-envoi" role="alert" hidden></p>
       </form>`;
     panierOuvertA = Date.now();
@@ -684,8 +673,8 @@
        (sauf avec ?essai dans l'adresse, pour la démonstration au gérant) */
     if (apercu) pied.innerHTML = `
       <div class="total"><span>Total</span><strong class="prix">${euros(totalPanier())}</strong></div>
-      <p class="apercu-panier">Ce site est un aperçu : la commande en ligne n’est pas encore ouverte. Pour commander, appelez-nous.</p>
-      <a class="btn btn-plein" href="tel:${R.telephoneIntl}">${icone('tel')}Appeler le ${R.telephone}</a>`;
+      <p class="apercu-panier">Ce site est un aperçu : la commande en ligne n’est pas encore ouverte. Pour commander, appelez le <b>${R.telephone}</b>.</p>
+      <a class="btn btn-plein" href="tel:${R.telephoneIntl}">${icone('tel')}Commander par téléphone</a>`;
   }
 
   /* Panier → menu en un geste : le client choisit juste sa boisson */

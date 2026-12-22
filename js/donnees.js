@@ -80,8 +80,8 @@
       { id: 'desserts', nom: 'Desserts',  photo: 'moelleux',     accroche: 'Faits maison.' },
       { id: 'salades',  nom: 'Salades géantes', photo: 'perigourdine', accroche: 'Un repas à elles seules.' },
       { id: 'planches', nom: 'Planches',  photo: 'fromages',     accroche: 'À partager, ou pas.' },
-      { id: 'enfants',  nom: 'Enfants',   photo: 'glaces',       accroche: 'La formule Pitchou, pour les moins de 12 ans.' },
-      { id: 'boissons', nom: 'Boissons',  photo: 'verres',       accroche: 'Fraîches, sans alcool.' },
+      { id: 'enfants',  nom: 'Enfants',   photo: '',             accroche: 'La formule Pitchou, pour les moins de 12 ans.' },
+      { id: 'boissons', nom: 'Boissons',  photo: '',             accroche: 'Fraîches, sans alcool.' },
     ],
 
     /* ---------- Produits ----------

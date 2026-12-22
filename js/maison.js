@@ -42,18 +42,6 @@
   }
 
   /* ---------- Menu du téléphone ---------- */
-  /* ---------- La carte sur téléphone : les noms des rayons restent en haut une fois les images passées ---------- */
-  const barre = $('[data-filtres]'), listeCarte = $('[data-carte]');
-  if (barre && listeCarte) {
-    const majBarre = () => {
-      const l = listeCarte.getBoundingClientRect(), haut = barre.getBoundingClientRect().top;
-      barre.classList.toggle('visible', l.top < haut + 20 && l.bottom > haut + 120);
-    };
-    window.addEventListener('scroll', majBarre, { passive: true });
-    window.addEventListener('resize', majBarre);
-    majBarre();
-  }
-
   const menu = $('#menu');
   if (menu && typeof menu.showModal === 'function') {
     document.addEventListener('click', e => {

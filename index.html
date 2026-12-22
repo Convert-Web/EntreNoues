@@ -8,9 +8,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; connect-src 'self' https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#1c1815">
+<meta name="theme-color" content="#161716">
 <meta name="format-detection" content="telephone=no">
-<link rel="canonical" href="https://entrenoues.convertweb.fr/">
+<link rel="canonical" href="https://convert-web.github.io/EntreNoues/">
 <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -20,19 +20,19 @@
 <meta property="og:site_name" content="L’Entre Noues">
 <meta property="og:title" content="L’Entre Noues · Restaurant traditionnel à Montereau">
 <meta property="og:description" content="Cuisine française du marché, face au parc des Noues. Formules du midi dès 25 €, plats à emporter, réceptions et traiteur.">
-<meta property="og:url" content="https://entrenoues.convertweb.fr/">
-<meta property="og:image" content="https://entrenoues.convertweb.fr/assets/img/og-image.jpg">
+<meta property="og:url" content="https://convert-web.github.io/EntreNoues/">
+<meta property="og:image" content="https://convert-web.github.io/EntreNoues/assets/img/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="La façade du restaurant L’Entre Noues et sa grande horloge, rue des Arches à Montereau">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/photos/facade-1280.webp" imagesrcset="assets/img/photos/facade-800.webp 800w, assets/img/photos/facade-1280.webp 1280w, assets/img/photos/facade-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261221a">
+<link rel="preload" as="image" href="assets/img/salle/scene-large.webp" media="(min-width: 1120px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/salle/scene-tel.webp" imagesrcset="assets/img/salle/scene-tel-640.webp 640w, assets/img/salle/scene-tel.webp 950w" imagesizes="100vw" media="(max-width: 599px)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222a">
 
 <script type="application/ld+json">
 {
@@ -42,8 +42,8 @@
   "alternateName": "L’Entre Nous",
   "telephone": "+33 1 75 15 14 88",
   "email": "resa@lentrenoues.fr",
-  "url": "https://entrenoues.convertweb.fr/",
-  "image": "https://entrenoues.convertweb.fr/assets/img/og-image.jpg",
+  "url": "https://convert-web.github.io/EntreNoues/",
+  "image": "https://convert-web.github.io/EntreNoues/assets/img/og-image.jpg",
   "servesCuisine": ["Française", "Traditionnelle", "Cuisine du marché"],
   "priceRange": "€€",
   "paymentAccepted": "Espèces, Carte bancaire, Titres-restaurant, Chèque",
@@ -59,7 +59,7 @@
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "15:00" },
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "18:30", "closes": "22:30" }
   ],
-  "hasMenu": "https://entrenoues.convertweb.fr/#carte",
+  "hasMenu": "https://convert-web.github.io/EntreNoues/#carte",
   "acceptsReservations": "True",
   "sameAs": ["https://www.facebook.com/restaurant.l.entre.noues", "https://www.instagram.com/restaurant_l_entre_noues/"]
 }
@@ -83,9 +83,10 @@
 }
 </script>
 </head>
-<body>
+<body class="accueil">
+<a class="sr" href="#carte">Aller à la carte</a>
 <!-- APERÇU : à retirer à la signature du gérant -->
-<div class="apercu-bandeau" role="note"><span>Aperçu proposé par <a href="https://www.convertweb.fr/">ConvertWEB</a> : ce n’est pas encore le site officiel du restaurant.</span></div>
+<div class="apercu-bandeau" role="region" aria-label="Site d’aperçu"><span>Aperçu proposé par <a href="https://www.convertweb.fr/">ConvertWEB</a> : ce n’est pas encore le site officiel du restaurant.</span></div>
 
 <!-- Icônes -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -93,264 +94,263 @@
   <symbol id="i-sac" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.93 9.93 0 0 0-8.5 15.07L2 22l5.08-1.5A9.94 9.94 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.02.89.9-2.94-.2-.31a8.2 8.2 0 1 1 6.82 3.69Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.79.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5l.37-.43c.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.76 2.76 0 0 0-.86 2.05 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.71c.59.25 1.04.4 1.4.52.59.19 1.12.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.15-1.17-.06-.1-.22-.17-.47-.29Z"/></symbol>
   <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.5 4-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-horloge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-lieu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
   <symbol id="i-etoile" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.1l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8L12 2.8Z"/></symbol>
-  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2V8Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 10h6M9 14h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-5.5h3V20H18V9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-liste" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></g></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6" stroke-linecap="round"/></g></symbol>
   <symbol id="i-loupe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></g></symbol>
-  <symbol id="i-couverts" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10"/><path d="M17 21V3c-2.2 1.3-3.5 4-3.5 7.5V13H17"/></g></symbol>
   <symbol id="i-gauche" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-droite" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-ardoise" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="1.5"/><path d="M7 21l2-3M17 21l-2-3M7 9.5h6M7 13h9" stroke-linecap="round"/></g></symbol>
+<symbol id="cadran" viewBox="-101 -101 202 202"><path fill="#241a18" fill-rule="evenodd" d="M0-100A100 100 0 1 1 0 100 100 100 0 1 1 0-100ZM0-60A60 60 0 1 0 0 60 60 60 0 1 0 0-60Z"/><path fill="#241a18" d="M-2.2-62h4.4V62h-4.4zM-62-2.2H62v4.4H-62z"/><g transform="rotate(0)"><path fill="#e6c57c" d="M-7.7,-93.5L1.4,-66.5L-0.0,-66.0L-9.2,-93.0ZM1.4,-92.5L-7.7,-65.5L-9.2,-66.0L-0.0,-93.0ZM5.0,-93.0L5.0,-66.0L3.5,-66.0L3.5,-93.0ZM9.6,-93.0L9.6,-66.0L8.1,-66.0L8.1,-93.0Z"/><path fill="#b98f45" d="M-9.2,-93.0L-0.0,-66.0L-1.5,-65.5L-10.6,-92.5ZM-0.0,-93.0L-9.2,-66.0L-10.6,-66.5L-1.5,-93.5ZM3.5,-93.0L3.5,-66.0L1.9,-66.0L1.9,-93.0ZM8.1,-93.0L8.1,-66.0L6.5,-66.0L6.5,-93.0Z"/></g><g transform="rotate(15)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(30)"><path fill="#e6c57c" d="M1.6,-93.0L1.6,-66.0L0.0,-66.0L0.0,-93.0Z"/><path fill="#b98f45" d="M0.0,-93.0L0.0,-66.0L-1.6,-66.0L-1.6,-93.0Z"/></g><g transform="rotate(45)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(60)"><path fill="#e6c57c" d="M-0.7,-93.0L-0.7,-66.0L-2.3,-66.0L-2.3,-93.0ZM3.8,-93.0L3.8,-66.0L2.3,-66.0L2.3,-93.0Z"/><path fill="#b98f45" d="M-2.3,-93.0L-2.3,-66.0L-3.8,-66.0L-3.8,-93.0ZM2.3,-93.0L2.3,-66.0L0.7,-66.0L0.7,-93.0Z"/></g><g transform="rotate(75)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(90)"><path fill="#e6c57c" d="M-3.0,-93.0L-3.0,-66.0L-4.6,-66.0L-4.6,-93.0ZM1.6,-93.0L1.6,-66.0L0.0,-66.0L0.0,-93.0ZM6.1,-93.0L6.1,-66.0L4.6,-66.0L4.6,-93.0Z"/><path fill="#b98f45" d="M-4.6,-93.0L-4.6,-66.0L-6.1,-66.0L-6.1,-93.0ZM0.0,-93.0L0.0,-66.0L-1.6,-66.0L-1.6,-93.0ZM4.6,-93.0L4.6,-66.0L3.0,-66.0L3.0,-93.0Z"/></g><g transform="rotate(105)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(120)"><path fill="#e6c57c" d="M-4.0,-93.0L-4.0,-66.0L-5.5,-66.0L-5.5,-93.0ZM-0.5,-93.2L3.8,-66.2L2.3,-66.0L-2.0,-93.0ZM8.1,-92.8L3.8,-65.8L2.3,-66.0L6.6,-93.0Z"/><path fill="#b98f45" d="M-5.5,-93.0L-5.5,-66.0L-7.0,-66.0L-7.0,-93.0ZM-2.0,-93.0L2.3,-66.0L0.8,-65.8L-3.5,-92.8ZM6.6,-93.0L2.3,-66.0L0.8,-66.2L5.1,-93.2Z"/></g><g transform="rotate(135)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(150)"><path fill="#e6c57c" d="M-2.8,-93.2L1.5,-66.2L0.0,-66.0L-4.3,-93.0ZM5.8,-92.8L1.5,-65.8L0.0,-66.0L4.3,-93.0Z"/><path fill="#b98f45" d="M-4.3,-93.0L0.0,-66.0L-1.5,-65.8L-5.8,-92.8ZM4.3,-93.0L0.0,-66.0L-1.5,-66.2L2.8,-93.2Z"/></g><g transform="rotate(165)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(180)"><path fill="#e6c57c" d="M-5.1,-93.2L-0.8,-66.2L-2.3,-66.0L-6.6,-93.0ZM3.5,-92.8L-0.8,-65.8L-2.3,-66.0L2.0,-93.0ZM7.0,-93.0L7.0,-66.0L5.5,-66.0L5.5,-93.0Z"/><path fill="#b98f45" d="M-6.6,-93.0L-2.3,-66.0L-3.8,-65.8L-8.1,-92.8ZM2.0,-93.0L-2.3,-66.0L-3.8,-66.2L0.5,-93.2ZM5.5,-93.0L5.5,-66.0L4.0,-66.0L4.0,-93.0Z"/></g><g transform="rotate(195)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(210)"><path fill="#e6c57c" d="M-7.4,-93.2L-3.1,-66.2L-4.6,-66.0L-8.9,-93.0ZM1.2,-92.8L-3.1,-65.8L-4.6,-66.0L-0.3,-93.0ZM4.8,-93.0L4.8,-66.0L3.2,-66.0L3.2,-93.0ZM9.3,-93.0L9.3,-66.0L7.8,-66.0L7.8,-93.0Z"/><path fill="#b98f45" d="M-8.9,-93.0L-4.6,-66.0L-6.1,-65.8L-10.4,-92.8ZM-0.3,-93.0L-4.6,-66.0L-6.1,-66.2L-1.8,-93.2ZM3.2,-93.0L3.2,-66.0L1.7,-66.0L1.7,-93.0ZM7.8,-93.0L7.8,-66.0L6.2,-66.0L6.2,-93.0Z"/></g><g transform="rotate(225)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(240)"><path fill="#e6c57c" d="M-9.7,-93.2L-5.4,-66.2L-6.9,-66.0L-11.2,-93.0ZM-1.1,-92.8L-5.4,-65.8L-6.9,-66.0L-2.6,-93.0ZM2.5,-93.0L2.5,-66.0L0.9,-66.0L0.9,-93.0ZM7.1,-93.0L7.1,-66.0L5.5,-66.0L5.5,-93.0ZM11.7,-93.0L11.7,-66.0L10.1,-66.0L10.1,-93.0Z"/><path fill="#b98f45" d="M-11.2,-93.0L-6.9,-66.0L-8.4,-65.8L-12.7,-92.8ZM-2.6,-93.0L-6.9,-66.0L-8.4,-66.2L-4.1,-93.2ZM0.9,-93.0L0.9,-66.0L-0.6,-66.0L-0.6,-93.0ZM5.5,-93.0L5.5,-66.0L4.0,-66.0L4.0,-93.0ZM10.1,-93.0L10.1,-66.0L8.6,-66.0L8.6,-93.0Z"/></g><g transform="rotate(255)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(270)"><path fill="#e6c57c" d="M-4.2,-93.0L-4.2,-66.0L-5.8,-66.0L-5.8,-93.0ZM-0.8,-93.5L8.3,-66.5L6.8,-66.0L-2.3,-93.0ZM8.3,-92.5L-0.8,-65.5L-2.3,-66.0L6.8,-93.0Z"/><path fill="#b98f45" d="M-5.8,-93.0L-5.8,-66.0L-7.3,-66.0L-7.3,-93.0ZM-2.3,-93.0L6.8,-66.0L5.4,-65.5L-3.7,-92.5ZM6.8,-93.0L-2.3,-66.0L-3.7,-66.5L5.4,-93.5Z"/></g><g transform="rotate(285)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(300)"><path fill="#e6c57c" d="M-3.1,-93.5L6.0,-66.5L4.5,-66.0L-4.5,-93.0ZM6.0,-92.5L-3.1,-65.5L-4.5,-66.0L4.5,-93.0Z"/><path fill="#b98f45" d="M-4.5,-93.0L4.5,-66.0L3.1,-65.5L-6.0,-92.5ZM4.5,-93.0L-4.5,-66.0L-6.0,-66.5L3.1,-93.5Z"/></g><g transform="rotate(315)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g><g transform="rotate(330)"><path fill="#e6c57c" d="M-5.4,-93.5L3.7,-66.5L2.2,-66.0L-6.9,-93.0ZM3.7,-92.5L-5.4,-65.5L-6.9,-66.0L2.2,-93.0ZM7.3,-93.0L7.3,-66.0L5.7,-66.0L5.7,-93.0Z"/><path fill="#b98f45" d="M-6.9,-93.0L2.2,-66.0L0.8,-65.5L-8.3,-92.5ZM2.2,-93.0L-6.9,-66.0L-8.3,-66.5L0.8,-93.5ZM5.7,-93.0L5.7,-66.0L4.2,-66.0L4.2,-93.0Z"/></g><g transform="rotate(345)"><path fill="#e6c57c" d="M0-87L-2.9-80 0-70Z"/><path fill="#b98f45" d="M0-87L2.9-80 0-70Z"/></g></symbol>
+  <symbol id="aiguille-h" viewBox="-101 -101 202 202"><path fill="#cda658" d="M0-62L4.5-52 3.6-44C9.5-45 11-36 4-34.500L3 0-3 0-4-34.500C-11-36-9.500-45-3.600-44L-4.500-52Z"/><path fill="#cda658" d="M-2.500 0L-4.500 14A5.200 5.200 0 1 0 4.500 14L2.500 0Z"/></symbol>
+  <symbol id="aiguille-m" viewBox="-101 -101 202 202"><path fill="#e0bd72" d="M0-90L4.200-80 3 0-3 0-4.200-80Z"/><path fill="#e0bd72" d="M-2.500 0L-4.500 20A5.600 5.600 0 1 0 4.500 20L2.500 0Z"/><circle r="5" fill="#cda658"/><circle r="1.700" fill="#241a18"/></symbol>
 </svg>
 
-<a class="sr" href="#carte">Aller à la carte</a>
+
 
 <!-- EN-TÊTE -->
 <header class="entete" id="entete">
-  <div class="wrap entete-wrap">
-    <a class="logo" href="#haut" aria-label="L’Entre Noues, retour en haut">
-      <img class="logo-dessin" src="assets/img/logo-clair.webp" width="344" height="272" alt="">
-      <span class="logo-nom">L’Entre Noues</span>
-    </a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#ardoise">L’ardoise</a>
-      <a href="#carte">La carte</a>
-      <a href="#cave">La cave</a>
-      <a href="#maison">La maison</a>
-      <a href="#receptions">Réceptions</a>
-      <a href="#soirees">Soirées</a>
-      <a href="#infos">Infos</a>
-    </nav>
+  <div class="entete-wrap">
+    <a class="logo" href="#haut" aria-label="L’Entre Noues, retour en haut"><img class="nom" src="assets/img/nom.svg" width="176" height="17" alt=""></a>
+    <nav class="nav" aria-label="Navigation principale"><a href="#ardoise">L’ardoise</a><a href="#carte">La carte</a><a href="#cave">La cave</a><a href="#receptions">Réceptions</a><a href="#soirees">Soirées</a><a href="#infos">Nous trouver</a></nav>
     <div class="entete-actions">
-      <span class="statut" data-statut>Horaires</span>
-      <a class="btn btn-clair grand-ecran" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Réserver</a>
-      <button class="rond rond-panier" type="button" data-ouvrir-panier aria-label="Ouvrir le panier">
-        <svg aria-hidden="true"><use href="#i-sac"/></svg>
-        <span class="compteur zero" data-compteur>0</span>
-      </button>
+      <a class="btn btn-blanc" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Réserver</a>
+      <button class="bouton-panier" type="button" data-ouvrir-panier aria-label="Ouvrir le panier"><svg aria-hidden="true"><use href="#i-sac"/></svg><span class="compteur zero" data-compteur>0</span></button>
+      <button class="bouton-menu" type="button" data-ouvrir-menu>Menu</button>
     </div>
   </div>
 </header>
 
 <main id="haut">
 
-  <!-- HAUT DE PAGE : la façade et sa grande horloge -->
+  <!-- HAUT DE PAGE : leur vraie salle. La pendule est à l'heure (js/maison.js), les formules sont écrites sur leur ardoise. -->
   <section class="hero" aria-labelledby="titre-hero">
-    <img class="hero-photo" src="assets/img/photos/facade-1280.webp" srcset="assets/img/photos/facade-800.webp 800w, assets/img/photos/facade-1280.webp 1280w, assets/img/photos/facade-1920.webp 1920w" sizes="100vw" width="1920" height="916" alt="La façade du restaurant et sa grande horloge, rue des Arches" fetchpriority="high">
-    <div class="wrap hero-contenu">
-      <h1 id="titre-hero" class="hero-titre">L’Entre Noues</h1>
-      <p class="hero-ligne">Restaurant traditionnel, cuisine du marché<br>22 rue des Arches, face au parc des Noues</p>
-      <div class="hero-boutons">
-        <a class="btn btn-rouge" href="#carte"><svg aria-hidden="true"><use href="#i-sac"/></svg>Commander à emporter</a>
-        <a class="btn btn-verre" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Réserver une table</a>
-      </div>
-      <a class="hero-avis" href="#avis"><span class="etoiles" aria-hidden="true">★★★★<span class="pale">★</span></span><span><b>4,5</b> sur Google · 629 avis</span></a>
-    </div>
-  </section>
-
-  <!-- BIENVENUE -->
-  <section class="bienvenue" aria-labelledby="titre-bienvenue">
-    <figure class="bienvenue-photo">
-      <img src="assets/img/photos/salle-ardoise-1400.webp" srcset="assets/img/photos/salle-ardoise-800.webp 800w, assets/img/photos/salle-ardoise-1400.webp 1400w" sizes="(min-width: 900px) 55vw, 100vw" width="1400" height="1050" alt="Un coin de la salle : mur rouge, horloge, ardoises et tables dressées" loading="lazy" decoding="async">
-    </figure>
-    <div class="bienvenue-texte">
-      <h2 class="titre titre-clair" id="titre-bienvenue">Entrez, installez-vous.</h2>
-      <p>Ici, on cuisine à la française, comme on l’aime&nbsp;: avec les produits frais du marché, la plupart choisis à Rungis. On vient chez nous pour un déjeuner rapide en semaine, un dîner entre amis le vendredi ou le samedi, ou un long repas en terrasse quand il fait beau.</p>
-      <p>Notre envie est simple&nbsp;: que vous repartiez avec l’envie de revenir. Le goût, la fraîcheur des produits, et le plaisir de partager un bon repas.</p>
-      <ul class="bienvenue-infos">
-        <li><b>Le midi</b> du lundi au samedi</li>
-        <li><b>Le soir</b> le vendredi et le samedi</li>
-        <li><b>La terrasse</b> aux beaux jours</li>
+    <div class="scene">
+      <picture>
+        <source media="(min-width: 1000px)" srcset="assets/img/salle/scene-large.webp" width="2670" height="1100">
+        <source media="(min-width: 600px)" srcset="assets/img/salle/scene-tablette.webp" width="1280" height="960">
+        <img src="assets/img/salle/scene-tel.webp" srcset="assets/img/salle/scene-tel-640.webp 640w, assets/img/salle/scene-tel.webp 950w" sizes="100vw" width="950" height="1000" alt="La salle du restaurant : mur rouge, pendule, grande ardoise en bois et table dressée" fetchpriority="high">
+      </picture>
+      <svg class="pendule" viewBox="-60 -60 120 120" aria-hidden="true" data-pendule hidden><g transform="matrix(.949 .078 -.062 1 0 0)"><path class="ph" d="M0 9V-38"/><path class="pm" d="M0 12V-54"/><circle r="3.400"/></g></svg>
+      <ul class="tableau" aria-label="Les formules du midi">
+        <li><b>25 €</b><span>entrée + plat</span><i>ou</i><span>plat + fromage<br>ou dessert</span></li>
+        <li><b>30 €</b><span>entrée + plat</span><span>+ fromage<br>ou dessert</span></li>
+        <li><b>38 €</b><span>entrée + plat</span><span>+ fromage</span><span>+ dessert</span></li>
       </ul>
+    </div>
+    <img class="enseigne" src="assets/img/enseigne.svg" width="1392" height="498" alt="">
+    <div class="hero-texte">
+      <h1 id="titre-hero">Restaurant traditionnel à&nbsp;Montereau</h1>
+      <p>Chaque midi, le chef Jérémy écrit une nouvelle ardoise avec ce qu’il a trouvé au marché de Rungis. Le soir, on vous attend le vendredi et le samedi.</p>
+      <div class="boutons">
+        <a class="btn btn-blanc" href="#carte"><svg aria-hidden="true"><use href="#i-sac"/></svg>Commander à emporter</a>
+        <a class="btn btn-ligne" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Réserver une table</a>
+      </div>
+      <p class="hero-bas"><span class="statut" data-statut>Horaires</span><a href="#avis">4,5 sur 5, d’après 629 avis Google</a></p>
     </div>
   </section>
 
   <!-- UNE JOURNÉE CHEZ NOUS -->
   <section class="journee" aria-labelledby="titre-journee">
-    <div class="wrap">
+    <div class="wrap journee-grille">
       <div class="journee-tete">
-        <h2 class="titre" id="titre-journee">Une journée chez nous</h2>
-        <p>Du premier café aux soirs de fête, voilà comment on vit, rue des Arches.</p>
+        <h2 id="titre-journee">Une journée chez nous</h2>
+        <p>Du premier café aux soirs de fête, voilà comment on vit, rue des Arches. Suivez la grande horloge de la façade.</p>
+        <svg class="horloge horloge-grande" aria-hidden="true" viewBox="-101 -101 202 202" style="--h:270deg;--m:0deg"><use href="#cadran" x="-101" y="-101" width="202" height="202"/><use class="ah" href="#aiguille-h" x="-101" y="-101" width="202" height="202"/><use class="am" href="#aiguille-m" x="-101" y="-101" width="202" height="202"/></svg>
       </div>
-      <ol class="journee-liste" tabindex="0" aria-label="Une journée au restaurant, en quatre moments">
-        <li>
-          <img src="assets/img/photos/bar-600.webp" width="600" height="450" alt="Le comptoir, sa machine à café et ses bouteilles" loading="lazy" decoding="async">
-          <p class="heure">9 h</p>
-          <h3>Le comptoir ouvre</h3>
-          <p>On lance la machine à café, on dresse les tables, le chef écrit l’ardoise du jour. Vous êtes déjà les bienvenus pour un café.</p>
+      <ol class="moments">
+        <li class="moment" data-moment="9:00">
+          <img src="assets/img/salle/comptoir-700.webp" srcset="assets/img/salle/comptoir-700.webp 700w, assets/img/salle/comptoir-1400.webp 1400w" sizes="(min-width: 1000px) 56vw, 100vw" width="1400" height="998" alt="Le comptoir en bois, sa machine à café et ses bouteilles" loading="lazy" decoding="async">
+          <div class="moment-texte">
+            <svg class="horloge horloge-moment" aria-hidden="true" viewBox="-101 -101 202 202" style="--h:270deg;--m:0deg"><use href="#cadran" x="-101" y="-101" width="202" height="202"/><use class="ah" href="#aiguille-h" x="-101" y="-101" width="202" height="202"/><use class="am" href="#aiguille-m" x="-101" y="-101" width="202" height="202"/></svg>
+            <p class="heure manuscrit">9 h</p>
+            <h3>Le comptoir ouvre</h3>
+            <p>On lance la machine à café, on dresse les tables, le chef écrit l’ardoise du jour. Vous êtes déjà les bienvenus pour un café.</p>
+          </div>
         </li>
-        <li>
-          <img src="assets/img/photos/salle-ardoise-800.webp" width="800" height="600" alt="La salle, son mur rouge, son horloge et ses ardoises" loading="lazy" decoding="async">
-          <p class="heure">midi</p>
-          <h3>L’ardoise du midi</h3>
-          <p>Le chef a fait son marché. Entrée, plat, fromage ou dessert : de 25 à 38 €. Pensez à réserver.</p>
+        <li class="moment" data-moment="12:00">
+          <img src="assets/img/salle/tables-600.webp" srcset="assets/img/salle/tables-600.webp 600w, assets/img/salle/tables-1200.webp 1200w" sizes="(min-width: 1000px) 56vw, 100vw" width="1200" height="880" alt="Les tables dressées, les chaises rouges et le mur de la salle" loading="lazy" decoding="async">
+          <div class="moment-texte">
+            <svg class="horloge horloge-moment" aria-hidden="true" viewBox="-101 -101 202 202" style="--h:0deg;--m:0deg"><use href="#cadran" x="-101" y="-101" width="202" height="202"/><use class="ah" href="#aiguille-h" x="-101" y="-101" width="202" height="202"/><use class="am" href="#aiguille-m" x="-101" y="-101" width="202" height="202"/></svg>
+            <p class="heure manuscrit">midi</p>
+            <h3>L’ardoise du midi</h3>
+            <p>Le chef a fait son marché. Entrée, plat, fromage ou dessert : de 25 à 38 €. Pensez à réserver.</p>
+          </div>
         </li>
-        <li>
-          <img src="assets/img/photos/terrasse-510.webp" width="510" height="383" alt="La terrasse, ses tables blanches et ses parasols" loading="lazy" decoding="async">
-          <p class="heure">aux beaux jours</p>
-          <h3>La terrasse</h3>
-          <p>Une grande terrasse au calme, face au parc des Noues, pour faire durer le déjeuner.</p>
+        <li class="moment" data-moment="14:00">
+          <img src="assets/img/salle/terrasse-1000.webp" width="1000" height="751" alt="La terrasse, ses tables blanches et ses parasols" loading="lazy" decoding="async">
+          <div class="moment-texte">
+            <svg class="horloge horloge-moment" aria-hidden="true" viewBox="-101 -101 202 202" style="--h:60deg;--m:0deg"><use href="#cadran" x="-101" y="-101" width="202" height="202"/><use class="ah" href="#aiguille-h" x="-101" y="-101" width="202" height="202"/><use class="am" href="#aiguille-m" x="-101" y="-101" width="202" height="202"/></svg>
+            <p class="heure manuscrit">aux beaux jours</p>
+            <h3>La terrasse</h3>
+            <p>Une grande terrasse au calme, face au parc des Noues, pour faire durer le déjeuner.</p>
+          </div>
         </li>
-        <li>
-          <img src="assets/img/photos/chanteurs-640.webp" width="560" height="400" alt="Marc Kevin et Scarlett, micro à la main" loading="lazy" decoding="async">
-          <p class="heure">le soir</p>
-          <h3>On dîne, on chante</h3>
-          <p>Le vendredi et le samedi, on dîne. Et les soirs de dîner-concert, Marc Kevin et Scarlett font chanter et danser toute la salle.</p>
+        <li class="moment" data-moment="18:30">
+          <img src="assets/img/salle/chanteurs-1000.webp" width="1000" height="629" alt="Marc Kevin et Scarlett, micro à la main" loading="lazy" decoding="async">
+          <div class="moment-texte">
+            <svg class="horloge horloge-moment" aria-hidden="true" viewBox="-101 -101 202 202" style="--h:195deg;--m:180deg"><use href="#cadran" x="-101" y="-101" width="202" height="202"/><use class="ah" href="#aiguille-h" x="-101" y="-101" width="202" height="202"/><use class="am" href="#aiguille-m" x="-101" y="-101" width="202" height="202"/></svg>
+            <p class="heure manuscrit">le soir</p>
+            <h3>On dîne, on chante</h3>
+            <p>Le vendredi et le samedi, on dîne. Et les soirs de dîner-concert, Marc Kevin et Scarlett font chanter et danser toute la salle.</p>
+          </div>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- L'ARDOISE DU MIDI -->
+  <!-- L'ARDOISE : leurs assiettes, vues du dessus -->
   <section class="ardoise" id="ardoise" aria-labelledby="titre-ardoise">
-    <div class="wrap ardoise-grille">
-      <div class="ardoise-tableau">
-        <h2 id="titre-ardoise" class="craie craie-titre">L’ardoise du midi</h2>
-        <p class="ardoise-intro">Chaque matin, le chef Jérémy écrit une nouvelle ardoise avec ce que le marché de Rungis a de meilleur. Elle change tous les jours : appelez-nous pour la connaître.</p>
-        <ul class="formules" aria-label="Formules du midi">
-          <li><span class="craie formule-prix">25 €</span><span class="formule-detail">Entrée + plat<br><small>ou plat + fromage ou dessert</small></span></li>
-          <li><span class="craie formule-prix">30 €</span><span class="formule-detail">Entrée + plat<br><small>+ fromage ou dessert</small></span></li>
-          <li><span class="craie formule-prix">38 €</span><span class="formule-detail">Entrée + plat<br><small>+ fromage + dessert</small></span></li>
-        </ul>
-        <a class="btn btn-craie" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Qu’y a-t-il aujourd’hui ?</a>
-      </div>
-      <div class="deja">
-        <p class="craie deja-titre">Déjà passés à l’ardoise…</p>
-        <ul class="deja-liste" aria-label="Plats déjà servis à l’ardoise, en photo">
-          <li><button type="button" data-grand="assets/img/photos/faux-filet-510.webp" aria-label="Voir en grand : Faux-filet charolais, sauce gorgonzola"><img src="assets/img/photos/faux-filet-340.webp" srcset="assets/img/photos/faux-filet-340.webp 340w, assets/img/photos/faux-filet-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Faux-filet charolais, sauce gorgonzola</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/cuisse-poule-510.webp" aria-label="Voir en grand : Cuisse de poule confite, sauce marchand de vin"><img src="assets/img/photos/cuisse-poule-340.webp" srcset="assets/img/photos/cuisse-poule-340.webp 340w, assets/img/photos/cuisse-poule-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Cuisse de poule confite, sauce marchand de vin</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/camembert-510.webp" aria-label="Voir en grand : Mini camembert rôti au miel et au thym"><img src="assets/img/photos/camembert-340.webp" srcset="assets/img/photos/camembert-340.webp 340w, assets/img/photos/camembert-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Mini camembert rôti au miel et au thym</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/lieu-noir-510.webp" aria-label="Voir en grand : Dos de lieu noir au beurre de cassis"><img src="assets/img/photos/lieu-noir-340.webp" srcset="assets/img/photos/lieu-noir-340.webp 340w, assets/img/photos/lieu-noir-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Dos de lieu noir au beurre de cassis</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/andouillette-510.webp" aria-label="Voir en grand : Andouillette de Troyes, sauce au poivre"><img src="assets/img/photos/andouillette-340.webp" srcset="assets/img/photos/andouillette-340.webp 340w, assets/img/photos/andouillette-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Andouillette de Troyes, sauce au poivre</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/croque-damoiselle-510.webp" aria-label="Voir en grand : Croque-damoiselle, frites maison"><img src="assets/img/photos/croque-damoiselle-340.webp" srcset="assets/img/photos/croque-damoiselle-340.webp 340w, assets/img/photos/croque-damoiselle-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Croque-damoiselle, frites maison</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/gigot-510.webp" aria-label="Voir en grand : Gigot d’agneau, frites maison"><img src="assets/img/photos/gigot-340.webp" srcset="assets/img/photos/gigot-340.webp 340w, assets/img/photos/gigot-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Gigot d’agneau, frites maison</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/crousti-fraise-510.webp" aria-label="Voir en grand : Crousti-fraise, crème à la pistache"><img src="assets/img/photos/crousti-fraise-340.webp" srcset="assets/img/photos/crousti-fraise-340.webp 340w, assets/img/photos/crousti-fraise-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Crousti-fraise, crème à la pistache</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/choucroute-510.webp" aria-label="Voir en grand : Choucroute garnie"><img src="assets/img/photos/choucroute-340.webp" srcset="assets/img/photos/choucroute-340.webp 340w, assets/img/photos/choucroute-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Choucroute garnie</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/filet-mignon-510.webp" aria-label="Voir en grand : Filet mignon de porc, sauce au poivre"><img src="assets/img/photos/filet-mignon-340.webp" srcset="assets/img/photos/filet-mignon-340.webp 340w, assets/img/photos/filet-mignon-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Filet mignon de porc, sauce au poivre</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/melon-serrano-510.webp" aria-label="Voir en grand : Melon et jambon de Serrano"><img src="assets/img/photos/melon-serrano-340.webp" srcset="assets/img/photos/melon-serrano-340.webp 340w, assets/img/photos/melon-serrano-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Melon et jambon de Serrano</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/escalope-510.webp" aria-label="Voir en grand : Escalope de dinde milanaise"><img src="assets/img/photos/escalope-340.webp" srcset="assets/img/photos/escalope-340.webp 340w, assets/img/photos/escalope-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Escalope de dinde milanaise</span></button></li>
-        </ul>
+    <div class="wrap ardoise-tete">
+      <h2 id="titre-ardoise">Déjà passés à l’ardoise</h2>
+      <p>Elle change tous les jours. Voici douze plats que le chef a déjà servis ; pour savoir ce qu’il y a aujourd’hui, le plus simple est d’appeler.</p>
+      <a class="btn btn-blanc" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Qu’y a-t-il aujourd’hui ?</a>
+    </div>
+    <ul class="table" aria-label="Plats déjà servis à l’ardoise, en photo" tabindex="0">
+        <li><button type="button" data-grand="assets/img/plats/andouillette.webp" aria-label="Voir en grand : Andouillette de Troyes, sauce au poivre"><img src="assets/img/plats/andouillette-p.webp" srcset="assets/img/plats/andouillette-p.webp 344w, assets/img/plats/andouillette.webp 688w" sizes="(min-width: 1000px) 330px, 300px" width="688" height="688" alt="" loading="lazy" decoding="async"><span>Andouillette de Troyes, sauce au poivre</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/faux-filet.webp" aria-label="Voir en grand : Faux-filet charolais, sauce gorgonzola"><img src="assets/img/plats/faux-filet-p.webp" srcset="assets/img/plats/faux-filet-p.webp 374w, assets/img/plats/faux-filet.webp 748w" sizes="(min-width: 1000px) 330px, 300px" width="748" height="527" alt="" loading="lazy" decoding="async"><span>Faux-filet charolais, sauce gorgonzola</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/camembert.webp" aria-label="Voir en grand : Mini camembert rôti au miel et au thym"><img src="assets/img/plats/camembert-p.webp" srcset="assets/img/plats/camembert-p.webp 344w, assets/img/plats/camembert.webp 688w" sizes="(min-width: 1000px) 330px, 300px" width="688" height="680" alt="" loading="lazy" decoding="async"><span>Mini camembert rôti au miel et au thym</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/cuisse-poule.webp" aria-label="Voir en grand : Cuisse de poule confite, sauce marchand de vin"><img src="assets/img/plats/cuisse-poule-p.webp" srcset="assets/img/plats/cuisse-poule-p.webp 374w, assets/img/plats/cuisse-poule.webp 748w" sizes="(min-width: 1000px) 330px, 300px" width="748" height="529" alt="" loading="lazy" decoding="async"><span>Cuisse de poule confite, sauce marchand de vin</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/croque-damoiselle.webp" aria-label="Voir en grand : Croque-damoiselle, frites maison"><img src="assets/img/plats/croque-damoiselle-p.webp" srcset="assets/img/plats/croque-damoiselle-p.webp 374w, assets/img/plats/croque-damoiselle.webp 748w" sizes="(min-width: 1000px) 330px, 300px" width="748" height="524" alt="" loading="lazy" decoding="async"><span>Croque-damoiselle, frites maison</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/lieu-noir.webp" aria-label="Voir en grand : Dos de lieu noir au beurre de cassis"><img src="assets/img/plats/lieu-noir-p.webp" srcset="assets/img/plats/lieu-noir-p.webp 344w, assets/img/plats/lieu-noir.webp 688w" sizes="(min-width: 1000px) 330px, 300px" width="688" height="688" alt="" loading="lazy" decoding="async"><span>Dos de lieu noir au beurre de cassis</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/gigot.webp" aria-label="Voir en grand : Gigot d’agneau, frites maison"><img src="assets/img/plats/gigot-p.webp" srcset="assets/img/plats/gigot-p.webp 374w, assets/img/plats/gigot.webp 748w" sizes="(min-width: 1000px) 330px, 300px" width="748" height="524" alt="" loading="lazy" decoding="async"><span>Gigot d’agneau, frites maison</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/melon-serrano.webp" aria-label="Voir en grand : Melon et jambon de Serrano"><img src="assets/img/plats/melon-serrano-p.webp" srcset="assets/img/plats/melon-serrano-p.webp 344w, assets/img/plats/melon-serrano.webp 688w" sizes="(min-width: 1000px) 330px, 300px" width="688" height="714" alt="" loading="lazy" decoding="async"><span>Melon et jambon de Serrano</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/filet-mignon.webp" aria-label="Voir en grand : Filet mignon de porc, sauce au poivre"><img src="assets/img/plats/filet-mignon-p.webp" srcset="assets/img/plats/filet-mignon-p.webp 344w, assets/img/plats/filet-mignon.webp 688w" sizes="(min-width: 1000px) 330px, 300px" width="688" height="686" alt="" loading="lazy" decoding="async"><span>Filet mignon de porc, sauce au poivre</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/choucroute.webp" aria-label="Voir en grand : Choucroute garnie"><img src="assets/img/plats/choucroute-p.webp" srcset="assets/img/plats/choucroute-p.webp 374w, assets/img/plats/choucroute.webp 748w" sizes="(min-width: 1000px) 330px, 300px" width="748" height="519" alt="" loading="lazy" decoding="async"><span>Choucroute garnie</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/crousti-fraise.webp" aria-label="Voir en grand : Crousti-fraise, crème à la pistache"><img src="assets/img/plats/crousti-fraise-p.webp" srcset="assets/img/plats/crousti-fraise-p.webp 344w, assets/img/plats/crousti-fraise.webp 688w" sizes="(min-width: 1000px) 330px, 300px" width="688" height="651" alt="" loading="lazy" decoding="async"><span>Crousti-fraise, crème à la pistache</span></button></li>
+        <li><button type="button" data-grand="assets/img/plats/escalope.webp" aria-label="Voir en grand : Escalope de dinde milanaise"><img src="assets/img/plats/escalope-p.webp" srcset="assets/img/plats/escalope-p.webp 374w, assets/img/plats/escalope.webp 748w" sizes="(min-width: 1000px) 330px, 300px" width="748" height="523" alt="" loading="lazy" decoding="async"><span>Escalope de dinde milanaise</span></button></li>
+    </ul>
+  </section>
+
+  <!-- LE CHEF -->
+  <section class="chef" id="maison" aria-labelledby="titre-maison">
+    <div class="wrap chef-grille">
+      <figure>
+        <img src="assets/img/photos/chef-588.webp" width="588" height="984" alt="Le chef Jérémy, toque blanche et veste noire, devant la grande horloge de la façade" loading="lazy" decoding="async">
+        <figcaption class="manuscrit">le chef Jérémy</figcaption>
+      </figure>
+      <div class="chef-texte">
+        <h2 id="titre-maison">Pour Jérémy, tout commence par le produit.</h2>
+        <p>En cuisine, le chef Jérémy part des bases de la cuisine française et y met sa touche. Il choisit ses produits chez les professionnels du marché de Rungis, frais et de saison.</p>
+        <p>En salle comme en cuisine, l’équipe a fait ses classes dans de belles maisons. On vient ici pour un déjeuner rapide en semaine ou pour un vrai repas entre amis, à prix raisonnable.</p>
+        <dl>
+          <div><dt>La salle</dt><dd>92 places, climatisée</dd></div>
+          <div><dt>La terrasse</dt><dd>grande et ombragée, aux beaux jours</dd></div>
+          <div><dt>Le parking</dt><dd>celui du parc des Noues, juste en face</dd></div>
+        </dl>
       </div>
     </div>
   </section>
 
   <!-- LA CARTE (commande à emporter) -->
   <section class="carte" id="carte" aria-labelledby="titre-carte">
-    <div class="wrap carte-wrap">
+    <div class="wrap">
       <div class="carte-tete">
-        <h2 class="titre" id="titre-carte">La carte</h2>
-        <p class="carte-intro">Toute la carte se commande aussi à emporter. Touchez un plat pour l’ajouter, indiquez votre prénom et l’heure de retrait : vous passez la chercher rue des Arches et vous réglez sur place.</p>
+        <h2 id="titre-carte">La carte</h2>
+        <p>Presque tout se commande aussi à emporter. Touchez un plat pour l’ajouter, donnez votre prénom et l’heure de retrait, puis passez le chercher rue des Arches. Vous réglez sur place.</p>
       </div>
       <div class="reprise-zone" data-reprise hidden></div>
-      <div class="carte-outils">
-        <div class="filtres" role="tablist" aria-label="Rayons de la carte" data-filtres></div>
-        <label class="recherche">
-          <span class="sr">Rechercher un plat</span>
-          <svg aria-hidden="true"><use href="#i-loupe"/></svg>
-          <input type="search" id="recherche" placeholder="Rechercher un plat…" autocomplete="off" data-recherche>
-        </label>
+      <div class="carte-grille">
+        <div class="carte-outils">
+          <div class="filtres" role="tablist" aria-label="Rayons de la carte" data-filtres></div>
+          <label class="recherche">
+            <span class="sr">Rechercher un plat</span><svg aria-hidden="true"><use href="#i-loupe"/></svg>
+            <input type="search" id="recherche" placeholder="Rechercher un plat" autocomplete="off" data-recherche>
+          </label>
+        </div>
+        <div class="menu-papier">
+          <div data-carte aria-live="polite"></div>
+          <div class="vide" data-vide hidden><strong>Aucun plat trouvé</strong>Essayez un autre mot, par exemple « bœuf » ou « salade ».</div>
+          <button class="btn btn-contour voir-plus" type="button" data-voir-plus hidden>Voir plus</button>
+          <aside class="formules-carte" aria-labelledby="titre-formules">
+            <h3 id="titre-formules">Les formules de la carte, sur place</h3>
+            <ul>
+              <li><b>45 €</b><span>entrée + plat, ou plat + fromage ou dessert</span></li>
+              <li><b>58 €</b><span>entrée + plat + fromage ou dessert</span></li>
+              <li><b>65 €</b><span>entrée + plat + fromage + dessert</span></li>
+            </ul>
+          </aside>
+          <p class="carte-pied">Prix TTC. Garnitures : frites maison, salade verte ou garniture du jour. Sauces : fromagère, morilles et foie gras, poivre. Sauce supplémentaire : 2,50 €. Allergies, végétarien ou végan : <a href="#faq">dites-le-nous</a>, le chef adapte un plat sur mesure.</p>
+        </div>
       </div>
-      <div class="menu-papier">
-        <div class="grille-plats" data-carte aria-live="polite"></div>
-        <div class="vide" data-vide hidden><strong>Aucun plat trouvé</strong>Essayez un autre mot, par exemple « bœuf » ou « salade ».</div>
-        <div class="voir-plus"><button class="btn" type="button" data-voir-plus hidden>Voir plus</button></div>
-      </div>
-      <aside class="formules-carte" aria-label="Les formules de la carte, sur place">
-        <ul>
-          <li><b>45 €</b> entrée + plat, ou plat + fromage ou dessert</li>
-          <li><b>58 €</b> entrée + plat + fromage ou dessert</li>
-          <li><b>65 €</b> entrée + plat + fromage + dessert</li>
-        </ul>
-      </aside>
-      <p class="carte-pied">Prix TTC · Garnitures : frites maison, salade verte ou garniture du jour · Sauces : fromagère, morilles et foie gras, poivre · Sauce supplémentaire : 2,50 € · Allergies, végétarien ou végan : <a href="#faq">dites-le-nous</a>, le chef adapte un plat sur mesure.</p>
     </div>
   </section>
 
   <!-- CAVE -->
   <section class="cave" id="cave" aria-labelledby="titre-cave">
-    <div class="cave-photo">
-      <img src="assets/img/photos/bar-1000.webp" srcset="assets/img/photos/bar-600.webp 600w, assets/img/photos/bar-1000.webp 1000w, assets/img/photos/bar-1600.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Le bar du restaurant, ses bouteilles et sa tireuse à bière" loading="lazy" decoding="async">
-    </div>
-    <div class="wrap cave-wrap">
-      <div class="cave-tete">
-        <h2 class="titre titre-clair" id="titre-cave">La cave</h2>
-        <p>Des vins choisis un à un, des grandes appellations de Bourgogne aux petits domaines de Loire, quatre champagnes et une vraie cave de dégustation. Et si une bouteille vous a plu, <b>repartez avec elle à la maison</b>.</p>
-      </div>
-      <div class="cave-carte">
-        <div class="cave-onglets" role="tablist" aria-label="La carte des vins et des boissons" data-onglets><button type="button" role="tab" id="onglet-rouges" aria-controls="cave-rouges" aria-selected="true">Rouges</button><button type="button" role="tab" id="onglet-blancs" aria-controls="cave-blancs" aria-selected="false" tabindex="-1">Blancs</button><button type="button" role="tab" id="onglet-roses" aria-controls="cave-roses" aria-selected="false" tabindex="-1">Rosés</button><button type="button" role="tab" id="onglet-champagnes" aria-controls="cave-champagnes" aria-selected="false" tabindex="-1">Champagnes</button><button type="button" role="tab" id="onglet-degustation" aria-controls="cave-degustation" aria-selected="false" tabindex="-1">Whiskies &amp; rhums</button><button type="button" role="tab" id="onglet-bar" aria-controls="cave-bar" aria-selected="false" tabindex="-1">Le bar</button></div>
-        <div class="cave-panneau" role="tabpanel" id="cave-rouges" aria-labelledby="onglet-rouges" tabindex="0"><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
+    <div class="cave-photo"><img src="assets/img/salle/bar-haut-600.webp" srcset="assets/img/salle/bar-haut-600.webp 600w, assets/img/salle/bar-haut-1000.webp 1000w" sizes="(min-width: 1000px) 40vw, 100vw" width="1000" height="1200" alt="Le bar du restaurant, ses bouteilles et sa tireuse à bière" loading="lazy" decoding="async"></div>
+    <div class="cave-corps">
+      <h2 id="titre-cave">La cave</h2>
+      <p class="cave-intro">Des grandes appellations de Bourgogne aux petits domaines de Loire, quatre champagnes et une vraie cave de dégustation. Et si une bouteille vous a plu, repartez avec elle à la maison.</p>
+      <div class="cave-onglets" role="tablist" aria-label="La carte des vins et des boissons" data-onglets><button type="button" role="tab" id="onglet-rouges" aria-controls="cave-rouges" aria-selected="true">Rouges</button><button type="button" role="tab" id="onglet-blancs" aria-controls="cave-blancs" aria-selected="false" tabindex="-1">Blancs</button><button type="button" role="tab" id="onglet-roses" aria-controls="cave-roses" aria-selected="false" tabindex="-1">Rosés</button><button type="button" role="tab" id="onglet-champagnes" aria-controls="cave-champagnes" aria-selected="false" tabindex="-1">Champagnes</button><button type="button" role="tab" id="onglet-degustation" aria-controls="cave-degustation" aria-selected="false" tabindex="-1">Whiskies &amp; rhums</button><button type="button" role="tab" id="onglet-bar" aria-controls="cave-bar" aria-selected="false" tabindex="-1">Le bar</button></div>
+      <div class="cave-panneau" role="tabpanel" id="cave-rouges" aria-labelledby="onglet-rouges" tabindex="0"><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Loire</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Souple, gouleyant, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saumur-Champigny</span><b class="vin-nom">Les Valengenets</b><i class="vin-notes">Fruité, puissant, soyeux</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Souple, gouleyant, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saumur-Champigny</span><b class="vin-nom">Les Valengenets</b><i class="vin-notes">Fruité, puissant, soyeux</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 </ul>
 <h3 class="cave-region">Bourgogne</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Irancy</span><b class="vin-nom">Domaine Verret, « Fût de chêne »</b><i class="vin-notes">Fin, rond, puissant</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Mercurey</span><b class="vin-nom">André Ducal</b><i class="vin-notes">Frais, agréable, complexe</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>48,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Aloxe-Corton</span><b class="vin-nom">Louis Latour</b><i class="vin-notes">Intense, puissant, fruité</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>85,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Gevrey-Chambertin</span><b class="vin-nom">Bouchard Père et Fils</b><i class="vin-notes">Intense, animal, structuré</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>93,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Irancy</span><b class="vin-nom">Domaine Verret, « Fût de chêne »</b><i class="vin-notes">Fin, rond, puissant</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Mercurey</span><b class="vin-nom">André Ducal</b><i class="vin-notes">Frais, agréable, complexe</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>48,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Aloxe-Corton</span><b class="vin-nom">Louis Latour</b><i class="vin-notes">Intense, puissant, fruité</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>85,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Gevrey-Chambertin</span><b class="vin-nom">Bouchard Père et Fils</b><i class="vin-notes">Intense, animal, structuré</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>93,00</span></li>
 </ul>
 <h3 class="cave-region">Beaujolais</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saint-Amour</span><b class="vin-nom">La Victorine</b><i class="vin-notes">Fruité, souple, léger</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Morgon Côte de Py</span><b class="vin-nom">Mommessin, « Grandes Mises »</b><i class="vin-notes">Puissant, velouté, minéral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saint-Amour</span><b class="vin-nom">La Victorine</b><i class="vin-notes">Fruité, souple, léger</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Morgon Côte de Py</span><b class="vin-nom">Mommessin, « Grandes Mises »</b><i class="vin-notes">Puissant, velouté, minéral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
 <h3 class="cave-region">Rhône</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes-du-Rhône Villages</span><b class="vin-nom">CJVT, Plan de Dieu</b><i class="vin-notes">Soyeux, fruité, épicé</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Châteauneuf-du-Pape</span><b class="vin-nom">Barbelas</b><i class="vin-notes">Complexe, épices, fruits rouges</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>45,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes-du-Rhône Villages</span><b class="vin-nom">CJVT, Plan de Dieu</b><i class="vin-notes">Soyeux, fruité, épicé</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Châteauneuf-du-Pape</span><b class="vin-nom">Barbelas</b><i class="vin-notes">Complexe, épices, fruits rouges</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>45,00</span></li>
 </ul>
 <h3 class="cave-region">Languedoc-Roussillon</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Domaine de l’Aigle, pinot noir</b><i class="vin-notes">Souple, tendre, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>8,50</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Domaine de l’Aigle, pinot noir</b><i class="vin-notes">Souple, tendre, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>8,50</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
 <h3 class="cave-region">Bordeaux</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Bordeaux Supérieur</span><b class="vin-nom">Château Recougne</b><i class="vin-notes">Profond, épicé, long</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saint-Émilion</span><b class="vin-nom">Petit Fourney</b><i class="vin-notes">Ample, souple, frais</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>19,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Margaux</span><b class="vin-nom">La Sirène de Giscours, second vin du Château Giscours</b><i class="vin-notes">Complexe, généreux, profond</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>65,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Bordeaux Supérieur</span><b class="vin-nom">Château Recougne</b><i class="vin-notes">Profond, épicé, long</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Saint-Émilion</span><b class="vin-nom">Petit Fourney</b><i class="vin-notes">Ample, souple, frais</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>19,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Margaux</span><b class="vin-nom">La Sirène de Giscours, second vin du Château Giscours</b><i class="vin-notes">Complexe, généreux, profond</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>65,00</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-blancs" aria-labelledby="onglet-blancs" tabindex="0" hidden><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Alsace</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Alsace pinot gris</span><b class="vin-nom">Le Pinot de Jo H.</b><i class="vin-notes">Intense, floral, rond</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Alsace pinot gris</span><b class="vin-nom">Le Pinot de Jo H.</b><i class="vin-notes">Intense, floral, rond</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 </ul>
 <h3 class="cave-region">Loire</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Aromatique, frais, vif</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Menetou-Salon</span><b class="vin-nom">Joseph Mellot, « Les Thureaux »</b><i class="vin-notes">Ample, fruité, aromatique</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>37,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Cheverny</span><b class="vin-nom">Les Vignerons de Mont Près Chambord</b><i class="vin-notes">Aromatique, frais, vif</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Menetou-Salon</span><b class="vin-nom">Joseph Mellot, « Les Thureaux »</b><i class="vin-notes">Ample, fruité, aromatique</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>21,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>37,00</span></li>
 </ul>
 <h3 class="cave-region">Bourgogne</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Chablis</span><b class="vin-nom">La Chablisienne, « Le Finage »</b><i class="vin-notes">Frais, floral, opulent</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>23,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Bourgogne chardonnay</span><b class="vin-nom">André Ducal, vieilles vignes</b><i class="vin-notes">Ample, gras, complexe</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Chablis</span><b class="vin-nom">La Chablisienne, « Le Finage »</b><i class="vin-notes">Frais, floral, opulent</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>23,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>38,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Bourgogne chardonnay</span><b class="vin-nom">André Ducal, vieilles vignes</b><i class="vin-notes">Ample, gras, complexe</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
 <h3 class="cave-region">Languedoc</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Gérard Bertrand, Domaine de l’Aigle, gewurztraminer</b><i class="vin-notes">Floral, expressif, minéral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Gérard Bertrand, Domaine de l’Aigle, gewurztraminer</b><i class="vin-notes">Floral, expressif, minéral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
 <h3 class="cave-region">Sud-Ouest</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Côtes de Gascogne</span><b class="vin-nom">XVIII Saint-Luc</b><i class="vin-notes">Moelleux, frais, équilibré</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Côtes de Gascogne</span><b class="vin-nom">XVIII Saint-Luc</b><i class="vin-notes">Moelleux, frais, équilibré</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-roses" aria-labelledby="onglet-roses" tabindex="0" hidden><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Provence</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes de Provence</span><b class="vin-nom">Cuvée du Golfe, Prestige</b><i class="vin-notes">Léger, frais, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>7,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes de Provence</span><b class="vin-nom">Château Minuty, « M de Minuty »</b><i class="vin-notes">Frais, fin, épuré</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes de Provence</span><b class="vin-nom">Cuvée du Golfe, Prestige</b><i class="vin-notes">Léger, frais, fruité</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>7,00</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>13,50</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">AOP Côtes de Provence</span><b class="vin-nom">Château Minuty, « M de Minuty »</b><i class="vin-notes">Frais, fin, épuré</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>35,00</span></li>
 </ul>
 <h3 class="cave-region">Languedoc</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Gérard Bertrand, Gris Blanc</b><i class="vin-notes">Pur, unique, cristallin</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">IGP Pays d’Oc</span><b class="vin-nom">Gérard Bertrand, Gris Blanc</b><i class="vin-notes">Pur, unique, cristallin</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>6,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>24,00</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-champagnes" aria-labelledby="onglet-champagnes" tabindex="0" hidden><div class="cave-cols" aria-hidden="true"><span></span><span>12 cl</span><span>37,5 cl</span><span>75 cl</span></div>
 <h3 class="cave-region">Champagne</h3><ul class="cave-liste">
-<li class="vin"><span class="vin-txt"><span class="vin-app">Louis Constant</span><b class="vin-nom">Brut</b><i class="vin-notes">Fruité, complexe, équilibré</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>45,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">Louis Constant</span><b class="vin-nom">Brut rosé</b><i class="vin-notes">Fruité, complexe, élégant</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>48,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">Nicolas Feuillatte</span><b class="vin-nom">« Réserve exclusive »</b><i class="vin-notes">Franc, frais, fruité</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>35,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>60,00</span></li>
-<li class="vin"><span class="vin-txt"><span class="vin-app">Ruinart</span><b class="vin-nom">« R de Ruinart »</b><i class="vin-notes">Fin, délicat, floral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>115,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">Louis Constant</span><b class="vin-nom">Brut</b><i class="vin-notes">Fruité, complexe, équilibré</i></span><span class="cave-prix" data-c="12 cl"><span class="sr">12 cl : </span>9,00</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>45,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">Louis Constant</span><b class="vin-nom">Brut rosé</b><i class="vin-notes">Fruité, complexe, élégant</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>48,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">Nicolas Feuillatte</span><b class="vin-nom">« Réserve exclusive »</b><i class="vin-notes">Franc, frais, fruité</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="37,5 cl"><span class="sr">37,5 cl : </span>35,00</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>60,00</span></li>
+<li class="vin"><span class="vin-txt"><span class="vin-app">Ruinart</span><b class="vin-nom">« R de Ruinart »</b><i class="vin-notes">Fin, délicat, floral</i></span><span class="cave-prix sans" data-c="12 cl" aria-hidden="true">·</span><span class="cave-prix sans" data-c="37,5 cl" aria-hidden="true">·</span><span class="cave-prix" data-c="75 cl"><span class="sr">75 cl : </span>115,00</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-degustation" aria-labelledby="onglet-degustation" tabindex="0" hidden><h3 class="cave-region">Whiskies <small>· 4 cl</small></h3><ul class="cave-liste">
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">États-Unis, Tennessee</span><b class="vin-nom">Jack Daniel’s</b><i class="vin-notes">Vanille, caramel et une touche de chêne blanc.</i></span><span class="cave-prix">6,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">États-Unis, Tennessee</span><b class="vin-nom">Jack Daniel’s Honey</b><i class="vin-notes">Vanille, caramel, chêne blanc et miel.</i></span><span class="cave-prix">7,50</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Glenfiddich 12 ans</b><i class="vin-notes">Doux et crémeux : fruits frais, notes épicées, chêne.</i></span><span class="cave-prix">7,50</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Glenfiddich 12 ans</b><i class="vin-notes">Doux et crémeux : fruits frais, notes épicées, chêne.</i></span><span class="cave-prix">7,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Japon</span><b class="vin-nom">Akashi</b><i class="vin-notes">Puissant et équilibré, finale épicée et boisée.</i></span><span class="cave-prix">8,00</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Oban 14 ans</b><i class="vin-notes">Ample : figues sèches, miel, feu de bois.</i></span><span class="cave-prix">9,50</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Japon</span><b class="vin-nom">Nikka</b><i class="vin-notes">Puissant et ferme : poivre, chêne, fruits mûrs, pommes caramélisées.</i></span><span class="cave-prix">9,50</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Oban 14 ans</b><i class="vin-notes">Ample : figues sèches, miel, feu de bois.</i></span><span class="cave-prix">9,50</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Japon</span><b class="vin-nom">Nikka</b><i class="vin-notes">Puissant et ferme : poivre, chêne, fruits mûrs, pommes caramélisées.</i></span><span class="cave-prix">9,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Talisker</b><i class="vin-notes">Fumée, épices et baies. Finale persistante et complexe.</i></span><span class="cave-prix">10,00</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Écosse</span><b class="vin-nom">Lagavulin 16 ans</b><i class="vin-notes">Fumé, fruits secs, orge maltée. Finale explosive sur la tourbe.</i></span><span class="cave-prix">12,00</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">France</span><b class="vin-nom">Guillon, finition Champagne</b><i class="vin-notes">Sec et floral, attaque franche et vive.</i></span><span class="cave-prix">14,00</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">France</span><b class="vin-nom">Guillon, finition Crozes-Hermitage</b><i class="vin-notes">Élégant et fruité : abricot, fleurs, fruits secs.</i></span><span class="cave-prix">14,00</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">France</span><b class="vin-nom">Guillon, finition Crozes-Hermitage</b><i class="vin-notes">Élégant et fruité : abricot, fleurs, fruits secs.</i></span><span class="cave-prix">14,00</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">France</span><b class="vin-nom">Guillon Omega</b><i class="vin-notes">Doux et fruité, attaque sèche et ronde. Longueur élégante.</i></span><span class="cave-prix">20,00</span></li>
 </ul><h3 class="cave-region">Rhums <small>· 4 cl</small></h3><ul class="cave-liste">
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Philippines</span><b class="vin-nom">Don Papa Baroko</b><i class="vin-notes">Vanille, miel et fruits confits.</i></span><span class="cave-prix">9,50</span></li>
@@ -358,7 +358,7 @@
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Martinique</span><b class="vin-nom">Clément VSOP</b><i class="vin-notes">Boisé, vanillé, une touche de coco.</i></span><span class="cave-prix">9,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Barbade</span><b class="vin-nom">Bumbu Original</b><i class="vin-notes">Banane, vanille, cannelle, noix grillées, zeste d’orange.</i></span><span class="cave-prix">9,50</span></li>
 <li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Cuba</span><b class="vin-nom">Eminente</b><i class="vin-notes">Vanille fumée, café, raspadura, gingembre, poivre du Sichuan.</i></span><span class="cave-prix">11,50</span></li>
-<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Venezuela</span><b class="vin-nom">Santa Teresa 1796</b><i class="vin-notes">Boisé et fumé : coco, miel, chocolat, café, banane séchée.</i></span><span class="cave-prix">12,50</span></li>
+<li class="vin vin-1"><span class="vin-txt"><span class="vin-app">Venezuela</span><b class="vin-nom">Santa Teresa 1796</b><i class="vin-notes">Boisé et fumé : coco, miel, chocolat, café, banane séchée.</i></span><span class="cave-prix">12,50</span></li>
 </ul></div><div class="cave-panneau" role="tabpanel" id="cave-bar" aria-labelledby="onglet-bar" tabindex="0" hidden><div class="bar-grille">
 <div class="bar-bloc"><h3 class="cave-region">Apéritifs</h3><ul class="bar-liste">
 <li><span>Ricard, 2 cl</span><span class="points" aria-hidden="true"></span><b>3,00</b></li>
@@ -382,13 +382,13 @@
 <li><span>Limoncello</span><span class="points" aria-hidden="true"></span><b>5,50</b></li>
 <li><span>Baileys</span><span class="points" aria-hidden="true"></span><b>5,50</b></li>
 </ul></div>
-<div class="bar-bloc"><h3 class="cave-region">Cocktails, 20 cl</h3><p class="bar-note">Existent aussi sans alcool, à 7,00 €</p><ul class="bar-liste">
+<div class="bar-bloc"><h3 class="cave-region">Cocktails, 20 cl</h3><p class="bar-note">Existent aussi sans alcool, à 7,00 €</p><ul class="bar-liste">
 <li><span>Mojito</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 <li><span>Spritz</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 <li><span>Planteur</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 <li><span>Americano</span><span class="points" aria-hidden="true"></span><b>9,00</b></li>
 </ul></div>
-<div class="bar-bloc"><h3 class="cave-region">Bières pression</h3><p class="bar-note">25 cl / 50 cl · Picon : +1,00 €</p><ul class="bar-liste">
+<div class="bar-bloc"><h3 class="cave-region">Bières pression</h3><p class="bar-note">25 cl / 50 cl · Picon : +1,00 €</p><ul class="bar-liste">
 <li><span>Pelforth</span><span class="points" aria-hidden="true"></span><b>3,00 / 5,50</b></li>
 <li><span>Affligem</span><span class="points" aria-hidden="true"></span><b>4,50 / 8,50</b></li>
 <li><span>Panaché</span><span class="points" aria-hidden="true"></span><b>2,80 / 5,00</b></li>
@@ -423,114 +423,48 @@
 <li><span>Perrier, 33 cl</span><span class="points" aria-hidden="true"></span><b>3,50</b></li>
 </ul></div>
 </div>
-<p class="bar-note bar-note-fin">Kir et kir royal : cassis, mûre, pêche, framboise ou châtaigne, coquelicot +1,00 €. Sirops : grenadine, menthe, menthe glaciale, cassis, fraise, pêche, cerise, citron, mangue, violette, kiwi, pamplemousse, framboise.</p></div>
-        <p class="cave-pied">Vins du moment : demandez notre sélection. Prix TTC en euros, pour les vins servis sur place.<br>L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente d’alcool interdite aux mineurs.</p>
-      </div>
+<p class="bar-note bar-note-fin">Kir et kir royal : cassis, mûre, pêche, framboise ou châtaigne, coquelicot +1,00 €. Sirops : grenadine, menthe, menthe glaciale, cassis, fraise, pêche, cerise, citron, mangue, violette, kiwi, pamplemousse, framboise.</p></div>
+        <p class="cave-pied">Vins du moment : demandez notre sélection. Prix TTC en euros, pour les vins servis sur place. L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente d’alcool interdite aux mineurs.</p>
     </div>
   </section>
   <!-- /CAVE -->
-
-  <!-- LA MAISON -->
-  <section class="maison" id="maison" aria-labelledby="titre-maison">
-    <div class="wrap maison-grille">
-      <figure class="maison-photo maison-photo-salle">
-        <img src="assets/img/photos/salle-1000.webp" srcset="assets/img/photos/salle-600.webp 600w, assets/img/photos/salle-1000.webp 1000w, assets/img/photos/salle-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1200" alt="La salle du restaurant, ses banquettes rouges et sa grande ardoise" loading="lazy" decoding="async">
-      </figure>
-      <div class="maison-texte">
-        <h2 class="titre" id="titre-maison">Pour Jérémy, tout commence par le produit.</h2>
-        <p>En cuisine, le chef <b>Jérémy</b> part des bases de la cuisine française et y met sa touche. Tout commence par le produit : il le choisit chez les professionnels du <b>marché de Rungis</b>, frais et de saison.</p>
-        <p>En salle comme en cuisine, l’équipe a fait ses classes dans de belles maisons. On vient ici pour un déjeuner rapide en semaine ou pour un vrai repas entre amis, à prix raisonnable.</p>
-        <ul class="atouts">
-          <li><svg aria-hidden="true"><use href="#i-couverts"/></svg><span><b>92 places</b> dans une salle climatisée</span></li>
-          <li><svg aria-hidden="true"><use href="#i-maison"/></svg><span><b>Grande terrasse</b> ombragée aux beaux jours</span></li>
-          <li><svg aria-hidden="true"><use href="#i-lieu"/></svg><span><b>Parking du parc</b> juste en face</span></li>
-        </ul>
-      </div>
-      <figure class="maison-chef">
-        <img src="assets/img/photos/chef-400.webp" srcset="assets/img/photos/chef-400.webp 400w, assets/img/photos/chef-588.webp 588w" sizes="(min-width: 900px) 220px, 40vw" width="588" height="984" alt="Le chef Jérémy, en veste noire, devant l’horloge de la façade" loading="lazy" decoding="async">
-        <figcaption class="signature">le chef Jérémy</figcaption>
-      </figure>
-      <figure class="maison-photo maison-photo-terrasse">
-        <img src="assets/img/photos/terrasse-510.webp" width="510" height="383" alt="La terrasse du restaurant, tables blanches et parasols" loading="lazy" decoding="async">
-      </figure>
-    </div>
-  </section>
 
   <!-- RÉCEPTIONS ET TRAITEUR -->
   <section class="receptions" id="receptions" aria-labelledby="titre-receptions">
     <div class="wrap">
       <div class="receptions-tete">
-        <h2 class="titre titre-clair" id="titre-receptions">Réceptions, séminaires &amp; traiteur</h2>
-        <p>Anniversaire, mariage, baptême, repas d’entreprise : on vous reçoit dans notre salle climatisée privatisable, ou on cuisine pour vous et vous recevez chez vous, partout en Seine-et-Marne. Un seul menu pour toute la tablée, construit avec vous.</p>
-      </div>
-      <div class="traiteur-grille">
-        <article class="offre">
-          <img src="assets/img/photos/foie-gras-340.webp" srcset="assets/img/photos/foie-gras-340.webp 340w, assets/img/photos/foie-gras-600.webp 600w" sizes="(min-width: 900px) 360px, 90vw" width="600" height="600" alt="Terrine de foie gras maison, brioche et chutney" loading="lazy" decoding="async">
-          <div class="offre-corps">
-            <h3>Repas chaud traditionnel</h3>
-            <p class="offre-pour">Anniversaires, repas de famille</p>
-            <ul class="offre-prix">
-              <li><b>25 €</b> entrée + plat, ou plat + fromage ou dessert</li>
-              <li><b>30 €</b> entrée + plat + fromage ou dessert</li>
-              <li><b>38 €</b> entrée + plat + fromage + dessert</li>
-            </ul>
-            <details class="offre-menu"><summary>Voir un exemple de menu</summary><dl>
-              <dt>Entrée au choix</dt><dd>Crottin de chèvre rôti au thym et au miel, jambon de Serrano</dd><dd>Tarte fine de rouget, fondue de poireaux au beurre d’orange safrané</dd>
-              <dt>Plat au choix</dt><dd>Suprême de poulet à la forestière, duo de gratins</dd><dd>Pavé de saumon au beurre de framboise, tatin de légumes du soleil</dd>
-              <dt>Fromage</dt><dd>Assiette de fromages de nos régions</dd>
-              <dt>Dessert au choix</dt><dd>Moelleux au chocolat, crème anglaise à la pistache</dd><dd>Bavarois aux fruits et son coulis</dd>
-            </dl><p>Menu personnalisable, service à table en option.</p></details>
+        <div>
+          <h2 id="titre-receptions">Réceptions, séminaires et traiteur</h2>
+          <p>Anniversaire, mariage, baptême ou repas d’entreprise : on vous reçoit dans notre salle climatisée de 92 places, rien que pour vous. Ou bien on cuisine, et vous recevez chez vous, partout en Seine-et-Marne.</p>
+          <p>Un seul menu pour toute la tablée, construit avec vous. Comptez de 22 à 65 € par personne.</p>
+          <div class="boutons">
+            <a class="btn " href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Parler de votre événement</a>
+            <a class="btn btn-contour" href="#" data-email="resa|lentrenoues.fr" data-email-texte>resa@lentrenoues.fr</a>
           </div>
-        </article>
-        <article class="offre offre-mise">
-          <img src="assets/img/photos/perigourdine-340.webp" srcset="assets/img/photos/perigourdine-340.webp 340w, assets/img/photos/perigourdine-600.webp 600w" sizes="(min-width: 900px) 360px, 90vw" width="600" height="600" alt="Salade périgourdine au foie gras et magret" loading="lazy" decoding="async">
-          <div class="offre-corps">
-            <h3>Repas gastronomique</h3>
-            <p class="offre-pour">Mariages, événements habillés</p>
-            <ul class="offre-prix">
-              <li><b>45 €</b> entrée + plat, ou plat + fromage ou dessert</li>
-              <li><b>58 €</b> entrée + plat + fromage ou dessert</li>
-              <li><b>65 €</b> entrée + plat + fromage + dessert</li>
-            </ul>
-            <details class="offre-menu"><summary>Voir un exemple de menu</summary><dl>
-              <dt>Entrée au choix</dt><dd>Foie gras</dd><dd>Salade périgourdine</dd>
-              <dt>Plat au choix</dt><dd>Noix de Saint-Jacques</dd><dd>Filet de bœuf Rossini</dd>
-              <dt>Fromage</dt><dd>Assiette de fromages de nos régions</dd>
-              <dt>Dessert au choix</dt><dd>Profiteroles</dd><dd>Paris-Brest</dd>
-            </dl><p>Une cuisine plus élaborée : foie gras, Saint-Jacques, filet de bœuf…</p></details>
-          </div>
-        </article>
-        <article class="offre">
-          <img src="assets/img/photos/buffet-2-700.webp" width="700" height="523" alt="Buffet froid dressé par le restaurant pour une réception" loading="lazy" decoding="async">
-          <div class="offre-corps">
-            <h3>Buffet froid</h3>
-            <p class="offre-pour">Cocktails, fêtes et associations</p>
-            <ul class="offre-prix">
-              <li class="li-large"><b>dès 22 €</b> entrée + plat, ou plat + dessert</li>
-            </ul>
-            <details class="offre-menu"><summary>Voir un exemple de buffet</summary><dl>
-              <dt>Entrée au choix</dt><dd>Charcuterie et crudités</dd><dd>Terrine de poissons</dd>
-              <dt>Plat au choix</dt><dd>Bœuf et poulet, avec deux salades composées (piémontaise, perles marines)</dd><dd>Bœuf et porc, avec deux salades composées (piémontaise, perles marines)</dd>
-              <dt>Pour finir, au choix</dt><dd>Assiette de fromages de nos régions</dd><dd>Pâtisserie du moment</dd>
-            </dl><p>Un large choix de viandes, salades composées, charcuteries et desserts.</p></details>
-          </div>
-        </article>
-      </div>
-      <p class="receptions-note">Prix par personne, boissons non comprises · Le menu est le même pour tous les convives · Service à table en option</p>
-      <div class="receptions-plus">
-        <figure class="receptions-salle">
-          <img src="assets/img/photos/salle-reception-1000.webp" srcset="assets/img/photos/salle-reception-600.webp 600w, assets/img/photos/salle-reception-1000.webp 1000w" sizes="(min-width: 900px) 50vw, 100vw" width="1000" height="750" alt="La grande salle dressée pour une réception, nappes rouges et verres à pied" loading="lazy" decoding="async">
-        </figure>
-        <div class="receptions-textes">
-          <h3>Une salle rien que pour vous</h3>
-          <p>Notre salle climatisée de 92 places se privatise pour vos séminaires, repas d’affaires, anniversaires et repas de famille.</p>
-          <p>Pour une fête de famille comme pour un repas d’entreprise, on construit le menu avec vous, avec des produits frais et de saison. Selon le nombre d’invités, le buffet ou le service à table, comptez <b>de 22 € à 65 € par personne</b>. Appelez-nous pour un devis.</p>
         </div>
+        <img src="assets/img/salle/reception-700.webp" srcset="assets/img/salle/reception-700.webp 700w, assets/img/salle/reception-1400.webp 1400w" sizes="(min-width: 1000px) 58vw, 100vw" width="1400" height="919" alt="La grande salle dressée pour une réception, sets rouges et verres à pied" loading="lazy" decoding="async">
       </div>
-      <div class="receptions-cta">
-        <a class="btn btn-clair" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Parler de votre événement</a>
-        <a class="btn btn-verre" href="#" data-email="resa|lentrenoues.fr" data-email-texte><svg aria-hidden="true"><use href="#i-mail"/></svg><span>resa@lentrenoues.fr</span></a>
-      </div>
+      <ul class="offres">
+        <li class="offre">
+          <img src="assets/img/photos/buffet-2-700.webp" width="700" height="523" alt="Buffet froid dressé par le restaurant pour une réception" loading="lazy" decoding="async">
+          <div class="offre-nom"><h3>Buffet froid</h3><p>Cocktails, fêtes et associations</p></div>
+          <ul class="offre-prix"><li><b>dès 22 €</b><span>entrée + plat, ou plat + dessert</span></li></ul>
+          <details class="offre-menu"><summary>Voir un exemple de buffet</summary><dl><dt>Entrée au choix</dt><dd>Charcuterie et crudités</dd><dd>Terrine de poissons</dd><dt>Plat au choix</dt><dd>Bœuf et poulet, avec deux salades composées (piémontaise, perles marines)</dd><dd>Bœuf et porc, avec deux salades composées (piémontaise, perles marines)</dd><dt>Pour finir, au choix</dt><dd>Assiette de fromages de nos régions</dd><dd>Pâtisserie du moment</dd></dl><p>Un large choix de viandes, salades composées, charcuteries et desserts.</p></details>
+        </li>
+        <li class="offre">
+          <img src="assets/img/photos/moelleux-600.webp" width="600" height="600" alt="Moelleux au chocolat, crème anglaise à la pistache" loading="lazy" decoding="async">
+          <div class="offre-nom"><h3>Repas chaud traditionnel</h3><p>Anniversaires, repas de famille</p></div>
+          <ul class="offre-prix"><li><b>25 €</b><span>entrée + plat, ou plat + fromage ou dessert</span></li><li><b>30 €</b><span>entrée + plat + fromage ou dessert</span></li><li><b>38 €</b><span>entrée + plat + fromage + dessert</span></li></ul>
+          <details class="offre-menu"><summary>Voir un exemple de menu</summary><dl><dt>Entrée au choix</dt><dd>Crottin de chèvre rôti au thym et au miel, jambon de Serrano</dd><dd>Tarte fine de rouget, fondue de poireaux au beurre d’orange safrané</dd><dt>Plat au choix</dt><dd>Suprême de poulet à la forestière, duo de gratins</dd><dd>Pavé de saumon au beurre de framboise, tatin de légumes du soleil</dd><dt>Fromage</dt><dd>Assiette de fromages de nos régions</dd><dt>Dessert au choix</dt><dd>Moelleux au chocolat, crème anglaise à la pistache</dd><dd>Bavarois aux fruits et son coulis</dd></dl><p>Menu personnalisable, service à table en option.</p></details>
+        </li>
+        <li class="offre">
+          <img src="assets/img/photos/foie-gras-600.webp" width="600" height="600" alt="Terrine de foie gras maison, brioche et chutney" loading="lazy" decoding="async">
+          <div class="offre-nom"><h3>Repas gastronomique</h3><p>Mariages, événements habillés</p></div>
+          <ul class="offre-prix"><li><b>45 €</b><span>entrée + plat, ou plat + fromage ou dessert</span></li><li><b>58 €</b><span>entrée + plat + fromage ou dessert</span></li><li><b>65 €</b><span>entrée + plat + fromage + dessert</span></li></ul>
+          <details class="offre-menu"><summary>Voir un exemple de menu</summary><dl><dt>Entrée au choix</dt><dd>Foie gras</dd><dd>Salade périgourdine</dd><dt>Plat au choix</dt><dd>Noix de Saint-Jacques</dd><dd>Filet de bœuf Rossini</dd><dt>Fromage</dt><dd>Assiette de fromages de nos régions</dd><dt>Dessert au choix</dt><dd>Profiteroles</dd><dd>Paris-Brest</dd></dl><p>Une cuisine plus élaborée : foie gras, Saint-Jacques, filet de bœuf…</p></details>
+        </li>
+      </ul>
+      <p class="petit">Prix par personne, boissons non comprises. Le menu est le même pour tous les convives. Service à table en option.</p>
     </div>
   </section>
 
@@ -538,19 +472,18 @@
   <section class="soirees" id="soirees" aria-labelledby="titre-soirees">
     <div class="wrap">
       <div class="soirees-tete">
-        <h2 class="titre" id="titre-soirees">Les dîners-concerts</h2>
-        <p>Plusieurs fois par an, la salle se transforme : un bon dîner, des chansons en direct avec <b>Marc Kevin et Scarlett</b>, puis la piste de danse. Les places partent vite, réservez par téléphone.</p>
+        <h2 id="titre-soirees">Les dîners-concerts</h2>
+        <p>Plusieurs fois par an, la salle se transforme : un bon dîner, des chansons en direct avec Marc Kevin et Scarlett, puis la piste de danse. Les places partent vite, réservez par téléphone.</p>
       </div>
 
       <article class="reveillon" data-jusqua="2026-12-31" aria-labelledby="titre-reveillon">
-        <img class="reveillon-affiche" src="assets/img/photos/saint-sylvestre-472.webp" width="472" height="708" alt="Affiche de la soirée de la Saint-Sylvestre à L’Entre Noues, animée par Marc Kevin et Scarlett" loading="lazy" decoding="async">
+        <img src="assets/img/photos/saint-sylvestre-472.webp" width="472" height="708" alt="Affiche de la soirée de la Saint-Sylvestre à L’Entre Noues, animée par Marc Kevin et Scarlett" loading="lazy" decoding="async">
         <div class="menu-fete">
-          <p class="menu-fete-date">jeudi 31 décembre</p>
           <h3 id="titre-reveillon">Menu de la Saint-Sylvestre</h3>
-          <p class="menu-fete-prix"><b>100 €</b> par personne</p>
+          <p class="menu-fete-prix">Jeudi 31 décembre, <b>100 €</b> par personne</p>
           <dl>
             <dt>Apéritif</dt><dd>Kir pétillant et ses amuse-bouches</dd>
-            <dt>Entrée</dt><dd>Déclinaison de foie gras : crème brûlée au foie gras, foie gras poêlé aux griottines, terrine à la liqueur de coquelicot, brioche aux figues et chutney d’oignon rouge</dd><dd class="ou">ou</dd><dd>Assiette du pêcheur au beurre d’orange safrané : saumon fumé maison et ses toasts, crousti de Saint-Jacques à la fondue de poireaux, gambas</dd>
+            <dt>Entrée</dt><dd>Déclinaison de foie gras : crème brûlée au foie gras, foie gras poêlé aux griottines, terrine à la liqueur de coquelicot, brioche aux figues et chutney d’oignon rouge</dd><dd class="ou">ou</dd><dd>Assiette du pêcheur au beurre d’orange safrané : saumon fumé maison et ses toasts, crousti de Saint-Jacques à la fondue de poireaux, gambas</dd>
             <dt>Trou normand</dt><dd>Sorbet pomme et calvados</dd>
             <dt>Plat</dt><dd>Grenadin de veau façon périgourdine</dd><dd class="ou">ou</dd><dd>Médaillon de lotte au beurre de cassis</dd><dd class="menu-fete-garni">Pommes de terre grenaille, carottes fanes et pois gourmands rôtis au beurre clarifié truffé</dd>
             <dt>Fromages</dt><dd>Brie de Meaux, saint-nectaire fermier et pont-l’évêque</dd>
@@ -558,12 +491,13 @@
           </dl>
           <p class="menu-fete-cafe">Café offert</p>
           <p class="menu-fete-alerte" data-jusqua="2026-12-19">Réservation avant le 19 décembre, places limitées.</p>
-          <a class="btn btn-or" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>Réserver au 01 75 15 14 88</a>
+          <p class="menu-fete-alerte" data-depuis="2026-12-20" hidden>Les réservations étaient à faire avant le 19 décembre. Appelez-nous pour savoir s’il reste des places.</p>
+          <a class="btn btn-or" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>01 75 15 14 88</a>
         </div>
       </article>
 
       <div class="programme">
-        <h3 class="programme-titre">Les soirées de l’année 2026</h3>
+        <h3>Ce qu’on a fêté en 2026</h3>
         <ol class="programme-liste">
           <li><time datetime="2026-02-14"><b>14</b> févr.</time><span><b>Saint-Valentin</b>Une soirée 100 % romantique, en live</span></li>
           <li><time datetime="2026-03-14"><b>14</b> mars</time><span><b>Années 60, «&nbsp;Salut les copains&nbsp;»</b>Ambiance musicale en live, ça va twister</span></li>
@@ -574,8 +508,8 @@
           <li><time datetime="2026-07-14"><b>14</b> juil.</time><span><b>Bal du 14 Juillet</b>Sur la terrasse, pour la fête nationale</span></li>
           <li><time datetime="2026-07-25"><b>25</b> juil.</time><span><b>Génération 60, 70, 80</b>C’est la fête ce soir</span></li>
         </ol>
-        <p class="programme-pied">Pour connaître les prochaines dates, appelez-nous au <a href="tel:+33175151488">01 75 15 14 88</a>.</p>
-        <blockquote class="programme-avis"><p>Endroit sympa, les plats sont bons, l’ambiance est géniale, surtout pour les soirées organisées, à faire&nbsp;!</p><footer>Cyrille H., sur Google</footer></blockquote>
+        <p>Pour les prochaines dates, appelez-nous au <a href="tel:+33175151488">01 75 15 14 88</a>.</p>
+        <blockquote><p>Endroit sympa, les plats sont bons, l’ambiance est géniale, surtout pour les soirées organisées, à faire&nbsp;!</p><footer>Cyrille H., sur Google</footer></blockquote>
       </div>
     </div>
   </section>
@@ -584,10 +518,8 @@
   <!-- AVIS -->
   <section class="avis" id="avis" aria-labelledby="titre-avis">
     <div class="wrap">
-      <div class="avis-tete">
-        <h2 class="titre" id="titre-avis">Ce que vous en dites</h2>
-        <p class="avis-note"><span class="avis-chiffre">4,5</span><span><span class="etoiles" aria-hidden="true">★★★★<span class="pale">★</span></span><br>629 avis sur Google</span></p>
-      </div>
+      <h2 id="titre-avis">Ce que vous en dites</h2>
+      <p class="avis-note">4,5 sur 5, d’après 629 avis Google</p>
       <div class="avis-liste">
         <blockquote><p>Très bonne adresse, le patron est top, la carte et sa réalisation également, les prix très corrects. Perso j’aime vraiment la salle, on s’y sent bien.</p><footer>Julien G.</footer></blockquote>
         <blockquote><p>1er passage dans ce restaurant traditionnel et une très bonne surprise. Nous avons pu profiter d’une terrasse ombragée très agréable.</p><footer>Dorothée J.</footer></blockquote>
@@ -599,40 +531,37 @@
 
   <!-- INFOS PRATIQUES -->
   <section class="infos" id="infos" aria-labelledby="titre-infos">
-    <div class="wrap infos-grille">
-      <div class="infos-col">
-        <h2 class="titre" id="titre-infos">Nous trouver</h2>
-        <address>22 rue des Arches<br>77130 Montereau-Fault-Yonne<small>Face au parc des Noues, entre Fontainebleau et Sens. Parking du parc juste en face.</small></address>
-        <div class="infos-boutons">
-          <a class="btn btn-rouge" href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>01 75 15 14 88</a>
-          <a class="btn btn-contour" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Entre+Noues+22+rue+des+Arches+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg>Itinéraire</a>
-        </div>
-        <p class="infos-ligne"><svg aria-hidden="true"><use href="#i-mail"/></svg><a href="#" data-email="resa|lentrenoues.fr" data-email-texte>resa@lentrenoues.fr</a></p>
-        <p class="infos-ligne"><svg aria-hidden="true"><use href="#i-ticket"/></svg><span>Espèces, carte bancaire, titres-restaurant, chèque</span></p>
+    <div class="infos-photo"><img src="assets/img/salle/facade-600.webp" srcset="assets/img/salle/facade-600.webp 600w, assets/img/salle/facade-1000.webp 1000w" sizes="(min-width: 1000px) 50vw, 100vw" width="1000" height="916" alt="La façade du restaurant, son enseigne et sa grande horloge, rue des Arches" loading="lazy" decoding="async"></div>
+    <div class="infos-texte">
+      <h2 id="titre-infos">Cherchez la grande horloge</h2>
+      <address>22 rue des Arches<br>77130 Montereau-Fault-Yonne</address>
+      <p>Face au parc des Noues, entre Fontainebleau et Sens. Le parking du parc est juste en face.</p>
+      <div class="boutons">
+        <a class="btn " href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg>01 75 15 14 88</a>
+        <a class="btn btn-contour" href="https://www.google.com/maps/search/?api=1&amp;query=L%27Entre+Noues+22+rue+des+Arches+77130+Montereau-Fault-Yonne" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-lieu"/></svg>Itinéraire</a>
       </div>
-      <div class="infos-col">
-        <h3 class="sous-titre">Horaires</h3>
-        <table class="horaires" data-horaires><caption class="sr">Horaires d’ouverture</caption><tbody></tbody></table>
-        <p class="infos-note">Le soir du lundi au jeudi et le dimanche midi : groupes de 20 personnes et plus, sur réservation. Ouvert aussi les jours de fête (fête des Mères, des Pères…) et pendant les événements du parc des Noues, comme les journées Napoléon. Jours fériés : sur réservation.</p>
-      </div>
+      <h3>Horaires</h3>
+      <table class="horaires" data-horaires><caption class="sr">Horaires d’ouverture</caption><tbody></tbody></table>
+      <p class="petit">Le soir du lundi au jeudi et le dimanche midi : groupes de 20 personnes et plus, sur réservation. Ouvert aussi les jours de fête (fête des Mères, des Pères…) et pendant les événements du parc des Noues, comme les journées Napoléon. Jours fériés : sur réservation.</p>
+      <p class="petit">Paiement en espèces, carte bancaire, titres-restaurant ou chèque.</p>
     </div>
   </section>
 
   <!-- QUESTIONS FRÉQUENTES -->
   <section class="faq" id="faq" aria-labelledby="titre-faq">
-    <div class="wrap faq-wrap">
-      <h2 class="titre" id="titre-faq">Questions pratiques</h2>
+    <div class="wrap faq-grille">
+      <h2 id="titre-faq">Questions pratiques</h2>
       <div class="faq-liste">
-        <details><summary>Comment réserver une table ?</summary><p>Les réservations se font par téléphone, au <a href="tel:+33175151488">01 75 15 14 88</a>.</p></details>
-        <details><summary>Peut-on commander à emporter ?</summary><p>Oui. Choisissez vos plats sur la carte, indiquez votre prénom et l’heure de retrait, puis envoyez la commande. Vous la récupérez au 22 rue des Arches et vous payez sur place.</p></details>
-        <details><summary>Quelle est la formule du midi ?</summary><p>Le chef écrit chaque jour une nouvelle ardoise selon le marché. Entrée et plat, ou plat et fromage ou dessert : 25 €. Entrée, plat et fromage ou dessert : 30 €. Entrée, plat, fromage et dessert : 38 €.</p></details>
-        <details><summary>Peut-on venir en groupe ou privatiser la salle ?</summary><p>Oui. La salle climatisée accueille jusqu’à 92 personnes pour un séminaire, un anniversaire ou un repas de famille. Le soir du lundi au jeudi et le dimanche midi, nous ouvrons pour les groupes de 20 personnes et plus, sur réservation.</p></details>
-        <details><summary>Où se garer ?</summary><p>Le parking du parc des Noues est juste en face du restaurant.</p></details>
-        <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Espèces, carte bancaire, titres-restaurant et chèque.</p></details>
-        <details><summary>Vous avez des allergies ou vous êtes végétarien ?</summary><p>Dites-le-nous en réservant ou en début de repas : le chef adapte les plats, et vous prépare un plat sur mesure si vous êtes végétarien ou végan.</p><p>Nos plats peuvent contenir les 14 allergènes réglementaires : gluten, crustacés, œufs, poissons, arachides, soja, lait, fruits à coque, céleri, moutarde, sésame, sulfites, lupin et mollusques.</p></details>
-        <details><summary>Peut-on repartir avec une bouteille de vin ?</summary><p>Oui. Si un vin de notre cave vous a plu pendant le repas, vous pouvez repartir avec une bouteille. Demandez-nous en salle.</p></details>
-        <details><summary>Comment réserver un dîner-concert ?</summary><p>Par téléphone, au <a href="tel:+33175151488">01 75 15 14 88</a>. Les places sont limitées : réservez dès que la date est annoncée.</p></details>
-        <details><summary>Vous cherchez « L’Entre Nous » à Montereau ?</summary><p>Vous êtes au bon endroit : notre nom s’écrit L’Entre Noues, comme le parc des Noues, juste en face du restaurant, au 22 rue des Arches.</p></details>
+        <details><summary>Comment réserver une table ?</summary><p>Les réservations se font par téléphone, au <a href="tel:+33175151488">01 75 15 14 88</a>.</p></details>
+        <details><summary>Peut-on commander à emporter ?</summary><p>Oui. Choisissez vos plats sur la carte, indiquez votre prénom et l’heure de retrait, puis envoyez la commande. Vous la récupérez au 22 rue des Arches et vous payez sur place.</p></details>
+        <details><summary>Quelle est la formule du midi ?</summary><p>Le chef écrit chaque jour une nouvelle ardoise selon le marché. Entrée et plat, ou plat et fromage ou dessert : 25 €. Entrée, plat et fromage ou dessert : 30 €. Entrée, plat, fromage et dessert : 38 €.</p></details>
+        <details><summary>Peut-on venir en groupe ou privatiser la salle ?</summary><p>Oui. La salle climatisée accueille jusqu’à 92 personnes pour un séminaire, un anniversaire ou un repas de famille. Le soir du lundi au jeudi et le dimanche midi, nous ouvrons pour les groupes de 20 personnes et plus, sur réservation.</p></details>
+        <details><summary>Où se garer ?</summary><p>Le parking du parc des Noues est juste en face du restaurant.</p></details>
+        <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Espèces, carte bancaire, titres-restaurant et chèque.</p></details>
+        <details><summary>Vous avez des allergies ou vous êtes végétarien ?</summary><p>Dites-le-nous en réservant ou en début de repas : le chef adapte les plats, et vous prépare un plat sur mesure si vous êtes végétarien ou végan.</p><p>Nos plats peuvent contenir les 14 allergènes réglementaires : gluten, crustacés, œufs, poissons, arachides, soja, lait, fruits à coque, céleri, moutarde, sésame, sulfites, lupin et mollusques.</p></details>
+        <details><summary>Peut-on repartir avec une bouteille de vin ?</summary><p>Oui. Si un vin de notre cave vous a plu pendant le repas, vous pouvez repartir avec une bouteille. Demandez-nous en salle.</p></details>
+        <details><summary>Comment réserver un dîner-concert ?</summary><p>Par téléphone, au <a href="tel:+33175151488">01 75 15 14 88</a>. Les places sont limitées : réservez dès que la date est annoncée.</p></details>
+        <details><summary>Vous cherchez « L’Entre Nous » à Montereau ?</summary><p>Vous êtes au bon endroit : notre nom s’écrit L’Entre Noues, comme le parc des Noues, juste en face du restaurant, au 22 rue des Arches.</p></details>
       </div>
     </div>
   </section>
@@ -641,30 +570,27 @@
 
 <!-- PIED DE PAGE -->
 <footer class="pied">
-  <div class="wrap">
-    <div class="pied-haut">
-      <a class="logo logo-pied" href="#haut" aria-label="L’Entre Noues, retour en haut">
-        <img class="logo-dessin" src="assets/img/logo-clair.webp" width="344" height="272" alt="" loading="lazy">
-        <span class="logo-nom">L’Entre Noues</span>
-      </a>
-    </div>
-    <div class="pied-cols">
+  <div class="pied-mur"><img src="assets/img/enseigne.svg" width="1392" height="498" alt="L’Entre Noues" loading="lazy"></div>
+  <div class="pied-bas">
+    <div class="wrap pied-cols">
       <div>
-        <h2 class="pied-titre">Nous trouver</h2>
-        <ul class="pied-contact">
+        <h2>Nous trouver</h2>
+        <ul>
           <li>22 rue des Arches<br>77130 Montereau-Fault-Yonne</li>
           <li><a href="tel:+33175151488">01 75 15 14 88</a></li>
           <li><a href="#" data-email="resa|lentrenoues.fr" data-email-texte>resa@lentrenoues.fr</a></li>
         </ul>
       </div>
-      <div class="pied-col-carte"><h2 class="pied-titre">La carte</h2><ul data-pied-carte></ul></div>
+      <div><h2>La carte</h2><ul class="pied-carte" data-pied-carte></ul></div>
       <div>
-        <h2 class="pied-titre">Suivez-nous</h2>
+        <h2>Suivez-nous</h2>
         <ul>
           <li><a href="https://www.facebook.com/restaurant.l.entre.noues" target="_blank" rel="noopener">Facebook</a></li>
           <li><a href="https://www.instagram.com/restaurant_l_entre_noues/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
-        <h2 class="pied-titre">Infos</h2>
+      </div>
+      <div>
+        <h2>Infos</h2>
         <ul>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
           <li><a href="politique-de-confidentialite.html">Confidentialité (RGPD)</a></li>
@@ -672,26 +598,29 @@
         </ul>
       </div>
     </div>
-    <p class="pied-copy">© <span data-annee>2026</span> L’Entre Noues · Prix TTC · L’abus d’alcool est dangereux pour la santé · Site réalisé par <a href="https://www.convertweb.fr/">ConvertWEB</a></p>
+    <p class="wrap pied-copy">© <span data-annee>2026</span> L’Entre Noues. Prix TTC. L’abus d’alcool est dangereux pour la santé. Site réalisé par <a href="https://www.convertweb.fr/">ConvertWEB</a></p>
   </div>
 </footer>
 
-<!-- Barre de navigation basse (mobile et tablette) -->
+<!-- Barre du bas (téléphone et tablette) -->
 <nav class="nav-basse" aria-label="Navigation rapide">
-  <a href="#haut" data-nav-basse="haut"><svg aria-hidden="true"><use href="#i-maison"/></svg><span>Accueil</span></a>
-  <a href="#carte" data-nav-basse="carte"><svg aria-hidden="true"><use href="#i-liste"/></svg><span>Carte</span></a>
-  <button class="nav-panier" type="button" data-ouvrir-panier aria-label="Ouvrir le panier">
-    <span class="nav-panier-rond"><svg aria-hidden="true"><use href="#i-sac"/></svg><span class="compteur zero" data-compteur>0</span></span>
-    <span class="prix" data-total-nav>Panier</span>
-  </button>
+  <a href="#carte" data-nav-basse="carte"><svg aria-hidden="true"><use href="#i-liste"/></svg><span>La carte</span></a>
   <a href="tel:+33175151488"><svg aria-hidden="true"><use href="#i-tel"/></svg><span>Réserver</span></a>
-  <a href="#infos" data-nav-basse="infos"><svg aria-hidden="true"><use href="#i-lieu"/></svg><span>Infos</span></a>
+  <a href="#infos" data-nav-basse="infos"><svg aria-hidden="true"><use href="#i-lieu"/></svg><span>Venir</span></a>
+  <button class="nav-panier" type="button" data-ouvrir-panier aria-label="Ouvrir le panier"><span class="nav-panier-icone"><svg aria-hidden="true"><use href="#i-sac"/></svg><span class="compteur zero" data-compteur>0</span></span><span class="prix" data-total-nav>Panier</span></button>
 </nav>
+
+<!-- Menu du téléphone -->
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-tete"><img class="nom" src="assets/img/nom.svg" width="176" height="17" alt="L’Entre Noues"><button type="button" class="rond" data-fermer-menu aria-label="Fermer le menu"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button></div>
+  <nav aria-label="Toutes les rubriques"><a href="#ardoise">L’ardoise</a><a href="#maison">Le chef</a><a href="#carte">La carte</a><a href="#cave">La cave</a><a href="#receptions">Réceptions et traiteur</a><a href="#soirees">Dîners-concerts</a><a href="#avis">Vos avis</a><a href="#infos">Nous trouver</a></nav>
+  <p><a href="tel:+33175151488">01 75 15 14 88</a><br>22 rue des Arches, Montereau</p>
+</dialog>
 
 <!-- Photos en grand -->
 <dialog class="visionneuse" id="visionneuse" aria-label="Photos des plats">
   <div class="visionneuse-haut"><span data-vis-compte></span><button class="rond" type="button" data-vis-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button></div>
-  <figure><img src="" alt="" data-vis-img><figcaption data-vis-legende></figcaption></figure>
+  <figure><img alt="" data-vis-img><figcaption data-vis-legende></figcaption></figure>
   <div class="visionneuse-bas"><button class="rond" type="button" data-vis-prec aria-label="Photo précédente"><svg aria-hidden="true"><use href="#i-gauche"/></svg></button><button class="rond" type="button" data-vis-suiv aria-label="Photo suivante"><svg aria-hidden="true"><use href="#i-droite"/></svg></button></div>
 </dialog>
 
@@ -705,7 +634,7 @@
   <div class="panier-boite">
     <div class="panier-tete">
       <h2 id="panier-titre">Ma commande</h2>
-      <button class="rond rond-gris" type="button" data-fermer-panier aria-label="Fermer le panier"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
+      <button class="rond" type="button" data-fermer-panier aria-label="Fermer le panier"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button>
     </div>
     <div class="panier-corps" data-panier-corps></div>
     <div class="panier-pied" data-panier-pied></div>
@@ -714,9 +643,9 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/donnees.js?v=20261221a"></script>
-<script src="js/site.js?v=20261221a"></script>
-<script src="js/maison.js?v=20261221a" defer></script>
-<script src="js/consentement.js?v=20261221a" defer></script>
+<script src="js/donnees.js?v=20261222a"></script>
+<script src="js/site.js?v=20261222a"></script>
+<script src="js/maison.js?v=20261222a" defer></script>
+<script src="js/consentement.js?v=20261222a" defer></script>
 </body>
 </html>

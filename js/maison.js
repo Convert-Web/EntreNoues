@@ -1,9 +1,55 @@
-/* L'Entre Noues · la cave (onglets), les photos en grand */
+/* L'Entre Noues · la pendule de la salle, la grande horloge, la cave (onglets), le menu, les photos en grand */
 (function () {
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- La pendule de la salle, à l'heure de Paris ---------- */
+  const pendule = $('[data-pendule]');
+  if (pendule) {
+    const mettreALHeure = () => {
+      const [h, m] = new Date().toLocaleTimeString('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' }).split(':').map(Number);
+      pendule.style.setProperty('--h', `${(h % 12) * 30 + m / 2}deg`);
+      pendule.style.setProperty('--m', `${m * 6}deg`);
+      pendule.removeAttribute('hidden');
+    };
+    mettreALHeure();
+    setInterval(mettreALHeure, 10000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) mettreALHeure(); });
+  }
+
+  /* ---------- Une journée chez nous : la grande horloge suit le moment qu'on lit (ordinateur) ---------- */
+  const grande = $('.horloge-grande'), moments = $$('[data-moment]');
+  if (grande && moments.length) {
+    let avant = 9 * 60;
+    const regler = el => {
+      const [h, m] = el.dataset.moment.split(':').map(Number), t = h * 60 + m;
+      if (t === avant) return;
+      avant = t;
+      grande.style.setProperty('--h', `${t / 2}deg`);
+      grande.style.setProperty('--m', `${t * 6 - 9 * 360}deg`);
+    };
+    let attente = 0;
+    const suivre = () => {
+      attente = 0;
+      const milieu = innerHeight * .55;
+      const el = moments.filter(x => x.getBoundingClientRect().top < milieu).pop() || moments[0];
+      regler(el);
+    };
+    addEventListener('scroll', () => { if (!attente) attente = requestAnimationFrame(suivre); }, { passive: true });
+    suivre();
+  }
+
+  /* ---------- Menu du téléphone ---------- */
+  const menu = $('#menu');
+  if (menu && typeof menu.showModal === 'function') {
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-ouvrir-menu]')) { menu.showModal(); document.body.classList.add('verrou'); }
+      if (e.target.closest('[data-fermer-menu]') || e.target.closest('#menu a')) menu.close();
+    });
+    menu.addEventListener('close', () => document.body.classList.remove('verrou'));
+  }
 
   /* ---------- La cave : onglets ---------- */
   const onglets = $('[data-onglets]');

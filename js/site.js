@@ -38,7 +38,7 @@
      Un plat sans photo affiche le dessin du logo. */
   const detourPlat = p => (p && p.photo) || '';
   function detour(cle, { alt = '', lazy = true, cls = '', sizes = '120px' } = {}) {
-    if (!cle) return `<img class="${cls} sans-photo" src="assets/img/logo-sombre.webp" width="344" height="272" alt=""${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
+    if (!cle) return `<img class="${cls} sans-photo" src="assets/img/logo-sombre.svg" width="344" height="270" alt=""${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
     const base = `assets/img/photos/${cle}`;
     return `<img class="${cls}" src="${base}-340.webp" srcset="${base}-340.webp 340w, ${base}-510.webp 510w" sizes="${sizes}" width="340" height="340" alt="${echap(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ''}>`;
   }
@@ -577,18 +577,27 @@
 
   /* ---------- Fenêtres ---------- */
   let dernierFocus = null;
+  const mouvementCalme = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const ouverte = d => d.open && !d.classList.contains('part');
   function ouvrirDialog(d) {
-    if (d.open) return;
+    if (d.open) { clearTimeout(d.sortie); d.classList.remove('part'); return; } // rouverte pendant qu'elle se fermait
     dernierFocus = document.activeElement;
     if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', '');
     document.body.classList.add('verrou');
   }
+  /* La fenêtre glisse d'abord vers la sortie (classe « part »), puis se ferme pour de bon */
   function fermerDialog(d) {
-    if (typeof d.close === 'function' && d.open) d.close(); else d.removeAttribute('open');
+    if (typeof d.close !== 'function') return d.removeAttribute('open');
+    if (!ouverte(d)) return;
+    if (mouvementCalme.matches) return d.close();
+    d.classList.add('part');
+    d.sortie = setTimeout(() => d.close(), 210);
   }
   const panierDlg = $('#panier');
   [fiche, panierDlg].forEach(d => {
+    d.addEventListener('cancel', e => { if (e.target === d) { e.preventDefault(); fermerDialog(d); } });
     d.addEventListener('close', () => {
+      clearTimeout(d.sortie); d.classList.remove('part');
       if (!fiche.open && !panierDlg.open) document.body.classList.remove('verrou');
       if (dernierFocus && document.contains(dernierFocus)) dernierFocus.focus({ preventScroll: true });
     });
@@ -688,7 +697,7 @@
       return;
     }
     if (!panier.length) {
-      corps.innerHTML = `${blocReprise('panier')}<div class="panier-vide"><img src="assets/img/logo-sombre.webp" width="344" height="272" alt="" loading="lazy"><strong>Votre panier est vide</strong><p>Choisissez vos plats sur la carte : on les prépare, vous passez les chercher au 22 rue des Arches.</p><a class="btn" href="#carte" data-fermer-panier>Voir la carte</a></div>`;
+      corps.innerHTML = `${blocReprise('panier')}<div class="panier-vide"><img src="assets/img/logo-sombre.svg" width="344" height="270" alt="" loading="lazy"><strong>Votre panier est vide</strong><p>Choisissez vos plats sur la carte : on les prépare, vous passez les chercher au 22 rue des Arches.</p><a class="btn" href="#carte" data-fermer-panier>Voir la carte</a></div>`;
       pied.innerHTML = `<p class="petit-texte">${R.telephone ? `Une question ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a>` : `À emporter au ${R.adresse}, ${R.ville}`}</p>`;
       return;
     }
@@ -824,7 +833,7 @@
   }
   /* L'heure d'ouverture sert à l'anti-robot : elle ne repart plus à zéro quand on change une quantité */
   function ouvrirPanier() {
-    if (!panierDlg.open) panierOuvertA = Date.now();
+    if (!ouverte(panierDlg)) panierOuvertA = Date.now();
     rendrePanier();
     ouvrirDialog(panierDlg);
   }

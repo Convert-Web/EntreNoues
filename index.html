@@ -31,8 +31,9 @@
 <link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/caveat-brush.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/img/photos/facade-1280.webp" imagesrcset="assets/img/photos/facade-800.webp 800w, assets/img/photos/facade-1280.webp 1280w, assets/img/photos/facade-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/site.css?v=20261222c">
+<link rel="preload" as="image" media="(max-width: 700px) and (orientation: portrait)" href="assets/img/photos/facade-tel-780.webp" imagesrcset="assets/img/photos/facade-tel-780.webp 780w, assets/img/photos/facade-tel-1180.webp 1180w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="not all and (max-width: 700px) and (orientation: portrait)" href="assets/img/photos/facade-1280.webp" imagesrcset="assets/img/photos/facade-1280.webp 1280w, assets/img/photos/facade-1920.webp 1920w, assets/img/photos/facade-2560.webp 2560w" imagesizes="max(100vw, 210vh)" fetchpriority="high">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222d">
 
 <script type="application/ld+json">
 {
@@ -115,7 +116,7 @@
   <a class="sr" href="#carte">Aller à la carte</a>
   <div class="wrap entete-wrap">
     <a class="logo" href="#haut" aria-label="L’Entre Noues, retour en haut">
-      <img class="logo-dessin" src="assets/img/logo-clair.webp" width="344" height="272" alt="">
+      <img class="logo-dessin" src="assets/img/logo-clair.svg" width="344" height="270" alt="">
       <span class="logo-nom">L’Entre Noues</span>
     </a>
     <nav class="nav" aria-label="Navigation principale">
@@ -142,7 +143,10 @@
 
   <!-- HAUT DE PAGE : la façade et sa grande horloge -->
   <section class="hero" aria-labelledby="titre-hero">
-    <img class="hero-photo" src="assets/img/photos/facade-1280.webp" srcset="assets/img/photos/facade-800.webp 800w, assets/img/photos/facade-1280.webp 1280w, assets/img/photos/facade-1920.webp 1920w" sizes="100vw" width="1920" height="916" alt="La façade du restaurant et sa grande horloge, rue des Arches" fetchpriority="high">
+    <picture>
+      <source media="(max-width: 700px) and (orientation: portrait)" srcset="assets/img/photos/facade-tel-780.webp 780w, assets/img/photos/facade-tel-1180.webp 1180w" sizes="100vw" width="1180" height="1832">
+      <img class="hero-photo" src="assets/img/photos/facade-1280.webp" srcset="assets/img/photos/facade-1280.webp 1280w, assets/img/photos/facade-1920.webp 1920w, assets/img/photos/facade-2560.webp 2560w" sizes="max(100vw, 210vh)" width="1920" height="916" alt="La façade du restaurant et sa grande horloge, rue des Arches" fetchpriority="high">
+    </picture>
     <div class="wrap hero-contenu">
       <h1 id="titre-hero" class="hero-titre">L’Entre Noues</h1>
       <p class="hero-ligne">Restaurant traditionnel, cuisine du marché<br>22 rue des Arches, face au parc des Noues</p>
@@ -157,10 +161,10 @@
   <!-- BIENVENUE -->
   <section class="bienvenue" aria-labelledby="titre-bienvenue">
     <figure class="bienvenue-photo">
-      <img src="assets/img/photos/salle-ardoise-1400.webp" srcset="assets/img/photos/salle-ardoise-800.webp 800w, assets/img/photos/salle-ardoise-1400.webp 1400w" sizes="(min-width: 900px) 55vw, 100vw" width="1400" height="1050" alt="Un coin de la salle : mur rouge, horloge, ardoises et tables dressées" loading="lazy" decoding="async">
+      <img src="assets/img/photos/salle-ardoise-1400.webp" srcset="assets/img/photos/salle-ardoise-800.webp 800w, assets/img/photos/salle-ardoise-1400.webp 1400w, assets/img/photos/salle-ardoise-1900.webp 1900w" sizes="(min-width: 900px) 62vw, 100vw" width="1400" height="1050" alt="Un coin de la salle : mur rouge, horloge, ardoises et tables dressées" loading="lazy" decoding="async">
     </figure>
     <div class="bienvenue-texte">
-      <h2 class="titre titre-clair" id="titre-bienvenue">Entrez, installez-vous.</h2>
+      <h2 class="titre titre-clair" id="titre-bienvenue">Entrez, <span class="insecable">installez-vous.</span></h2>
       <p>Ici, on cuisine à la française, comme on l’aime&nbsp;: avec les produits frais du marché, la plupart choisis à Rungis. On vient chez nous pour un déjeuner rapide en semaine, un dîner entre amis le vendredi ou le samedi, ou un long repas en terrasse quand il fait beau.</p>
       <p>Notre envie est simple&nbsp;: que vous repartiez avec l’envie de revenir. Le goût, la fraîcheur des produits, et le plaisir de partager un bon repas.</p>
       <ul class="bienvenue-infos">
@@ -180,25 +184,25 @@
       </div>
       <ol class="journee-liste" tabindex="0" aria-label="Une journée au restaurant, en quatre moments">
         <li>
-          <img src="assets/img/photos/bar-600.webp" width="600" height="450" alt="Le comptoir, sa machine à café et ses bouteilles" loading="lazy" decoding="async">
+          <img src="assets/img/photos/jour-comptoir-480.webp" srcset="assets/img/photos/jour-comptoir-480.webp 480w, assets/img/photos/jour-comptoir-960.webp 960w" sizes="(min-width: 1024px) 270px, (min-width: 640px) 44vw, 78vw" width="960" height="1200" alt="Le comptoir, sa machine à café et ses bouteilles" loading="lazy" decoding="async">
           <p class="heure">9 h</p>
           <h3>Le comptoir ouvre</h3>
           <p>On lance la machine à café, on dresse les tables, le chef écrit l’ardoise du jour. Vous êtes déjà les bienvenus pour un café.</p>
         </li>
         <li>
-          <img src="assets/img/photos/salle-ardoise-800.webp" width="800" height="600" alt="La salle, son mur rouge, son horloge et ses ardoises" loading="lazy" decoding="async">
+          <img src="assets/img/photos/jour-salle-480.webp" srcset="assets/img/photos/jour-salle-480.webp 480w, assets/img/photos/jour-salle-960.webp 960w" sizes="(min-width: 1024px) 270px, (min-width: 640px) 44vw, 78vw" width="960" height="1200" alt="La salle, son mur rouge, son horloge et ses ardoises" loading="lazy" decoding="async">
           <p class="heure">midi</p>
           <h3>L’ardoise du midi</h3>
           <p>Le chef a fait son marché. Entrée, plat, fromage ou dessert : de 25 à 38 €. Pensez à réserver.</p>
         </li>
         <li>
-          <img src="assets/img/photos/terrasse-510.webp" width="510" height="383" alt="La terrasse, ses tables blanches et ses parasols" loading="lazy" decoding="async">
+          <img src="assets/img/photos/jour-terrasse-480.webp" srcset="assets/img/photos/jour-terrasse-480.webp 480w, assets/img/photos/jour-terrasse-960.webp 960w" sizes="(min-width: 1024px) 270px, (min-width: 640px) 44vw, 78vw" width="960" height="1200" alt="La terrasse, ses tables blanches et ses parasols" loading="lazy" decoding="async">
           <p class="heure">aux beaux jours</p>
           <h3>La terrasse</h3>
           <p>Une grande terrasse au calme, face au parc des Noues, pour faire durer le déjeuner.</p>
         </li>
         <li>
-          <img src="assets/img/photos/chanteurs-640.webp" width="560" height="400" alt="Marc Kevin et Scarlett, micro à la main" loading="lazy" decoding="async">
+          <img src="assets/img/photos/jour-chanteurs-480.webp" srcset="assets/img/photos/jour-chanteurs-480.webp 480w, assets/img/photos/jour-chanteurs-960.webp 960w" sizes="(min-width: 1024px) 270px, (min-width: 640px) 44vw, 78vw" width="960" height="1200" alt="Marc Kevin et Scarlett, micro à la main" loading="lazy" decoding="async">
           <p class="heure">le soir</p>
           <h3>On dîne, on chante</h3>
           <p>Le vendredi et le samedi, on dîne. Et les soirs de dîner-concert, Marc Kevin et Scarlett font chanter et danser toute la salle.</p>
@@ -223,18 +227,18 @@
       <div class="deja">
         <p class="craie deja-titre">Déjà passés à l’ardoise…</p>
         <ul class="deja-liste" aria-label="Plats déjà servis à l’ardoise, en photo">
-          <li><button type="button" data-grand="assets/img/photos/faux-filet-510.webp" aria-label="Voir en grand : Faux-filet charolais, sauce gorgonzola"><img src="assets/img/photos/faux-filet-340.webp" srcset="assets/img/photos/faux-filet-340.webp 340w, assets/img/photos/faux-filet-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Faux-filet charolais, sauce gorgonzola</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/cuisse-poule-510.webp" aria-label="Voir en grand : Cuisse de poule confite, sauce marchand de vin"><img src="assets/img/photos/cuisse-poule-340.webp" srcset="assets/img/photos/cuisse-poule-340.webp 340w, assets/img/photos/cuisse-poule-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Cuisse de poule confite, sauce marchand de vin</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/camembert-510.webp" aria-label="Voir en grand : Mini camembert rôti au miel et au thym"><img src="assets/img/photos/camembert-340.webp" srcset="assets/img/photos/camembert-340.webp 340w, assets/img/photos/camembert-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Mini camembert rôti au miel et au thym</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/lieu-noir-510.webp" aria-label="Voir en grand : Dos de lieu noir au beurre de cassis"><img src="assets/img/photos/lieu-noir-340.webp" srcset="assets/img/photos/lieu-noir-340.webp 340w, assets/img/photos/lieu-noir-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Dos de lieu noir au beurre de cassis</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/andouillette-510.webp" aria-label="Voir en grand : Andouillette de Troyes, sauce au poivre"><img src="assets/img/photos/andouillette-340.webp" srcset="assets/img/photos/andouillette-340.webp 340w, assets/img/photos/andouillette-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Andouillette de Troyes, sauce au poivre</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/croque-damoiselle-510.webp" aria-label="Voir en grand : Croque-damoiselle, frites maison"><img src="assets/img/photos/croque-damoiselle-340.webp" srcset="assets/img/photos/croque-damoiselle-340.webp 340w, assets/img/photos/croque-damoiselle-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Croque-damoiselle, frites maison</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/gigot-510.webp" aria-label="Voir en grand : Gigot d’agneau, frites maison"><img src="assets/img/photos/gigot-340.webp" srcset="assets/img/photos/gigot-340.webp 340w, assets/img/photos/gigot-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Gigot d’agneau, frites maison</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/crousti-fraise-510.webp" aria-label="Voir en grand : Crousti-fraise, crème à la pistache"><img src="assets/img/photos/crousti-fraise-340.webp" srcset="assets/img/photos/crousti-fraise-340.webp 340w, assets/img/photos/crousti-fraise-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Crousti-fraise, crème à la pistache</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/choucroute-510.webp" aria-label="Voir en grand : Choucroute garnie"><img src="assets/img/photos/choucroute-340.webp" srcset="assets/img/photos/choucroute-340.webp 340w, assets/img/photos/choucroute-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Choucroute garnie</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/filet-mignon-510.webp" aria-label="Voir en grand : Filet mignon de porc, sauce au poivre"><img src="assets/img/photos/filet-mignon-340.webp" srcset="assets/img/photos/filet-mignon-340.webp 340w, assets/img/photos/filet-mignon-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Filet mignon de porc, sauce au poivre</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/melon-serrano-510.webp" aria-label="Voir en grand : Melon et jambon de Serrano"><img src="assets/img/photos/melon-serrano-340.webp" srcset="assets/img/photos/melon-serrano-340.webp 340w, assets/img/photos/melon-serrano-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Melon et jambon de Serrano</span></button></li>
-          <li><button type="button" data-grand="assets/img/photos/escalope-510.webp" aria-label="Voir en grand : Escalope de dinde milanaise"><img src="assets/img/photos/escalope-340.webp" srcset="assets/img/photos/escalope-340.webp 340w, assets/img/photos/escalope-510.webp 510w" sizes="(min-width: 900px) 200px, 44vw" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Escalope de dinde milanaise</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/faux-filet-1020.webp" aria-label="Voir en grand : Faux-filet charolais, sauce gorgonzola"><img src="assets/img/photos/faux-filet-340.webp" srcset="assets/img/photos/faux-filet-340.webp 340w, assets/img/photos/faux-filet-510.webp 510w, assets/img/photos/faux-filet-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Faux-filet charolais, sauce gorgonzola</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/cuisse-poule-1020.webp" aria-label="Voir en grand : Cuisse de poule confite, sauce marchand de vin"><img src="assets/img/photos/cuisse-poule-340.webp" srcset="assets/img/photos/cuisse-poule-340.webp 340w, assets/img/photos/cuisse-poule-510.webp 510w, assets/img/photos/cuisse-poule-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Cuisse de poule confite, sauce marchand de vin</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/camembert-1020.webp" aria-label="Voir en grand : Mini camembert rôti au miel et au thym"><img src="assets/img/photos/camembert-340.webp" srcset="assets/img/photos/camembert-340.webp 340w, assets/img/photos/camembert-510.webp 510w, assets/img/photos/camembert-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Mini camembert rôti au miel et au thym</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/lieu-noir-1020.webp" aria-label="Voir en grand : Dos de lieu noir au beurre de cassis"><img src="assets/img/photos/lieu-noir-340.webp" srcset="assets/img/photos/lieu-noir-340.webp 340w, assets/img/photos/lieu-noir-510.webp 510w, assets/img/photos/lieu-noir-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Dos de lieu noir au beurre de cassis</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/andouillette-1020.webp" aria-label="Voir en grand : Andouillette de Troyes, sauce au poivre"><img src="assets/img/photos/andouillette-340.webp" srcset="assets/img/photos/andouillette-340.webp 340w, assets/img/photos/andouillette-510.webp 510w, assets/img/photos/andouillette-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Andouillette de Troyes, sauce au poivre</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/croque-damoiselle-1020.webp" aria-label="Voir en grand : Croque-damoiselle, frites maison"><img src="assets/img/photos/croque-damoiselle-340.webp" srcset="assets/img/photos/croque-damoiselle-340.webp 340w, assets/img/photos/croque-damoiselle-510.webp 510w, assets/img/photos/croque-damoiselle-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Croque-damoiselle, frites maison</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/gigot-1020.webp" aria-label="Voir en grand : Gigot d’agneau, frites maison"><img src="assets/img/photos/gigot-340.webp" srcset="assets/img/photos/gigot-340.webp 340w, assets/img/photos/gigot-510.webp 510w, assets/img/photos/gigot-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Gigot d’agneau, frites maison</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/crousti-fraise-1020.webp" aria-label="Voir en grand : Crousti-fraise, crème à la pistache"><img src="assets/img/photos/crousti-fraise-340.webp" srcset="assets/img/photos/crousti-fraise-340.webp 340w, assets/img/photos/crousti-fraise-510.webp 510w, assets/img/photos/crousti-fraise-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Crousti-fraise, crème à la pistache</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/choucroute-1020.webp" aria-label="Voir en grand : Choucroute garnie"><img src="assets/img/photos/choucroute-340.webp" srcset="assets/img/photos/choucroute-340.webp 340w, assets/img/photos/choucroute-510.webp 510w, assets/img/photos/choucroute-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Choucroute garnie</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/filet-mignon-1020.webp" aria-label="Voir en grand : Filet mignon de porc, sauce au poivre"><img src="assets/img/photos/filet-mignon-340.webp" srcset="assets/img/photos/filet-mignon-340.webp 340w, assets/img/photos/filet-mignon-510.webp 510w, assets/img/photos/filet-mignon-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Filet mignon de porc, sauce au poivre</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/melon-serrano-1020.webp" aria-label="Voir en grand : Melon et jambon de Serrano"><img src="assets/img/photos/melon-serrano-340.webp" srcset="assets/img/photos/melon-serrano-340.webp 340w, assets/img/photos/melon-serrano-510.webp 510w, assets/img/photos/melon-serrano-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Melon et jambon de Serrano</span></button></li>
+          <li><button type="button" data-grand="assets/img/photos/escalope-1020.webp" aria-label="Voir en grand : Escalope de dinde milanaise"><img src="assets/img/photos/escalope-340.webp" srcset="assets/img/photos/escalope-340.webp 340w, assets/img/photos/escalope-510.webp 510w, assets/img/photos/escalope-1020.webp 1020w" sizes="(min-width: 900px) 200px, (min-width: 640px) 30vw, 168px" width="340" height="340" alt="" loading="lazy" decoding="async"><span>Escalope de dinde milanaise</span></button></li>
         </ul>
       </div>
     </div>
@@ -262,7 +266,8 @@
         <div class="vide" data-vide hidden><strong>Aucun plat trouvé</strong>Essayez un autre mot, par exemple « bœuf » ou « salade ».</div>
         <div class="voir-plus"><button class="btn" type="button" data-voir-plus hidden>Voir plus</button></div>
       </div>
-      <aside class="formules-carte" aria-label="Les formules de la carte, sur place">
+      <aside class="formules-carte" aria-labelledby="titre-formules">
+        <p class="formules-titre" id="titre-formules">Sur place, la carte se prend aussi en formule</p>
         <ul>
           <li><b>45 €</b> entrée + plat, ou plat + fromage ou dessert</li>
           <li><b>58 €</b> entrée + plat + fromage ou dessert</li>
@@ -436,7 +441,7 @@
   <section class="maison" id="maison" aria-labelledby="titre-maison">
     <div class="wrap maison-grille">
       <figure class="maison-photo maison-photo-salle">
-        <img src="assets/img/photos/salle-1000.webp" srcset="assets/img/photos/salle-600.webp 600w, assets/img/photos/salle-1000.webp 1000w, assets/img/photos/salle-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1200" alt="La salle du restaurant, ses banquettes rouges et sa grande ardoise" loading="lazy" decoding="async">
+        <img src="assets/img/photos/salle-1000.webp" srcset="assets/img/photos/salle-600.webp 600w, assets/img/photos/salle-1000.webp 1000w, assets/img/photos/salle-1600.webp 1600w" sizes="(min-width: 900px) 72vw, 100vw" width="1600" height="1200" alt="La salle du restaurant, ses banquettes rouges et sa grande ardoise" loading="lazy" decoding="async">
       </figure>
       <div class="maison-texte">
         <h2 class="titre" id="titre-maison">Pour Jérémy, tout commence par le produit.</h2>
@@ -453,7 +458,7 @@
         <figcaption class="signature">le chef Jérémy</figcaption>
       </figure>
       <figure class="maison-photo maison-photo-terrasse">
-        <img src="assets/img/photos/terrasse-510.webp" width="510" height="383" alt="La terrasse du restaurant, tables blanches et parasols" loading="lazy" decoding="async">
+        <img src="assets/img/photos/terrasse-510.webp" srcset="assets/img/photos/terrasse-510.webp 510w, assets/img/photos/terrasse-1020.webp 1020w" sizes="400px" width="1020" height="766" alt="La terrasse du restaurant, tables blanches et parasols" loading="lazy" decoding="async">
       </figure>
     </div>
   </section>
@@ -467,7 +472,7 @@
       </div>
       <div class="traiteur-grille">
         <article class="offre">
-          <img src="assets/img/photos/foie-gras-340.webp" srcset="assets/img/photos/foie-gras-340.webp 340w, assets/img/photos/foie-gras-600.webp 600w" sizes="(min-width: 900px) 360px, 90vw" width="600" height="600" alt="Terrine de foie gras maison, brioche et chutney" loading="lazy" decoding="async">
+          <img src="assets/img/photos/traiteur-foie-gras-600.webp" srcset="assets/img/photos/traiteur-foie-gras-600.webp 600w, assets/img/photos/traiteur-foie-gras-1200.webp 1200w" sizes="(min-width: 900px) 360px, 92vw" width="1200" height="900" alt="Terrine de foie gras maison, brioche et chutney" loading="lazy" decoding="async">
           <div class="offre-corps">
             <h3>Repas chaud traditionnel</h3>
             <p class="offre-pour">Anniversaires, repas de famille</p>
@@ -485,7 +490,7 @@
           </div>
         </article>
         <article class="offre offre-mise">
-          <img src="assets/img/photos/perigourdine-340.webp" srcset="assets/img/photos/perigourdine-340.webp 340w, assets/img/photos/perigourdine-600.webp 600w" sizes="(min-width: 900px) 360px, 90vw" width="600" height="600" alt="Salade périgourdine au foie gras et magret" loading="lazy" decoding="async">
+          <img src="assets/img/photos/traiteur-perigourdine-600.webp" srcset="assets/img/photos/traiteur-perigourdine-600.webp 600w, assets/img/photos/traiteur-perigourdine-1200.webp 1200w" sizes="(min-width: 900px) 360px, 92vw" width="1200" height="900" alt="Salade périgourdine au foie gras et magret" loading="lazy" decoding="async">
           <div class="offre-corps">
             <h3>Repas gastronomique</h3>
             <p class="offre-pour">Mariages, événements habillés</p>
@@ -503,7 +508,7 @@
           </div>
         </article>
         <article class="offre">
-          <img src="assets/img/photos/buffet-2-700.webp" width="700" height="523" alt="Buffet froid dressé par le restaurant pour une réception" loading="lazy" decoding="async">
+          <img src="assets/img/photos/buffet-2-700.webp" srcset="assets/img/photos/buffet-2-700.webp 700w, assets/img/photos/buffet-2-1200.webp 1200w" sizes="(min-width: 900px) 360px, 92vw" width="1200" height="897" alt="Buffet froid dressé par le restaurant pour une réception" loading="lazy" decoding="async">
           <div class="offre-corps">
             <h3>Buffet froid</h3>
             <p class="offre-pour">Cocktails, fêtes et associations</p>
@@ -521,7 +526,7 @@
       <p class="receptions-note">Prix par personne, boissons non comprises · Le menu est le même pour tous les convives · Service à table en option</p>
       <div class="receptions-plus">
         <figure class="receptions-salle">
-          <img src="assets/img/photos/salle-reception-1000.webp" srcset="assets/img/photos/salle-reception-600.webp 600w, assets/img/photos/salle-reception-1000.webp 1000w" sizes="(min-width: 900px) 50vw, 100vw" width="1000" height="750" alt="La grande salle dressée pour une réception, nappes rouges et verres à pied" loading="lazy" decoding="async">
+          <img src="assets/img/photos/salle-reception-1000.webp" srcset="assets/img/photos/salle-reception-600.webp 600w, assets/img/photos/salle-reception-1000.webp 1000w, assets/img/photos/salle-reception-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1000" height="750" alt="La grande salle dressée pour une réception, nappes rouges et verres à pied" loading="lazy" decoding="async">
         </figure>
         <div class="receptions-textes">
           <h3>Une salle rien que pour vous</h3>
@@ -545,7 +550,7 @@
       </div>
 
       <article class="reveillon" data-jusqua="2026-12-31" aria-labelledby="titre-reveillon">
-        <img class="reveillon-affiche" src="assets/img/photos/saint-sylvestre-472.webp" width="472" height="708" alt="Affiche de la soirée de la Saint-Sylvestre à L’Entre Noues, animée par Marc Kevin et Scarlett" loading="lazy" decoding="async">
+        <img class="reveillon-affiche" src="assets/img/photos/saint-sylvestre-472.webp" srcset="assets/img/photos/saint-sylvestre-472.webp 472w, assets/img/photos/saint-sylvestre-1000.webp 1000w" sizes="(min-width: 900px) 400px, 92vw" width="1000" height="1500" alt="Affiche de la soirée de la Saint-Sylvestre à L’Entre Noues, animée par Marc Kevin et Scarlett" loading="lazy" decoding="async">
         <div class="menu-fete">
           <p class="menu-fete-date">jeudi 31 décembre</p>
           <h3 id="titre-reveillon">Menu de la Saint-Sylvestre</h3>
@@ -647,7 +652,7 @@
   <div class="wrap">
     <div class="pied-haut">
       <a class="logo logo-pied" href="#haut" aria-label="L’Entre Noues, retour en haut">
-        <img class="logo-dessin" src="assets/img/logo-clair.webp" width="344" height="272" alt="" loading="lazy">
+        <img class="logo-dessin" src="assets/img/logo-clair.svg" width="344" height="270" alt="" loading="lazy">
         <span class="logo-nom">L’Entre Noues</span>
       </a>
     </div>
@@ -694,7 +699,7 @@
 <!-- Photos en grand -->
 <dialog class="visionneuse" id="visionneuse" aria-label="Photos des plats">
   <div class="visionneuse-haut"><span data-vis-compte></span><button class="rond" type="button" data-vis-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-fermer"/></svg></button></div>
-  <figure><img src="" alt="" data-vis-img><figcaption data-vis-legende></figcaption></figure>
+  <figure><img src="" alt="" width="1020" height="1020" data-vis-img><figcaption data-vis-legende></figcaption></figure>
   <div class="visionneuse-bas"><button class="rond" type="button" data-vis-prec aria-label="Photo précédente"><svg aria-hidden="true"><use href="#i-gauche"/></svg></button><button class="rond" type="button" data-vis-suiv aria-label="Photo suivante"><svg aria-hidden="true"><use href="#i-droite"/></svg></button></div>
 </dialog>
 
@@ -717,9 +722,9 @@
 
 <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-<script src="js/donnees.js?v=20261222c"></script>
-<script src="js/site.js?v=20261222c"></script>
-<script src="js/maison.js?v=20261222c" defer></script>
-<script src="js/consentement.js?v=20261222c" defer></script>
+<script src="js/donnees.js?v=20261222d"></script>
+<script src="js/site.js?v=20261222d"></script>
+<script src="js/maison.js?v=20261222d" defer></script>
+<script src="js/consentement.js?v=20261222d" defer></script>
 </body>
 </html>

@@ -1029,3 +1029,123 @@ body { background: var(--papier); }
 
 /* Panier : le « + » s'éteint à 20 */
 .quantite.petite button:disabled { opacity: .5; }
+
+/* =====================================================================
+   V8 · FINITIONS (22/12/2026) : même design, photos plus nettes, traits
+   des lettres plus lisibles, ouvertures et fermetures plus douces.
+   ===================================================================== */
+
+/* Bodoni : on garde des traits fins, mais assez épais pour que « Saint-Jacques » garde son trait d'union */
+body { font-optical-sizing: none; font-variation-settings: 'opsz' 9; }
+.titre, .craie-titre, .rayon-titre, .cave-region, .programme-titre, .sous-titre, .deja-titre, .menu-fete h3, .offre h3, .receptions-textes h3, .journee-liste h3, .fiche-corps h2, .panier-tete h2, .avis-chiffre { font-variation-settings: 'opsz' 16; }
+.hero-titre { font-variation-settings: 'opsz' 18; }
+
+/* Photos : une teinte douce pendant le chargement, au lieu d'un blanc */
+.journee-liste img, .deja-liste img, .offre img, .maison-photo img, .maison-chef img { background: var(--papier-2); }
+.receptions img { background: #2a2623; }
+.logo-dessin { filter: none; }
+
+/* La page ne bouge plus de quelques pixels quand une fenêtre s'ouvre (la largeur de la barre de défilement est mesurée dans maison.js) */
+body.verrou { padding-right: var(--barre, 0px); }
+
+/* Haut de page : le nom et le menu se lisent sur la façade */
+.hero::after { background: linear-gradient(180deg, rgba(22, 19, 17, .78) 0, rgba(22, 19, 17, .5) 90px, rgba(22, 19, 17, .08) 190px, rgba(22, 19, 17, .12) 40%, rgba(22, 19, 17, .62) 66%, rgba(22, 19, 17, .95) 100%); }
+.hero-ligne { color: rgba(255, 255, 255, .94); }
+.hero-avis { opacity: 1; min-height: 44px; }
+@media (max-width: 1023px) { .hero-contenu { padding-bottom: calc(88px + var(--bas-securite)); } }
+@media (max-width: 700px) and (orientation: portrait) {
+  /* Téléphone : l'enseigne et l'horloge entières, sous l'en-tête */
+  .hero { min-height: max(100svh, 620px); }
+  .hero-photo { top: var(--haut-securite); bottom: auto; height: auto; aspect-ratio: 590 / 916; object-position: 50% 0; }
+  .hero::after { background: linear-gradient(180deg, rgba(22, 19, 17, .7) 0, rgba(22, 19, 17, .62) calc(var(--haut-securite) + 40px), rgba(22, 19, 17, .12) calc(var(--haut-securite) + 96px), rgba(22, 19, 17, .1) 34%, rgba(22, 19, 17, .72) 58%, rgba(22, 19, 17, .96) 74%, #161311 80%); }
+  .hero-contenu { gap: 14px; }
+}
+/* Petits téléphones et téléphones à l'horizontale : le titre tient sur une ligne, sous l'enseigne */
+@media (max-width: 359px) and (orientation: portrait) { .hero-titre { font-size: 15.4vw; } .hero-ligne { font-size: .84rem; letter-spacing: 0; } }
+@media (max-width: 700px) and (max-height: 720px) and (orientation: portrait) {
+  .hero-titre { font-size: min(13.4vw, 3.4rem); }
+  .hero-contenu { gap: 9px; padding-bottom: calc(78px + var(--bas-securite)); }
+  .hero-ligne { line-height: 1.45; }
+  .hero-actions { margin-top: 4px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-titre { font-size: 3.4rem; }
+  .hero-contenu { gap: 8px; padding-bottom: calc(76px + var(--bas-securite)); }
+  .hero-ligne { font-size: .9rem; line-height: 1.4; }
+}
+
+/* 4,5 sur 5 : la cinquième étoile est à moitié pleine */
+.etoiles .pale { opacity: 1; color: transparent; background: linear-gradient(90deg, #f2c14e 46%, rgba(242, 193, 78, .32) 46%); -webkit-background-clip: text; background-clip: text; }
+
+/* « installez-vous » reste sur une ligne */
+.insecable { white-space: nowrap; }
+@media (min-width: 900px) { #titre-bienvenue { font-size: clamp(3rem, 5vw, 4.2rem); } }
+
+/* Une journée chez nous : l'écriture à la main, un peu plus grande pour que l'usure se voie bien */
+.heure { font-size: 2.05rem; -webkit-mask-size: 200px; mask-size: 200px; }
+@media (max-width: 899px) { .journee { padding: 72px 0 8px; } .ardoise { padding: 60px 0 72px; } }
+
+/* En-tête des petits téléphones : même « Férié · sur réservation » tient dans l'écran */
+@media (max-width: 379px) { .entete .logo-nom { font-size: 1.02rem; letter-spacing: 0; } .entete .logo { gap: 7px; } .entete .logo-dessin { width: 40px; } .entete .statut { font-size: .68rem; padding: 5px 7px; gap: 5px; } }
+
+/* Boutons : assez grands pour le doigt */
+.btn-ajouter { width: 44px; height: 44px; }
+.btn-ajouter svg { transition: rotate .25s ease; }
+@media (hover: hover) { .btn-ajouter:hover svg { rotate: 90deg; } }
+.quantite.petite button { width: 44px; height: 44px; }
+.entete .btn { min-height: 44px; }
+.lien-discret, .toast-action { min-height: 44px; }
+.pied li a { display: inline-block; padding: 5px 0; }
+.nav-basse a, .nav-panier { transition: color .2s ease; }
+.nav-basse a svg { transition: translate .2s ease; }
+.nav-basse a.actif svg { translate: 0 -1px; }
+
+/* Les angles sont nets partout, comme le reste du site */
+.faq details, .saisie, .zone, .alerte, .erreur, .ligne, .suggestions, .suggestion, .reprise, .banniere, .recap, .apercu-mention, .avis blockquote, .toast, .fiche-boite, .etape-panier span, .fiche-visuel .rond, .panier-tete .rond, .compteur { border-radius: 0; }
+.ligne-img img, .suggestion img, .reprise-img img { border-radius: 0; }
+
+/* Les questions s'ouvrent en douceur (là où le navigateur sait le faire) */
+.faq summary, .offre-menu summary { transition: color .2s ease; }
+@media (hover: hover) { .faq summary:hover { color: var(--rouge); } }
+@supports (interpolate-size: allow-keywords) {
+  .faq details, .offre-menu { interpolate-size: allow-keywords; }
+  .faq details::details-content, .offre-menu::details-content { height: 0; overflow: clip; opacity: 0; transition: height .32s cubic-bezier(.2, .8, .2, 1), opacity .25s ease, content-visibility .32s allow-discrete; }
+  .faq details[open]::details-content, .offre-menu[open]::details-content { height: auto; opacity: 1; }
+}
+
+/* Rangées qui défilent : le bord s'estompe tant qu'il reste des choses à voir */
+.suite-droite { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent); }
+.suite-gauche { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px); mask-image: linear-gradient(90deg, transparent, #000 44px); }
+.suite-droite.suite-gauche { -webkit-mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(90deg, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
+
+/* L'affiche du réveillon accompagne le menu pendant qu'on le lit */
+@media (min-width: 900px) {
+  .reveillon { overflow: clip; }
+  .reveillon-affiche { position: sticky; top: calc(var(--entete) + var(--haut-securite) + 12px); align-self: start; height: auto; aspect-ratio: 472 / 708; }
+}
+
+/* Bas de la carte : on dit à quoi correspondent les trois prix */
+.carte-pied a { white-space: nowrap; }
+.formules-titre { font-family: var(--f-titre); font-size: 1.35rem; line-height: 1.2; color: var(--encre); margin-bottom: 6px; font-variation-settings: 'opsz' 12; }
+
+/* Photos en grand */
+.visionneuse img { width: min(100%, 720px, 68vh); height: auto; aspect-ratio: 1; object-fit: cover; max-height: none; border-radius: 0; box-shadow: none; background: #221e1b; transition: opacity .16s ease, transform .25s ease; }
+.visionneuse img.part { opacity: 0; }
+::view-transition-group(photo-plat) { animation-duration: .36s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .26s; }
+
+/* Fiche et panier : s'ouvrent et se ferment en glissant (même effet sur iPhone, Android et ordinateur) */
+@keyframes fiche-entre { from { transform: translateY(56px); opacity: 0; } }
+@keyframes fiche-sort { to { transform: translateY(56px); opacity: 0; } }
+@keyframes panier-entre { from { transform: translateX(100%); } }
+@keyframes panier-sort { to { transform: translateX(100%); } }
+@keyframes voile-entre { from { opacity: 0; } }
+@keyframes voile-sort { to { opacity: 0; } }
+.fiche[open] .fiche-boite, .panier[open] .panier-boite { animation: none; }
+.fiche[open] { animation: fiche-entre .32s cubic-bezier(.2, .8, .2, 1); }
+.panier[open] { animation: panier-entre .34s cubic-bezier(.2, .8, .2, 1); }
+.fiche[open]::backdrop, .panier[open]::backdrop { animation: voile-entre .3s ease; }
+.fiche.part { animation: fiche-sort .22s cubic-bezier(.5, 0, .9, .4) forwards; }
+.panier.part { animation: panier-sort .22s cubic-bezier(.5, 0, .9, .4) forwards; }
+.fiche.part::backdrop, .panier.part::backdrop { animation: voile-sort .22s ease forwards; }
+@media (prefers-reduced-motion: reduce) { .fiche[open], .panier[open], .fiche[open]::backdrop, .panier[open]::backdrop { animation: none; } }

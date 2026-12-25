@@ -93,7 +93,7 @@
     const long = t => `<span class="statut-long">${t}</span>`;
     const heure = min => enHeure(min).replace(/h00$/, 'h');
     if (s.ouvert) return `Ouvert · jusqu’à ${heure(s.fermeA)}`;
-    if (s.ferie) return `${long('Jour férié')}<span class="statut-court">Férié</span> · sur réservation`;
+    if (s.ferie) return `${long('Jour férié · sur réservation')}<span class="statut-court">Sur réservation</span>`;
     if (s.ouvreA == null) return 'Fermé';
     if (s.jourOffset === 0) return `${long('Fermé · ouvre')}<span class="statut-court">Ouvre</span> à ${heure(s.ouvreA)}`;
     const quand = s.jourOffset === 1 ? 'demain' : JOURS[s.jour].toLowerCase();
@@ -101,7 +101,7 @@
   }
   function majStatut() {
     const s = statut();
-    $$('[data-statut]').forEach(el => { el.innerHTML = `<span>${texteStatut(s)}</span>`; el.classList.toggle('ouvert', s.ouvert); el.classList.toggle('ferme', !s.ouvert); });
+    $$('[data-statut]').forEach(el => { el.innerHTML = `<span>${texteStatut(s)}</span><span class="sr"> : voir les horaires</span>`; el.classList.toggle('ouvert', s.ouvert); el.classList.toggle('ferme', !s.ouvert); });
     const delai = R.delaiPreparation || 20;
     $$('[data-delai]').forEach(el => { el.textContent = s.ouvert && statutPermetImmediat(s, delai) ? `Prêt en ~${delai} min` : 'Précommande'; });
     return s;
@@ -133,6 +133,7 @@
     const resultat = liste.slice(0, 40);
     resultat.differe = !immediat;
     resultat.serviceEnCours = !!sr;
+    resultat.debutService = sr && minutes < sr[0] ? enHeure(sr[0]) : '';
     return resultat;
   }
 
@@ -252,7 +253,7 @@
   };
   const prixChoix = (p, choix) => arrondi(Object.entries(choix || {}).reduce((t, [id, vals]) => {
     const g = CHOIX[id];
-    return g && g.texte == null ? t + vals.reduce((s, v) => s + prixUnite(g, v), 0) : t;
+    return g && g.texte == null ? t + vals.slice(g.offertes || 0).reduce((s, v) => s + prixUnite(g, v), 0) : t;
   }, 0));
   const minuscule = t => t.charAt(0).toLowerCase() + t.slice(1);
   function blocChoix(id) {
@@ -263,8 +264,16 @@
       return `<div class="champ"><label for="ch-${id}">${echap(g.titre)} <small>(${g.facultatif ? 'facultatif' : 'obligatoire'})</small></label><input class="saisie" id="ch-${id}" name="ch-${id}" placeholder="${echap(g.texte)}" maxlength="60" autocomplete="off"${g.facultatif ? '' : ` required aria-describedby="err-${id}"`}>${g.facultatif ? '' : `<p class="erreur" id="err-${id}" hidden>Indiquez ${echap(minuscule(g.titre))}.</p>`}</div>`;
     }
     const multiple = g.facultatif || n > 1;
-    const aide = g.facultatif ? (g.prix ? `facultatif · + ${euros(g.prix)} l’unité` : 'facultatif') : (n > 1 ? `${n} au choix` : 'obligatoire');
     const max = g.facultatif ? (g.max || g.liste.length) : n;
+    const enPlus = g.prix ? ` +\u00a0${euros(g.prix)}` : '';
+    let aide = n > 1 ? `${n} au choix` : 'obligatoire';
+    if (g.facultatif && g.offertes) {
+      const comprises = g.offertes === 1 ? 'la 1re est comprise' : `les ${g.offertes} premières sont comprises`;
+      const suite = max - g.offertes === 1 ? `la ${g.offertes + 1}e` : 'les suivantes';
+      aide = `${max} maximum · ${comprises}, ${suite}\u00a0:${enPlus}`;
+    } else if (g.facultatif) {
+      aide = g.prix ? `facultatif ·${enPlus}${max > 1 ? ' l’unité' : ''}` : 'facultatif';
+    }
     return `<fieldset class="champ" data-groupe="${id}" data-nombre="${g.facultatif ? 0 : n}" data-max="${max}">
           <legend>${echap(g.titre)} <small>(${aide})</small></legend>
           <div class="pastilles-choix">${g.liste.map(v => {
@@ -285,8 +294,8 @@
         ${p.desc ? `<p class="plat-desc">${echap(p.desc)}</p>` : ''}
         ${tag && BADGES[tag] ? `<p class="plat-tag">${BADGES[tag][1]}</p>` : ''}
       </div>
-      ${p.surPlace ? '<span class="plat-surplace">Sur place</span>'
-        : `<button class="btn-ajouter" type="button" ${ajoutDirect(p) ? `data-ajout-direct="${p.id}"` : `data-plat="${p.id}"`} aria-label="Ajouter au panier : ${echap(p.nom)}">${icone('plus')}</button>`}
+      ${p.surPlace ? '<span class="plat-surplace">Sur place seulement</span>'
+        : `<button class="btn-ajouter" type="button" ${ajoutDirect(p) ? `data-ajout-direct="${p.id}"` : `data-plat="${p.id}"`} aria-label="Ajouter au panier : ${echap(p.nom)}">${icone('plus')}<span>Ajouter</span></button>`}
     </article>`;
   }
 
@@ -605,7 +614,9 @@
   });
 
   /* ---------- Panier ---------- */
-  let panier = lire(CLE_PANIER, []).filter(l => parId[l.id]);
+  /* Une ligne enregistrée avant un changement de la carte (choix qui n'existe plus) n'est pas reprise */
+  const ligneValide = l => parId[l.id] && Object.keys(l.choix || {}).every(id => (parId[l.id].choix || []).includes(id));
+  let panier = lire(CLE_PANIER, []).filter(ligneValide);
   let commandeEnvoyee = false;
   let dernierRecap = { retrait: '', texte: '' };
   let panierOuvertA = Date.now();
@@ -725,7 +736,7 @@
       ${suggestions()}
       <form class="commande" data-commande novalidate>
         <h3 class="etape-panier"><span aria-hidden="true">2</span>Votre prénom et l’heure</h3>
-        ${options.differe ? `<p class="alerte">${options.serviceEnCours ? 'Le service se termine bientôt.' : 'La cuisine est fermée pour le moment.'} Votre commande sera préparée pour l’heure choisie.</p>` : ''}
+        ${options.differe ? `<p class="alerte">${options.debutService ? `Les retraits commencent à ${options.debutService}.` : 'La cuisine est fermée pour le moment.'} Votre commande sera préparée pour l’heure choisie.</p>` : ''}
         <div class="champ"><label for="c-nom">Votre prénom <small>(obligatoire)</small></label><input class="saisie" id="c-nom" name="nom" autocomplete="given-name" required minlength="2" maxlength="40" value="${echap(brouillon.nom)}" placeholder="Pour vous remettre votre sac" aria-describedby="err-nom"><p class="erreur" id="err-nom" hidden>Indiquez votre prénom (2 lettres minimum).</p></div>
         <div class="piege" aria-hidden="true"><label for="c-site">Ne pas remplir</label><input id="c-site" name="site" tabindex="-1" autocomplete="off"></div>
         <div class="champ"><label for="c-retrait">Heure de retrait</label>
@@ -742,8 +753,7 @@
       ${R.telephone ? `<p class="petit-texte">Pas de WhatsApp ? Appelez le <a href="tel:${R.telephoneIntl}">${R.telephone}</a></p>` : ''}`
       : `<button class="btn btn-plein" type="button" data-envoyer>${icone('tel')}Commander par téléphone</button>
       <p class="petit-texte">Votre commande s’affiche, prête à lire : vous appelez le ${R.telephone} et vous payez sur place.</p>`}`;
-    /* APERÇU : tant que le gérant n'a pas signé, pas de commande en ligne, seulement par téléphone
-       (sauf avec ?essai dans l'adresse, pour la démonstration au gérant) */
+    /* Aperçu : commande par téléphone seulement */
     if (apercu) pied.innerHTML = `
       <div class="total"><span>Total</span><strong class="prix">${euros(totalPanier())}</strong></div>
       <p class="apercu-panier">Ce site est un aperçu : la commande en ligne n’est pas encore ouverte. Pour commander, appelez le <b>${R.telephone}</b>.</p>
@@ -802,7 +812,7 @@
   const derniereCommande = () => {
     const d = lire(CLE_DERNIERE, null);
     if (!d || !Array.isArray(d.lignes)) return null;
-    const lignes = d.lignes.filter(l => parId[l.id] && l.qte > 0);
+    const lignes = d.lignes.filter(l => ligneValide(l) && l.qte > 0);
     return lignes.length ? { date: d.date, lignes } : null;
   };
   function blocReprise(ou) {

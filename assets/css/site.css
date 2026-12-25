@@ -769,8 +769,7 @@ dialog::backdrop { background: rgba(28, 24, 21, .62); -webkit-backdrop-filter: b
 .insecable { white-space: nowrap; }
 
 /* =====================================================================
-   VERSION « RESTAURANT » : les couleurs de la salle (mur rouge, boiseries
-   sombres, ardoises), de vraies photos, des boutons simples, rien de modèle.
+   Les couleurs de la salle : mur rouge, boiseries sombres, ardoises.
    ===================================================================== */
 :root { --papier: #f2e9da; --mur: #8a1c23; --boiserie: #221915; }
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url('../img/grunge.png'); background-size: 420px; opacity: .035; }
@@ -820,9 +819,7 @@ body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-even
 .plat-tag, .badge { font-family: var(--f-titre); font-style: italic; text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 400; color: var(--rouge); }
 
 /* =====================================================================
-   V5 · MODERNE ET RAFFINÉ
    Grandes photos, beaucoup d'air, typographie fine, angles nets.
-   Plus de cadre en bois, plus d'écriture à la main ni de papier froissé.
    Le rouge de la salle reste l'unique couleur, utilisée avec parcimonie.
    ===================================================================== */
 :root { --papier: #f7f4ef; --papier-2: #efeae2; --carton: #fbf9f6; --encre: #161311; --encre-2: #5d554d; --trait: #e3dbcf; --r: 0px; --ombre: none; }
@@ -964,8 +961,7 @@ body { background: var(--papier); }
 .nav-basse a.actif { color: var(--encre); }
 
 /* =====================================================================
-   V6 · UNE ÂME : le rouge de la salle, une journée racontée, des heures
-   écrites à la main (l'effet usé), la voix du restaurant.
+   Le rouge de la salle, une journée racontée, des heures écrites à la main.
    ===================================================================== */
 .bienvenue { background: #6f161c; }
 .bienvenue-texte > p { color: rgba(255, 244, 236, .86); }
@@ -992,9 +988,7 @@ body { background: var(--papier); }
 .avis-liste blockquote footer { font-size: .85rem; color: var(--encre-2); margin-top: 10px; }
 
 /* =====================================================================
-   V7 · Moins « fait par une IA » (21/12/2026) : fond blanc cassé neutre
-   au lieu du crème, plus de filet de couleur à gauche des citations et
-   des encadrés, plus de petites capitales espacées.
+   Fond blanc cassé, citations et encadrés sans filet de couleur.
    ===================================================================== */
 :root { --papier: #f5f5f3; --papier-2: #ececea; --carton: #fafaf9; --trait: #e2e2de; }
 .programme-avis { border-left: 0; padding-left: 0; }
@@ -1003,7 +997,7 @@ body { background: var(--papier); }
 .etoiles .pale { opacity: .35; }
 
 /* =====================================================================
-   CORRECTIONS (22/12/2026)
+   Détails d'affichage
    ===================================================================== */
 /* Téléphone : le statut ne passe plus sur le nom du restaurant */
 .statut::before { flex: none; }
@@ -1031,8 +1025,7 @@ body { background: var(--papier); }
 .quantite.petite button:disabled { opacity: .5; }
 
 /* =====================================================================
-   V8 · FINITIONS (22/12/2026) : même design, photos plus nettes, traits
-   des lettres plus lisibles, ouvertures et fermetures plus douces.
+   Finitions : traits des lettres, ouvertures et fermetures des fenêtres.
    ===================================================================== */
 
 /* Bodoni : on garde des traits fins, mais assez épais pour que « Saint-Jacques » garde son trait d'union */
@@ -1149,3 +1142,32 @@ body.verrou { padding-right: var(--barre, 0px); }
 .panier.part { animation: panier-sort .22s cubic-bezier(.5, 0, .9, .4) forwards; }
 .fiche.part::backdrop, .panier.part::backdrop { animation: voile-sort .22s ease forwards; }
 @media (prefers-reduced-motion: reduce) { .fiche[open], .panier[open], .fiche[open]::backdrop, .panier[open]::backdrop { animation: none; } }
+
+/* ---------- Boutons, prix de la cave et horaires ---------- */
+/* Boutons d'appel : sur téléphone ils disent qu'ils appellent, sur ordinateur (qui n'appelle pas) ils montrent le numéro */
+.sur-ordi, .sur-ordi-large { display: none; }
+@media (min-width: 640px) { .sur-ordi { display: inline; } .sur-tel { display: none; } }
+@media (min-width: 1280px) { .sur-ordi-large { display: inline; } .sur-tel-large { display: none; } }
+
+/* Le statut d'ouverture, en haut, mène aux horaires */
+a.statut { color: #fff; text-decoration: none; }
+a.statut:hover { border-color: rgba(255, 255, 255, .6); }
+
+/* « Ajouter » écrit en toutes lettres à côté de chaque plat */
+.btn-ajouter { width: auto; height: 44px; padding: 0 14px 0 11px; display: inline-flex; align-items: center; gap: 7px; font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.btn-ajouter svg { width: 14px; height: 14px; }
+@media (hover: hover) { .btn-ajouter:hover svg { rotate: none; } }
+
+/* La cave : verre, demi-bouteille, bouteille, et l'euro */
+.cave-cols span { line-height: 1.15; }
+.cave-cols small { display: block; font-size: .9em; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.cave-cols, .vin { grid-template-columns: 1fr repeat(3, 4.9rem); }
+.vin-1 { grid-template-columns: 1fr 4.9rem; }
+@media (min-width: 900px) { .cave-cols, .vin { grid-template-columns: 1fr repeat(3, 5.6rem); } .vin-1 { grid-template-columns: 1fr 5.6rem; } }
+
+/* Horaires : une info par ligne */
+.infos-note + .infos-note { margin-top: 6px; }
+.infos-note b { color: var(--encre); font-weight: 600; }
+/* Grand écran : le menu reste sur une ligne à côté du statut et du numéro */
+@media (min-width: 1400px) { .nav { gap: 0; } .nav a { padding: 8px 9px; font-size: .9rem; } }
+@media (max-width: 359px) { .btn-ajouter { padding: 0 10px 0 8px; gap: 5px; font-size: .85rem; } }

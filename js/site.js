@@ -93,7 +93,7 @@
     const long = t => `<span class="statut-long">${t}</span>`;
     const heure = min => enHeure(min).replace(/h00$/, 'h');
     if (s.ouvert) return `Ouvert · jusqu’à ${heure(s.fermeA)}`;
-    if (s.ferie) return `${long('Jour férié')}<span class="statut-court">Férié</span> · sur réservation`;
+    if (s.ferie) return `${long('Jour férié · sur réservation')}<span class="statut-court">Sur réservation</span>`;
     if (s.ouvreA == null) return 'Fermé';
     if (s.jourOffset === 0) return `${long('Fermé · ouvre')}<span class="statut-court">Ouvre</span> à ${heure(s.ouvreA)}`;
     const quand = s.jourOffset === 1 ? 'demain' : JOURS[s.jour].toLowerCase();
@@ -101,7 +101,7 @@
   }
   function majStatut() {
     const s = statut();
-    $$('[data-statut]').forEach(el => { el.innerHTML = `<span>${texteStatut(s)}</span>`; el.classList.toggle('ouvert', s.ouvert); el.classList.toggle('ferme', !s.ouvert); });
+    $$('[data-statut]').forEach(el => { el.innerHTML = `<span>${texteStatut(s)}</span><span class="sr"> : voir les horaires</span>`; el.classList.toggle('ouvert', s.ouvert); el.classList.toggle('ferme', !s.ouvert); });
     const delai = R.delaiPreparation || 20;
     $$('[data-delai]').forEach(el => { el.textContent = s.ouvert && statutPermetImmediat(s, delai) ? `Prêt en ~${delai} min` : 'Précommande'; });
     return s;
@@ -133,6 +133,7 @@
     const resultat = liste.slice(0, 40);
     resultat.differe = !immediat;
     resultat.serviceEnCours = !!sr;
+    resultat.debutService = sr && minutes < sr[0] ? enHeure(sr[0]) : '';
     return resultat;
   }
 
@@ -285,8 +286,8 @@
         ${p.desc ? `<p class="plat-desc">${echap(p.desc)}</p>` : ''}
         ${tag && BADGES[tag] ? `<p class="plat-tag">${BADGES[tag][1]}</p>` : ''}
       </div>
-      ${p.surPlace ? '<span class="plat-surplace">Sur place</span>'
-        : `<button class="btn-ajouter" type="button" ${ajoutDirect(p) ? `data-ajout-direct="${p.id}"` : `data-plat="${p.id}"`} aria-label="Ajouter au panier : ${echap(p.nom)}">${icone('plus')}</button>`}
+      ${p.surPlace ? '<span class="plat-surplace">Sur place seulement</span>'
+        : `<button class="btn-ajouter" type="button" ${ajoutDirect(p) ? `data-ajout-direct="${p.id}"` : `data-plat="${p.id}"`} aria-label="Ajouter au panier : ${echap(p.nom)}">${icone('plus')}<span>Ajouter</span></button>`}
     </article>`;
   }
 
@@ -725,7 +726,7 @@
       ${suggestions()}
       <form class="commande" data-commande novalidate>
         <h3 class="etape-panier"><span aria-hidden="true">2</span>Votre prénom et l’heure</h3>
-        ${options.differe ? `<p class="alerte">${options.serviceEnCours ? 'Le service se termine bientôt.' : 'La cuisine est fermée pour le moment.'} Votre commande sera préparée pour l’heure choisie.</p>` : ''}
+        ${options.differe ? `<p class="alerte">${options.debutService ? `Les retraits commencent à ${options.debutService}.` : 'La cuisine est fermée pour le moment.'} Votre commande sera préparée pour l’heure choisie.</p>` : ''}
         <div class="champ"><label for="c-nom">Votre prénom <small>(obligatoire)</small></label><input class="saisie" id="c-nom" name="nom" autocomplete="given-name" required minlength="2" maxlength="40" value="${echap(brouillon.nom)}" placeholder="Pour vous remettre votre sac" aria-describedby="err-nom"><p class="erreur" id="err-nom" hidden>Indiquez votre prénom (2 lettres minimum).</p></div>
         <div class="piege" aria-hidden="true"><label for="c-site">Ne pas remplir</label><input id="c-site" name="site" tabindex="-1" autocomplete="off"></div>
         <div class="champ"><label for="c-retrait">Heure de retrait</label>

@@ -1149,3 +1149,32 @@ body.verrou { padding-right: var(--barre, 0px); }
 .panier.part { animation: panier-sort .22s cubic-bezier(.5, 0, .9, .4) forwards; }
 .fiche.part::backdrop, .panier.part::backdrop { animation: voile-sort .22s ease forwards; }
 @media (prefers-reduced-motion: reduce) { .fiche[open], .panier[open], .fiche[open]::backdrop, .panier[open]::backdrop { animation: none; } }
+
+/* ---------- 25/12 : plus simple, pour quelqu'un qui n'a jamais vu le site ---------- */
+/* Boutons d'appel : sur téléphone ils disent qu'ils appellent, sur ordinateur (qui n'appelle pas) ils montrent le numéro */
+.sur-ordi, .sur-ordi-large { display: none; }
+@media (min-width: 640px) { .sur-ordi { display: inline; } .sur-tel { display: none; } }
+@media (min-width: 1280px) { .sur-ordi-large { display: inline; } .sur-tel-large { display: none; } }
+
+/* Le statut d'ouverture, en haut, mène aux horaires */
+a.statut { color: #fff; text-decoration: none; }
+a.statut:hover { border-color: rgba(255, 255, 255, .6); }
+
+/* « Ajouter » écrit en toutes lettres à côté de chaque plat */
+.btn-ajouter { width: auto; height: 44px; padding: 0 14px 0 11px; display: inline-flex; align-items: center; gap: 7px; font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.btn-ajouter svg { width: 14px; height: 14px; }
+@media (hover: hover) { .btn-ajouter:hover svg { rotate: none; } }
+
+/* La cave : verre, demi-bouteille, bouteille, et l'euro */
+.cave-cols span { line-height: 1.15; }
+.cave-cols small { display: block; font-size: .9em; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.cave-cols, .vin { grid-template-columns: 1fr repeat(3, 4.9rem); }
+.vin-1 { grid-template-columns: 1fr 4.9rem; }
+@media (min-width: 900px) { .cave-cols, .vin { grid-template-columns: 1fr repeat(3, 5.6rem); } .vin-1 { grid-template-columns: 1fr 5.6rem; } }
+
+/* Horaires : une info par ligne */
+.infos-note + .infos-note { margin-top: 6px; }
+.infos-note b { color: var(--encre); font-weight: 600; }
+/* Grand écran : le menu reste sur une ligne à côté du statut et du numéro */
+@media (min-width: 1400px) { .nav { gap: 0; } .nav a { padding: 8px 9px; font-size: .9rem; } }
+@media (max-width: 359px) { .btn-ajouter { padding: 0 10px 0 8px; gap: 5px; font-size: .85rem; } }

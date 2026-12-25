@@ -60,7 +60,8 @@
     choix: {
       garniture: { titre: 'Votre garniture', etiquette: 'Garniture', liste: ['Frites maison', 'Salade verte', 'Garniture du jour'] },
       cuisson:   { titre: 'La cuisson', etiquette: 'Cuisson', liste: ['Bleue', 'Saignante', 'À point', 'Bien cuite'] },
-      sauce:     { titre: 'Votre sauce', etiquette: 'Sauce', liste: SAUCES },
+      /* Deux sauces au maximum : la première est comprise, la deuxième est payante */
+      sauces:    { titre: 'Vos sauces', etiquette: 'Sauces', liste: SAUCES, facultatif: true, max: 2, offertes: 1, prix: 2.5 },
       sauceSupp: { titre: 'Une sauce en plus ?', etiquette: 'Sauce en plus', liste: SAUCES, prix: 2.5, facultatif: true, max: 1 },
       pitchou:   { titre: 'Son plat', etiquette: 'Plat', liste: ['Tenders de poulet', 'Steak haché charolais'] },
       boissonEnfant: { titre: 'Sa boisson', etiquette: 'Boisson', liste: SOFTS },
@@ -90,8 +91,8 @@
       { id: 'saint-jacques', cat: 'entrees', nom: 'Noix de Saint-Jacques', desc: 'Et sa fondue de poireaux au beurre d’orange safrané.', prix: 17.50 },
 
       // Plats
-      { id: 'rossini',      cat: 'plats', nom: 'Filet de bœuf Rossini', desc: '', prix: 32.00, choix: ['cuisson', 'garniture', 'sauce', 'sauceSupp'], tags: ['maison'] },
-      { id: 'entrecote',    cat: 'plats', nom: 'Entrecôte charolaise (300 g)', desc: '', prix: 30.00, choix: ['cuisson', 'garniture', 'sauce', 'sauceSupp'] },
+      { id: 'rossini',      cat: 'plats', nom: 'Filet de bœuf Rossini', desc: '', prix: 32.00, choix: ['cuisson', 'garniture', 'sauces'], tags: ['maison'] },
+      { id: 'entrecote',    cat: 'plats', nom: 'Entrecôte charolaise (300 g)', desc: '', prix: 30.00, choix: ['cuisson', 'garniture', 'sauces'] },
       { id: 'souris',       cat: 'plats', nom: 'Souris d’agneau au porto, miel et cannelle', desc: '', prix: 30.00, choix: ['garniture', 'sauceSupp'] },
       { id: 'saint-pierre', cat: 'plats', nom: 'Filet de saint-pierre au beurre de fruits rouges', desc: '', prix: 31.00, choix: ['garniture'] },
 

@@ -253,7 +253,7 @@
   };
   const prixChoix = (p, choix) => arrondi(Object.entries(choix || {}).reduce((t, [id, vals]) => {
     const g = CHOIX[id];
-    return g && g.texte == null ? t + vals.reduce((s, v) => s + prixUnite(g, v), 0) : t;
+    return g && g.texte == null ? t + vals.slice(g.offertes || 0).reduce((s, v) => s + prixUnite(g, v), 0) : t;
   }, 0));
   const minuscule = t => t.charAt(0).toLowerCase() + t.slice(1);
   function blocChoix(id) {
@@ -264,8 +264,16 @@
       return `<div class="champ"><label for="ch-${id}">${echap(g.titre)} <small>(${g.facultatif ? 'facultatif' : 'obligatoire'})</small></label><input class="saisie" id="ch-${id}" name="ch-${id}" placeholder="${echap(g.texte)}" maxlength="60" autocomplete="off"${g.facultatif ? '' : ` required aria-describedby="err-${id}"`}>${g.facultatif ? '' : `<p class="erreur" id="err-${id}" hidden>Indiquez ${echap(minuscule(g.titre))}.</p>`}</div>`;
     }
     const multiple = g.facultatif || n > 1;
-    const aide = g.facultatif ? (g.prix ? `facultatif · + ${euros(g.prix)} l’unité` : 'facultatif') : (n > 1 ? `${n} au choix` : 'obligatoire');
     const max = g.facultatif ? (g.max || g.liste.length) : n;
+    const enPlus = g.prix ? ` +\u00a0${euros(g.prix)}` : '';
+    let aide = n > 1 ? `${n} au choix` : 'obligatoire';
+    if (g.facultatif && g.offertes) {
+      const comprises = g.offertes === 1 ? 'la 1re est comprise' : `les ${g.offertes} premières sont comprises`;
+      const suite = max - g.offertes === 1 ? `la ${g.offertes + 1}e` : 'les suivantes';
+      aide = `${max} maximum · ${comprises}, ${suite}\u00a0:${enPlus}`;
+    } else if (g.facultatif) {
+      aide = g.prix ? `facultatif ·${enPlus}${max > 1 ? ' l’unité' : ''}` : 'facultatif';
+    }
     return `<fieldset class="champ" data-groupe="${id}" data-nombre="${g.facultatif ? 0 : n}" data-max="${max}">
           <legend>${echap(g.titre)} <small>(${aide})</small></legend>
           <div class="pastilles-choix">${g.liste.map(v => {
@@ -606,7 +614,9 @@
   });
 
   /* ---------- Panier ---------- */
-  let panier = lire(CLE_PANIER, []).filter(l => parId[l.id]);
+  /* Une ligne enregistrée avant un changement de la carte (choix qui n'existe plus) n'est pas reprise */
+  const ligneValide = l => parId[l.id] && Object.keys(l.choix || {}).every(id => (parId[l.id].choix || []).includes(id));
+  let panier = lire(CLE_PANIER, []).filter(ligneValide);
   let commandeEnvoyee = false;
   let dernierRecap = { retrait: '', texte: '' };
   let panierOuvertA = Date.now();
@@ -802,7 +812,7 @@
   const derniereCommande = () => {
     const d = lire(CLE_DERNIERE, null);
     if (!d || !Array.isArray(d.lignes)) return null;
-    const lignes = d.lignes.filter(l => parId[l.id] && l.qte > 0);
+    const lignes = d.lignes.filter(l => ligneValide(l) && l.qte > 0);
     return lignes.length ? { date: d.date, lignes } : null;
   };
   function blocReprise(ou) {

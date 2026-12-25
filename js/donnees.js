@@ -1,9 +1,6 @@
 /* =====================================================================
    L'ENTRE NOUES · Réglages du restaurant + carte
    C'est le seul fichier à modifier au quotidien (prix, horaires, plats).
-   Carte recopiée de la carte publiée sur lentrenoues.fr (déc. 2026) :
-   entrées, plats, desserts, « petite faim » et boissons sans alcool.
-   À faire valider par le gérant avant la mise en ligne.
    ===================================================================== */
 
 (function () {
@@ -20,17 +17,14 @@
       ville: 'Montereau-Fault-Yonne',
       telephone: '01 75 15 14 88',
       telephoneIntl: '+33175151488',
-      /* Numéro qui reçoit les commandes sur WhatsApp (format international, sans +).
-         Pour la démonstration : numéro de ConvertWEB. À la signature : le portable du restaurant. */
+      /* Numéro qui reçoit les commandes sur WhatsApp (format international, sans +). */
       whatsapp: '33763676191',
       email: 'resa|lentrenoues.fr',
       googleMaps: 'https://www.google.com/maps/search/?api=1&query=L%27Entre+Noues+22+rue+des+Arches+77130+Montereau-Fault-Yonne',
       noteGoogle: { note: '4,5', avis: 629 },
       paiements: ['Espèces', 'Carte bancaire', 'Titres-restaurant', 'Chèque'],
 
-      /* Ouverture du restaurant : 0 = dimanche … 6 = samedi.
-         D'après les annuaires (Tripadvisor) : 9h-15h du lundi au samedi, et le soir le vendredi et le samedi.
-         À confirmer avec le gérant. */
+      /* Ouverture du restaurant : 0 = dimanche … 6 = samedi. */
       horaires: {
         0: [],
         1: [['09:00', '15:00']],
@@ -53,7 +47,7 @@
       feriesSurReservation: true,       // jours fériés : pas d'ouverture sans réservation, donc pas de retrait non plus
       delaiPreparation: 30,             // minutes : cuisine faite à la minute
       diviseurPrix: 1,
-      apercu: true,                     // APERÇU avant signature : bandeau + commande par téléphone seulement. À la signature : false.
+      apercu: true,                     // true : bandeau d'aperçu, commande par téléphone seulement
 
       /* Mesure d'audience GoatCounter (gratuite, sans cookie). Vide = aucune mesure. */
       analytics: { goatcounter: '' },
